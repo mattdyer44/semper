@@ -300,10 +300,14 @@ function renderCalendar(m) {
 }
 function renderAbout(m) {
   m.innerHTML = shell('#about', 'About') + `<h1>About Common Prayer</h1>
-    <p>This is an unofficial, modernized adaptation of the 1874 Book of Common Prayer of the Reformed Episcopal Church. That church did not produce, review, or endorse it.</p>
-    <p>The adaptation was made by Matt Dyer with the help of AI. Mistakes are possible. If you find one, please email <a href="mailto:matt@beingredeemed.com?subject=Prayer%20book%20correction">matt@beingredeemed.com</a> with the service or page where you saw it.</p>
-    <p>The 1874 Book of Common Prayer is in the public domain. Scripture is from the Berean Standard Bible, which is also in the public domain. The weekday reading plan is new and isn’t part of the 1874 book.</p>
-    <p>Your checkmarks and settings stay on your device.</p>`;
+    <p>This is my adaptation of the 1874 Book of Common Prayer of the Reformed Episcopal Church, in today’s English. It’s unofficial. The church didn’t produce, review or endorse it.</p>
+    <h2>New to a prayer book?</h2>
+    <p>Start at the top and work your way down. If you’re alone, read both parts of the back-and-forth. The short explanations can be turned off in <a href="#prayer-settings">Prayer settings</a>.</p>
+    <h2>The reading plan</h2>
+    <p>I added this. It isn’t in the 1874 book. It goes through three years, Monday to Friday, with an Old Testament chapter, a New Testament chapter and a psalm each day. Saturday is for catching up.</p>
+    <h2>Sources</h2>
+    <p>The 1874 book and the Berean Standard Bible are both in the public domain.</p>
+    <p>I made this with the help of AI. If you find a mistake, please tell me which page it’s on: <a href="mailto:matt@beingredeemed.com?subject=Prayer%20book%20correction">matt@beingredeemed.com</a>.</p>`;
 }
 
 /* ---------- choosing a day ---------- */
