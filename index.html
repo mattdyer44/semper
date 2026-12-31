@@ -6,7 +6,7 @@
 <meta name="apple-mobile-web-app-title" content="Semper"><meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme:light)"><meta name="theme-color" content="#161211" media="(prefers-color-scheme:dark)">
 <style>
-@font-face{font-family:"Goudy Bookletter 1911";src:url(goudy-bookletter.woff2) format("woff2");font-weight:400;font-style:normal;font-display:swap}
+@font-face{font-family:"Goudy Bookletter 1911";src:url(goudy-bookletter.woff2) format("woff2");unicode-range:U+0-2F,U+3A-10FFFF;font-weight:400;font-style:normal;font-display:swap}
 @font-face{font-family:"EB Garamond";src:url(garamond.woff2) format("woff2");font-weight:400 800;font-style:normal;font-display:swap}
 @font-face{font-family:"EB Garamond";src:url(garamond-italic.woff2) format("woff2");font-weight:400 800;font-style:italic;font-display:swap}
 :root{--top:env(safe-area-inset-top,0px);color-scheme:light dark;--bg:light-dark(#fff,#161211);--ink:light-dark(#221816,#eee6df);--soft:light-dark(#6d5c57,#b3a49c);--red:light-dark(#961c1c,#f08f7f);--line:light-dark(#e6dcd8,#3a2f2c);--tint:light-dark(#faf1ee,#2a201d);--mark:light-dark(#fde9b8,#59401a)}
@@ -233,6 +233,11 @@ dl{margin:14px 0 0}dt{font-weight:600}dd{margin:0 0 16px}dd a{display:inline-blo
 <div class="drop" id="dPick" role="group" aria-label="Choose a book and chapter" hidden><div></div></div>
 <aside id="note" hidden><div><p role="status"></p><button class="ib" id="noteX" aria-label="Close note"><svg class="i"><use href="#s-x"/></svg></button></div></aside>
 
+<style>
+/* Red headings share the typeface of the Semper name. It comes in one weight, so none of these may be bold.
+   Its 1 looks like a capital I, so the font is loaded without numerals and those come from EB Garamond. */
+.row b,.top h1,#vRead h1,.bt h2,.bt .qa,#vPage h1,#vPage h2:not(.list h2),#vAbout h1,#vAbout h2,.step h2,.pr .h2,.pr .ps,.ph h2,.mh b{font-family:"Goudy Bookletter 1911","EB Garamond",Georgia,serif;font-weight:400}
+</style>
 <svg hidden><symbol id="s-left" viewBox="0 0 24 24"><path d="M15 4l-8 8 8 8"/></symbol><symbol id="s-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.3M12 19.2v2.3M2.5 12h2.3M19.2 12h2.3M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M18.7 5.3l-1.6 1.6M6.9 17.1l-1.6 1.6"/></symbol><symbol id="s-moon" viewBox="0 0 24 24"><path d="M20 14.2A8.3 8.3 0 0 1 9.8 4a8.3 8.3 0 1 0 10.2 10.2z"/></symbol><symbol id="s-home" viewBox="0 0 24 24"><path d="M4 11.5L12 4.5l8 7M6.5 10v9h11v-9"/></symbol><symbol id="s-down" viewBox="0 0 24 24"><path d="M6 9.5l6 6 6-6"/></symbol><symbol id="s-right" viewBox="0 0 24 24"><path d="M9 4l8 8-8 8"/></symbol><symbol id="s-find" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6"/><path d="M15 15l5 5"/></symbol><symbol id="s-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></symbol><symbol id="s-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></symbol></svg>
 <template id="abtDevo">
 <p>This is an adapted edition of C. H. Spurgeon’s <i>Morning and Evening</i>, with Scripture from the Berean Standard Bible (BSB). January is ready so far.</p>
