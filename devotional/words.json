@@ -1,750 +1,641 @@
-{
-"glossary": {
-"Advent": "The coming of Christ, either his first coming or his return in glory.",
-"Carnal": "Belonging to the sinful nature.",
-"Corruptions": "Sinful tendencies that remain in a believer.",
-"Earnest": "A down payment that guarantees the rest will follow. The Holy Spirit is the earnest of the believer’s inheritance.",
-"Federal head": "One who stands and acts for all the people he represents, as Adam did and as Christ does.",
-"Graces": "Spiritual qualities God gives, such as faith and love.",
-"Imparted": "Given to a person and worked within him. Spurgeon sets imparted righteousness beside imputed righteousness, which is credited to the believer.",
-"Imputed": "Credited to someone’s account, as Christ’s righteousness is credited to the believer.",
-"Inbred sin": "The sinfulness each person is born with.",
-"Means": "The means of grace: the ways God feeds the soul, such as Scripture, preaching, and prayer.",
-"Ordinances": "The practices Christ commanded for his church: baptism and the Lord’s Supper.",
-"Propitiation": "A sacrifice that satisfies God’s justice and turns away his wrath.",
-"Surety": "One who takes responsibility for another’s debt. Christ is the surety for his people.",
-"Type": "A person, event, or object in the Old Testament that points ahead to Christ.",
-"Unction": "The anointing of the Holy Spirit.",
-"Visitation": "God’s coming to a person, either to discipline or to bless."
+{"glossary": {
+ "Adoption": "God’s act of making believers his own children.",
+ "Advent": "The coming of Christ, either his first coming or his return in glory.",
+ "Atonement": "Christ’s death as the payment that takes away sin and reconciles us to God.",
+ "Backsliding": "Turning back from following God.",
+ "Carnal": "Belonging to the sinful nature.",
+ "Corruptions": "Sinful tendencies that remain in a believer.",
+ "Covenant of grace": "God’s promise to save sinners through Christ, received by faith.",
+ "Covenant of works": "The arrangement under which life depends on perfect obedience to God’s law.",
+ "Earnest": "A down payment that guarantees the rest will follow. The Holy Spirit is the earnest of the believer’s inheritance.",
+ "Effectual calling": "The Holy Spirit’s call through the gospel that brings a person to Christ.",
+ "Election": "God’s choice, before the world was made, of those he would save.",
+ "Federal head": "One who stands and acts for all the people he represents, as Adam did and as Christ does.",
+ "Glorification": "The last step of salvation, when believers are made perfect in body and soul.",
+ "Graces": "Spiritual qualities God gives, such as faith and love.",
+ "Imparted": "Given to a person and worked within him. Spurgeon sets imparted righteousness beside imputed righteousness, which is credited to the believer.",
+ "Imputed": "Credited to someone’s account, as Christ’s righteousness is credited to the believer.",
+ "Inbred sin": "The sinfulness each person is born with.",
+ "Incarnation": "The Son of God becoming man, fully God and fully human in one person.",
+ "Intercession": "Pleading with God for others, as Christ does for his people.",
+ "Joint heirs": "Those who share an inheritance. Believers share Christ’s.",
+ "Justification": "God’s act of declaring a sinner righteous, because of Christ’s righteousness, received by faith.",
+ "Means": "The means of grace: the ways God feeds the soul, such as Scripture, preaching, and prayer.",
+ "Mediator": "One who brings two sides together. Christ is the mediator between God and man.",
+ "Ordinances": "The practices Christ commanded for his church: baptism and the Lord’s Supper.",
+ "Paraclete": "A name for the Holy Spirit, meaning Helper, Comforter, or Advocate.",
+ "Perseverance": "God’s keeping of true believers in faith to the end.",
+ "Propitiation": "A sacrifice that satisfies God’s justice and turns away his wrath.",
+ "Quickening": "The Holy Spirit giving life, or stirring life up again.",
+ "Regeneration": "The new birth: the Holy Spirit giving life to someone who was spiritually dead.",
+ "Reprobate": "Rejected by God, or someone who has rejected God for good.",
+ "Sanctification": "God’s work of setting his people apart and making them holy over time.",
+ "Substitution": "Christ standing in the place of sinners and bearing what they deserved.",
+ "Surety": "One who takes responsibility for another’s debt. Christ is the surety for his people.",
+ "Type": "A person, event, or object in the Old Testament that points ahead to Christ.",
+ "Unction": "The anointing of the Holy Spirit.",
+ "Visitation": "God’s coming to a person, either to discipline or to bless."
 },
 "footnotes": [
-{
-"w": "Affianced",
-"t": "Engaged to be married.",
-"r": [
-"jan-7-evening"
-]
-},
-{
-"w": "Apologist",
-"t": "Defender.",
-"r": [
-"jan-25-evening"
-]
-},
-{
-"w": "Apprehend",
-"t": "Here, take hold of.",
-"r": [
-"jan-27-evening"
-]
-},
-{
-"w": "Apprehension",
-"t": "Understanding.",
-"r": [
-"jan-4-morning"
-]
-},
-{
-"w": "Assuaged",
-"t": "Relieved.",
-"r": [
-"jan-21-evening"
-]
-},
-{
-"w": "Belie",
-"t": "Contradict by the way one lives.",
-"r": [
-"jan-12-morning"
-]
-},
-{
-"w": "Besom",
-"t": "A broom.",
-"r": [
-"jan-26-evening"
-]
-},
-{
-"w": "Bestir",
-"t": "Stir to action.",
-"r": [
-"jan-30-morning"
-]
-},
-{
-"w": "Bowels",
-"t": "An older word for the seat of tender feeling, as we use “heart.”",
-"r": [
-"jan-4-evening"
-]
-},
-{
-"w": "Bushel",
-"t": "A basket for measuring grain.",
-"r": [
-"jan-12-evening"
-]
-},
-{
-"w": "Cap and bells",
-"t": "The costume of a court jester.",
-"r": [
-"jan-20-evening"
-]
-},
-{
-"w": "Cast up",
-"t": "Built up, as a road is raised above the ground around it.",
-"r": [
-"jan-3-evening"
-]
-},
-{
-"w": "Closet",
-"t": "A small private room for prayer.",
-"r": [
-"jan-19-morning"
-]
-},
-{
-"w": "Closets",
-"t": "Small private rooms.",
-"r": [
-"jan-17-evening"
-]
-},
-{
-"w": "Cloyed",
-"t": "Sickened by having too much.",
-"r": [
-"jan-4-morning"
-]
-},
-{
-"w": "Comfortable",
-"t": "Comforting.",
-"r": [
-"jan-5-evening"
-]
-},
-{
-"w": "Compass",
-"t": "Take in completely.",
-"r": [
-"jan-27-evening"
-]
-},
-{
-"w": "Complacency",
-"t": "Here, quiet delight, with no hint of smugness.",
-"r": [
-"jan-5-evening"
-]
-},
-{
-"w": "Confound",
-"t": "Mix together.",
-"r": [
-"jan-5-morning"
-]
-},
-{
-"w": "Conversation",
-"t": "Here, way of life.",
-"r": [
-"jan-12-morning",
-"jan-30-morning"
-]
-},
-{
-"w": "Countermined",
-"t": "Dug tunnels to destroy an enemy’s tunnels.",
-"r": [
-"jan-11-evening"
-]
-},
-{
-"w": "Counting-house",
-"t": "A business office.",
-"r": [
-"jan-20-evening"
-]
-},
-{
-"w": "Cruse",
-"t": "A small jar for oil or water.",
-"r": [
-"jan-6-morning"
-]
-},
-{
-"w": "Cumbered",
-"t": "Weighed down.",
-"r": [
-"jan-24-evening"
-]
-},
-{
-"w": "Daub",
-"t": "A crude painting.",
-"r": [
-"jan-28-evening"
-]
-},
-{
-"w": "Delectable Mountains",
-"t": "A place of rest in Bunyan’s The Pilgrim’s Progress.",
-"r": [
-"jan-25-morning"
-]
-},
-{
-"w": "Divers",
-"t": "Various.",
-"r": [
-"jan-20-evening"
-]
-},
-{
-"w": "Divine",
-"t": "Here, a minister or theologian.",
-"r": [
-"jan-15-evening"
-]
-},
-{
-"w": "Dolorous",
-"t": "Mournful.",
-"r": [
-"jan-1-evening"
-]
-},
-{
-"w": "Draughts",
-"t": "Long drinks.",
-"r": [
-"jan-4-morning"
-]
-},
-{
-"w": "Dust of the balance",
-"t": "The dust on a pair of scales, too light to affect the weight. See Isaiah 40:15.",
-"r": [
-"jan-6-morning"
-]
-},
-{
-"w": "Efficacy",
-"t": "Power to do what is intended.",
-"r": [
-"jan-27-morning"
-]
-},
-{
-"w": "Elias",
-"t": "Elijah, in the Greek form of his name.",
-"r": [
-"jan-2-morning"
-]
-},
-{
-"w": "Emulation",
-"t": "Jealous rivalry.",
-"r": [
-"jan-8-morning"
-]
-},
-{
-"w": "Enjoins",
-"t": "Commands.",
-"r": [
-"jan-25-evening"
-]
-},
-{
-"w": "Entailed",
-"t": "Legally bound to pass to the heir, so it can’t be lost.",
-"r": [
-"jan-10-morning"
-]
-},
-{
-"w": "Entailed",
-"t": "Of property: legally bound to pass to the heirs and can’t be sold away from them.",
-"r": [
-"jan-3-morning"
-]
-},
-{
-"w": "Ere long",
-"t": "Before long.",
-"r": [
-"jan-10-morning",
-"jan-21-evening"
-]
-},
-{
-"w": "Eshcol’s clusters",
-"t": "The grapes the spies brought back from Canaan. See Numbers 13:23.",
-"r": [
-"jan-29-morning"
-]
-},
-{
-"w": "Espousals",
-"t": "Betrothal.",
-"r": [
-"jan-25-morning"
-]
-},
-{
-"w": "Espoused",
-"t": "Pledged in marriage.",
-"r": [
-"jan-7-evening"
-]
-},
-{
-"w": "Estate",
-"t": "Condition in life.",
-"r": [
-"jan-8-evening"
-]
-},
-{
-"w": "Exchange",
-"t": "The place where merchants met to trade.",
-"r": [
-"jan-12-evening"
-]
-},
-{
-"w": "Extremities",
-"t": "Times of desperate need.",
-"r": [
-"jan-14-evening"
-]
-},
-{
-"w": "Fiat",
-"t": "A decree that brings something about.",
-"r": [
-"jan-5-morning"
-]
-},
-{
-"w": "Fie",
-"t": "Shame.",
-"r": [
-"jan-22-morning"
-]
-},
-{
-"w": "Fowler",
-"t": "One who traps birds.",
-"r": [
-"jan-24-morning"
-]
-},
-{
-"w": "Freighted",
-"t": "Loaded.",
-"r": [
-"jan-13-morning"
-]
-},
-{
-"w": "Gale",
-"t": "Here, a good sailing wind.",
-"r": [
-"jan-30-morning"
-]
-},
-{
-"w": "Gave no credit to",
-"t": "Did not believe.",
-"r": [
-"jan-4-evening"
-]
-},
-{
-"w": "Gird up the loins",
-"t": "Get ready for action.",
-"r": [
-"jan-31-evening"
-]
-},
-{
-"w": "Hard by",
-"t": "Close beside.",
-"r": [
-"jan-4-morning"
-]
-},
-{
-"w": "Hies",
-"t": "Hurries.",
-"r": [
-"jan-14-evening"
-]
-},
-{
-"w": "Holdfasts",
-"t": "Things that grip and hold firmly, like clamps.",
-"r": [
-"jan-7-evening"
-]
-},
-{
-"w": "Ignominiously",
-"t": "In public disgrace.",
-"r": [
-"jan-26-evening"
-]
-},
-{
-"w": "Intercourse",
-"t": "Here, close fellowship.",
-"r": [
-"jan-29-evening"
-]
-},
-{
-"w": "Interest",
-"t": "A share or claim.",
-"r": [
-"jan-16-evening"
-]
-},
-{
-"w": "Livery",
-"t": "The uniform worn by a household’s servants.",
-"r": [
-"jan-9-evening"
-]
-},
-{
-"w": "Mean",
-"t": "Low or unworthy.",
-"r": [
-"jan-7-morning"
-]
-},
-{
-"w": "Meet",
-"t": "Fit.",
-"r": [
-"jan-22-evening"
-]
-},
-{
-"w": "Melioration",
-"t": "Improvement.",
-"r": [
-"jan-8-morning"
-]
-},
-{
-"w": "Methinks",
-"t": "It seems to me.",
-"r": [
-"jan-29-morning"
-]
-},
-{
-"w": "Mizar and Hermon",
-"t": "Places where the psalmist remembered God. See Psalm 42:6.",
-"r": [
-"jan-25-morning"
-]
-},
-{
-"w": "Mortify",
-"t": "Put to death.",
-"r": [
-"jan-19-morning"
-]
-},
-{
-"w": "Multum in parvo",
-"t": "Latin for “much in little.”",
-"r": [
-"jan-14-morning"
-]
-},
-{
-"w": "Nought",
-"t": "Nothing.",
-"r": [
-"jan-22-evening"
-]
-},
-{
-"w": "Obdurate",
-"t": "Stubbornly hard.",
-"r": [
-"jan-11-morning"
-]
-},
-{
-"w": "Old corn",
-"t": "Stored grain from an earlier harvest.",
-"r": [
-"jan-1-morning"
-]
-},
-{
-"w": "Parley",
-"t": "Talk or bargain.",
-"r": [
-"jan-31-evening"
-]
-},
-{
-"w": "Paste",
-"t": "Glass cut to look like a gem.",
-"r": [
-"jan-8-evening"
-]
-},
-{
-"w": "Pensioner",
-"t": "One who lives on another’s support.",
-"r": [
-"jan-22-morning"
-]
-},
-{
-"w": "Prevalence",
-"t": "Power to succeed.",
-"r": [
-"jan-27-morning"
-]
-},
-{
-"w": "Prevalent",
-"t": "Here, successful in gaining what is asked.",
-"r": [
-"jan-15-evening"
-]
-},
-{
-"w": "Priestcraft",
-"t": "The use of religious office to gain power over people.",
-"r": [
-"jan-31-evening"
-]
-},
-{
-"w": "Progress",
-"t": "Here, a king’s ceremonial journey through his land.",
-"r": [
-"jan-3-evening"
-]
-},
-{
-"w": "Propounds",
-"t": "Sets forth.",
-"r": [
-"jan-5-morning"
-]
-},
-{
-"w": "Psaltery",
-"t": "A stringed instrument like a small harp.",
-"r": [
-"jan-28-evening"
-]
-},
-{
-"w": "Quicken",
-"t": "Bring to life.",
-"r": [
-"jan-20-evening"
-]
-},
-{
-"w": "Quicksilver",
-"t": "Mercury, a metal that is liquid and hard to hold.",
-"r": [
-"jan-15-evening"
-]
-},
-{
-"w": "Ravished",
-"t": "Filled with delight.",
-"r": [
-"jan-9-morning"
-]
-},
-{
-"w": "Redolent",
-"t": "Giving off the fragrance.",
-"r": [
-"jan-12-morning"
-]
-},
-{
-"w": "Repair",
-"t": "Go.",
-"r": [
-"jan-31-evening"
-]
-},
-{
-"w": "Respect",
-"t": "Here, favor.",
-"r": [
-"jan-20-morning"
-]
-},
-{
-"w": "Sackbut",
-"t": "An early form of the trombone.",
-"r": [
-"jan-1-evening"
-]
-},
-{
-"w": "Secure",
-"t": "Here, overconfident.",
-"r": [
-"jan-17-evening"
-]
-},
-{
-"w": "Sere",
-"t": "Dry and withered.",
-"r": [
-"jan-19-morning"
-]
-},
-{
-"w": "Servile",
-"t": "Like a slave’s.",
-"r": [
-"jan-25-evening"
-]
-},
-{
-"w": "Specious",
-"t": "Appealing but false.",
-"r": [
-"jan-24-evening"
-]
-},
-{
-"w": "Starvelings",
-"t": "People weak from lack of food.",
-"r": [
-"jan-2-evening"
-]
-},
-{
-"w": "Stay",
-"t": "Calm or hold back.",
-"r": [
-"jan-6-evening"
-]
-},
-{
-"w": "Straits",
-"t": "Difficulties.",
-"r": [
-"jan-25-morning"
-]
-},
-{
-"w": "Suffer",
-"t": "Allow.",
-"r": [
-"jan-2-evening",
-"jan-13-evening",
-"jan-14-evening",
-"jan-28-evening"
-]
-},
-{
-"w": "Suffer",
-"t": "Allow. Want: be in need.",
-"r": [
-"jan-23-morning"
-]
-},
-{
-"w": "Suppliant",
-"t": "One who begs humbly.",
-"r": [
-"jan-14-evening"
-]
-},
-{
-"w": "Tribune",
-"t": "A speaker’s platform.",
-"r": [
-"jan-12-evening"
-]
-},
-{
-"w": "Unalloyed",
-"t": "Pure, with nothing mixed in.",
-"r": [
-"jan-1-morning"
-]
-},
-{
-"w": "Vouchsafed",
-"t": "Graciously granted.",
-"r": [
-"jan-3-evening",
-"jan-6-evening"
-]
-},
-{
-"w": "Want",
-"t": "Lack.",
-"r": [
-"jan-2-morning"
-]
-},
-{
-"w": "Wanting",
-"t": "Lacking.",
-"r": [
-"jan-31-morning"
-]
-},
-{
-"w": "Wayfaring man",
-"t": "A traveler.",
-"r": [
-"jan-27-evening",
-"jan-31-evening"
-]
-},
-{
-"w": "Wont",
-"t": "Accustomed. As a noun, it means custom or habit.",
-"r": [
-"jan-30-morning"
-]
-},
-{
-"w": "Wrought",
-"t": "Worked.",
-"r": [
-"jan-18-evening"
-]
-},
-{
-"w": "Wrought out",
-"t": "Accomplished.",
-"r": [
-"jan-3-morning"
-]
-}
-]
-}
+{"w": "Abase", "t": "Bring low.", "r": ["mar-22-morning", "may-9-morning", "may-31-morning", "nov-13-morning"]},
+{"w": "Abet", "t": "Help or encourage in doing wrong.", "r": ["aug-24-evening"]},
+{"w": "Abstruse", "t": "Hard to understand.", "r": ["nov-19-morning"]},
+{"w": "Actuate", "t": "Move to action.", "r": ["jun-21-evening", "oct-21-morning"]},
+{"w": "Acumen", "t": "Sharp insight.", "r": ["sep-9-morning"]},
+{"w": "Adamant", "t": "A legendary stone too hard to break.", "r": ["apr-28-evening", "may-10-evening", "sep-3-morning", "nov-27-evening", "dec-15-evening"]},
+{"w": "Adjure", "t": "Solemnly command or urge.", "r": ["dec-22-evening"]},
+{"w": "Admiration", "t": "Here, wonder.", "r": ["nov-7-morning"]},
+{"w": "Admire", "t": "Here, wonder at.", "r": ["feb-2-evening", "jun-14-evening", "aug-8-morning", "aug-25-morning", "oct-15-evening"]},
+{"w": "Adullam", "t": "The cave where David hid from Saul.", "r": ["dec-9-evening"]},
+{"w": "Aegis", "t": "A protecting shield.", "r": ["apr-21-evening"]},
+{"w": "Aeolian harp", "t": "A harp played by the wind.", "r": ["oct-19-evening"]},
+{"w": "Affect", "t": "Here, put on.", "r": ["may-27-evening"]},
+{"w": "Affections", "t": "Here, the deep feelings and desires of the heart.", "r": ["feb-2-evening", "mar-10-evening", "may-11-morning", "aug-11-morning", "aug-23-evening", "sep-27-evening"]},
+{"w": "Affianced", "t": "Engaged to be married.", "r": ["jan-7-evening", "may-9-morning", "dec-25-morning"]},
+{"w": "Afflatus", "t": "Inspiration.", "r": ["oct-21-morning"]},
+{"w": "Affray", "t": "A fight.", "r": ["nov-30-evening"]},
+{"w": "Aforetime", "t": "In earlier times.", "r": ["may-28-evening", "jun-12-evening", "aug-27-evening", "aug-28-evening", "sep-15-evening", "dec-23-morning"]},
+{"w": "Ague", "t": "A fever with chills and shaking.", "r": ["aug-30-evening"]},
+{"w": "Ahasuerus", "t": "King Xerxes.", "r": ["nov-28-evening"]},
+{"w": "Alacrity", "t": "Cheerful eagerness.", "r": ["jul-3-evening"]},
+{"w": "Amateur", "t": "Here, someone who loves a thing.", "r": ["may-1-evening"]},
+{"w": "Amazed", "t": "Here, overwhelmed.", "r": ["apr-20-evening"]},
+{"w": "Amiable", "t": "Here, lovely.", "r": ["may-22-evening"]},
+{"w": "Anon", "t": "Soon.", "r": ["nov-9-morning", "nov-16-morning", "nov-22-morning"]},
+{"w": "Antedate", "t": "Enjoy ahead of time.", "r": ["feb-7-evening", "may-13-morning", "jul-20-morning", "dec-1-evening"]},
+{"w": "Antepast", "t": "A foretaste.", "r": ["dec-11-morning"]},
+{"w": "Apace", "t": "Quickly.", "r": ["feb-16-morning", "apr-1-evening", "sep-26-evening"]},
+{"w": "Apologist", "t": "Defender.", "r": ["jan-25-evening"]},
+{"w": "Apothecary", "t": "One who prepares and sells medicines or perfumes.", "r": ["jun-21-morning", "nov-29-evening"]},
+{"w": "Apprehend", "t": "Here, take hold of.", "r": ["jan-27-evening"]},
+{"w": "Apprehension", "t": "Here, understanding.", "r": ["jul-10-evening", "aug-25-morning", "sep-23-morning"]},
+{"w": "Apprehension", "t": "Understanding.", "r": ["jan-4-morning"]},
+{"w": "Approbation", "t": "Approval.", "r": ["oct-5-evening", "nov-10-evening"]},
+{"w": "Argosy", "t": "A large merchant ship.", "r": ["oct-19-evening"]},
+{"w": "Armstrongs", "t": "Large cannons of Spurgeon’s day.", "r": ["aug-8-morning"]},
+{"w": "Article of death", "t": "The moment of death.", "r": ["dec-18-morning"]},
+{"w": "Asahel", "t": "One of David’s men, a fast runner. See 2 Samuel 2:18.", "r": ["may-27-morning"]},
+{"w": "Ass", "t": "A donkey.", "r": ["oct-15-evening"]},
+{"w": "Assuage", "t": "Relieve.", "r": ["mar-3-morning", "mar-3-evening", "may-13-evening"]},
+{"w": "Assuaged", "t": "Relieved.", "r": ["jan-21-evening"]},
+{"w": "Aught", "t": "Anything.", "r": ["feb-28-morning", "aug-16-morning"]},
+{"w": "Avail", "t": "Be of use.", "r": ["feb-29-evening", "mar-6-morning", "apr-13-morning", "apr-21-morning", "may-7-evening", "jul-3-morning", "jul-15-morning", "aug-9-evening", "aug-31-morning", "sep-2-morning", "sep-5-evening", "sep-28-evening", "oct-22-evening", "nov-11-morning", "nov-20-evening", "dec-7-evening", "dec-12-evening"]},
+{"w": "Awful", "t": "Here, filling with awe.", "r": ["jun-26-morning", "jul-8-morning", "jul-11-morning", "oct-31-morning", "nov-1-evening", "nov-2-evening"]},
+{"w": "Aye", "t": "Yes, indeed.", "r": ["jun-27-evening", "oct-5-evening", "oct-16-morning", "dec-10-morning", "dec-11-evening"]},
+{"w": "Baleful", "t": "Harmful.", "r": ["dec-24-evening"]},
+{"w": "Balm in Gilead", "t": "A healing ointment. See Jeremiah 8:22.", "r": ["feb-20-morning", "oct-28-morning"]},
+{"w": "Bands", "t": "Here, chains or cords.", "r": ["mar-21-evening"]},
+{"w": "Bark", "t": "A sailing ship.", "r": ["feb-6-evening", "aug-5-evening", "sep-5-evening"]},
+{"w": "Barque", "t": "A sailing ship.", "r": ["may-30-morning", "sep-14-morning"]},
+{"w": "Basilisks", "t": "Legendary serpents whose stare could kill.", "r": ["jul-25-morning"]},
+{"w": "Beatific", "t": "Supremely happy.", "r": ["dec-20-evening"]},
+{"w": "Beau ideal", "t": "A perfect model.", "r": ["aug-31-evening"]},
+{"w": "Bedew", "t": "Wet with drops, like dew.", "r": ["mar-23-morning", "may-1-morning", "jul-1-evening", "oct-2-morning"]},
+{"w": "Behemoth and leviathan", "t": "Huge beasts in Job 40 and 41.", "r": ["aug-12-morning"]},
+{"w": "Behoves", "t": "Is right or necessary for.", "r": ["sep-26-evening", "nov-21-evening"]},
+{"w": "Belie", "t": "Contradict by the way one lives.", "r": ["jan-12-morning"]},
+{"w": "Benignity", "t": "Kindness.", "r": ["feb-10-evening"]},
+{"w": "Besetting", "t": "Constantly attacking.", "r": ["may-4-morning", "jul-27-evening"]},
+{"w": "Besom", "t": "A broom.", "r": ["jan-26-evening", "aug-8-morning"]},
+{"w": "Bestir", "t": "Stir to action.", "r": ["jan-30-morning", "feb-22-evening", "may-21-evening", "jun-7-evening", "jun-17-evening", "sep-24-evening", "sep-27-evening"]},
+{"w": "Betake oneself", "t": "Go.", "r": ["may-1-morning", "jul-25-evening", "nov-19-evening"]},
+{"w": "Bether", "t": "A Hebrew word for separation. See Song of Solomon 2:17.", "r": ["mar-30-evening"]},
+{"w": "Bethink", "t": "Call to mind.", "r": ["feb-4-morning", "apr-12-evening", "dec-31-evening"]},
+{"w": "Betoken", "t": "Be a sign of.", "r": ["aug-12-evening", "sep-17-morning", "dec-22-evening"]},
+{"w": "Betwixt", "t": "Between.", "r": ["mar-19-morning"]},
+{"w": "Beulah", "t": "The peaceful land near heaven in The Pilgrim’s Progress. See Isaiah 62:4.", "r": ["oct-4-morning"]},
+{"w": "Bible women", "t": "Women who took the Bible from house to house.", "r": ["jun-27-evening"]},
+{"w": "Bills", "t": "Here, written promises to pay.", "r": ["mar-29-evening", "apr-18-evening"]},
+{"w": "Blandishments", "t": "Flattery meant to coax.", "r": ["apr-26-evening"]},
+{"w": "Boanerges", "t": "“Sons of Thunder,” Jesus’ name for James and John. See Mark 3:17.", "r": ["jun-27-evening"]},
+{"w": "Bochim", "t": "“weepers.” See Judges 2:5.", "r": ["jul-30-morning"]},
+{"w": "Boon", "t": "A gift or favor.", "r": ["feb-8-evening", "apr-14-evening", "may-16-evening", "may-20-morning", "jul-27-morning", "aug-16-evening", "sep-8-morning", "oct-1-evening"]},
+{"w": "Bosses", "t": "The raised studs on a shield.", "r": ["jul-21-morning"]},
+{"w": "Bowels", "t": "An older word for the seat of tender feeling, as we use “heart.”", "r": ["jan-4-evening", "feb-29-morning", "mar-24-morning", "jul-29-morning", "sep-27-evening", "nov-24-morning", "dec-7-morning"]},
+{"w": "Broad-church", "t": "The liberal party in the Church of England.", "r": ["sep-25-evening"]},
+{"w": "Broidered", "t": "Embroidered.", "r": ["dec-21-evening"]},
+{"w": "Buckler", "t": "A small round shield.", "r": ["mar-14-evening", "jun-8-morning", "jun-11-evening", "jul-21-morning"]},
+{"w": "Bulwark", "t": "A defensive wall.", "r": ["feb-21-morning", "aug-13-evening", "aug-20-evening", "aug-26-morning", "nov-20-evening"]},
+{"w": "Burden", "t": "Here, the main theme.", "r": ["jul-8-evening"]},
+{"w": "Burgh", "t": "A town.", "r": ["aug-20-evening"]},
+{"w": "Bushel", "t": "A basket for measuring grain.", "r": ["jan-12-evening"]},
+{"w": "Bushel", "t": "A measure for grain, or the basket that holds it.", "r": ["sep-4-evening", "sep-20-morning", "oct-26-morning"]},
+{"w": "Camphire", "t": "Henna, a fragrant plant.", "r": ["may-1-morning"]},
+{"w": "Cankerworm", "t": "A caterpillar that strips plants.", "r": ["jul-24-evening"]},
+{"w": "Cankerworms and palmerworms", "t": "Insects that destroy crops.", "r": ["jul-3-morning"]},
+{"w": "Canticles", "t": "The Song of Solomon.", "r": ["sep-9-evening"]},
+{"w": "Cap and bells", "t": "The costume of a court jester.", "r": ["jan-20-evening"]},
+{"w": "Carbuncle", "t": "A red gem.", "r": ["nov-16-evening"]},
+{"w": "Carefulness", "t": "Here, anxiety.", "r": ["may-11-evening"]},
+{"w": "Carefulness", "t": "Here, worry.", "r": ["sep-6-evening"]},
+{"w": "Carriage", "t": "Here, the way one behaves.", "r": ["may-20-morning"]},
+{"w": "Cassia", "t": "A fragrant spice like cinnamon.", "r": ["feb-15-evening", "jun-10-evening", "jun-21-morning", "nov-27-morning", "dec-26-evening"]},
+{"w": "Cast up", "t": "Built up, as a road is raised above the ground around it.", "r": ["jan-3-evening"]},
+{"w": "Casual ward", "t": "A workhouse room for overnight lodgers.", "r": ["sep-13-evening"]},
+{"w": "Catholicon", "t": "A cure for everything.", "r": ["may-31-evening"]},
+{"w": "Cavil", "t": "Raise petty objections.", "r": ["feb-23-evening", "sep-18-evening", "nov-19-morning", "nov-25-evening"]},
+{"w": "Ceiled", "t": "Paneled.", "r": ["mar-16-morning"]},
+{"w": "Censer", "t": "A vessel for burning incense.", "r": ["feb-6-evening", "mar-22-morning", "nov-17-morning", "nov-20-morning"]},
+{"w": "Chafed", "t": "Here, rubbed.", "r": ["aug-21-morning"]},
+{"w": "Chambers of imagery", "t": "Hidden rooms of idols. See Ezekiel 8:12.", "r": ["sep-28-evening"]},
+{"w": "Charity", "t": "Here, love.", "r": ["may-20-morning", "jul-26-morning", "jul-31-evening"]},
+{"w": "Charnel house", "t": "A building for the bones of the dead.", "r": ["jun-26-evening"]},
+{"w": "Cheapside", "t": "A busy shopping street in London.", "r": ["mar-16-morning"]},
+{"w": "Chrysolite", "t": "A yellow-green gem.", "r": ["jul-10-morning"]},
+{"w": "Churl", "t": "A rude, stingy person.", "r": ["oct-26-morning"]},
+{"w": "Clarions", "t": "Trumpets.", "r": ["may-13-evening"]},
+{"w": "Closes with", "t": "Here, comes to terms with.", "r": ["may-15-morning"]},
+{"w": "Closet", "t": "A small private room for prayer.", "r": ["jan-19-morning", "feb-26-morning", "may-24-morning", "jul-15-morning", "aug-11-morning", "sep-14-evening", "oct-11-morning", "oct-12-morning", "oct-18-morning", "nov-9-morning"]},
+{"w": "Closets", "t": "Small private rooms.", "r": ["jan-17-evening"]},
+{"w": "Cloy", "t": "Sicken by too much.", "r": ["mar-9-evening"]},
+{"w": "Cloyed", "t": "Sickened by having too much.", "r": ["jan-4-morning"]},
+{"w": "Cockatrice", "t": "A legendary deadly serpent.", "r": ["may-30-evening"]},
+{"w": "Comfortable", "t": "Comforting.", "r": ["jan-5-evening", "feb-6-morning", "feb-24-evening", "feb-25-evening", "apr-21-morning", "may-30-morning", "sep-27-morning", "oct-7-morning", "dec-5-morning", "dec-8-morning"]},
+{"w": "Comfortably", "t": "Bringing comfort.", "r": ["mar-29-evening"]},
+{"w": "Communicate", "t": "Here, share or give.", "r": ["jun-18-morning"]},
+{"w": "Compass", "t": "Here, bring about.", "r": ["dec-7-evening"]},
+{"w": "Compass", "t": "Take in completely.", "r": ["jan-27-evening", "sep-21-evening"]},
+{"w": "Compass", "t": "Travel around. See Matthew 23:15.", "r": ["mar-2-morning"]},
+{"w": "Compassed", "t": "Here, brought about.", "r": ["dec-24-morning"]},
+{"w": "Complacence", "t": "Here, delight.", "r": ["mar-20-evening", "sep-23-morning"]},
+{"w": "Complacency", "t": "Here, delight.", "r": ["dec-26-morning", "dec-28-morning"]},
+{"w": "Complacency", "t": "Here, quiet delight, with no hint of smugness.", "r": ["jan-5-evening"]},
+{"w": "Compunction", "t": "The sting of guilt.", "r": ["apr-28-evening"]},
+{"w": "Condescension", "t": "Here, kindly stooping to someone lower.", "r": ["feb-22-morning", "mar-30-morning", "may-8-evening", "may-9-morning", "sep-13-evening", "dec-6-morning", "dec-21-morning"]},
+{"w": "Confessors", "t": "People who suffered for confessing Christ.", "r": ["apr-20-evening"]},
+{"w": "Conflagration", "t": "A great fire.", "r": ["nov-2-morning"]},
+{"w": "Confound", "t": "Mix together.", "r": ["jan-5-morning"]},
+{"w": "Conversation", "t": "Here, way of life.", "r": ["jan-12-morning", "jan-30-morning", "feb-19-evening", "mar-11-morning", "mar-12-evening", "mar-14-morning", "jun-15-morning", "jun-21-evening", "jul-12-morning", "sep-6-morning", "sep-16-morning", "nov-2-evening", "nov-9-morning", "nov-10-evening", "nov-16-evening", "nov-19-morning", "nov-28-morning"]},
+{"w": "Cony", "t": "A rock badger.", "r": ["nov-1-evening"]},
+{"w": "Cony", "t": "A small animal, like a rabbit, that lives among rocks.", "r": ["nov-20-evening"]},
+{"w": "Cordage", "t": "The ropes of a ship.", "r": ["sep-7-evening"]},
+{"w": "Cordial", "t": "Here, a strengthening drink.", "r": ["may-3-evening", "aug-17-morning", "oct-28-morning"]},
+{"w": "Corn", "t": "Grain, such as wheat or barley.", "r": ["mar-24-evening", "may-2-morning", "may-10-evening", "may-15-morning", "may-21-evening", "jun-9-evening", "jun-20-morning", "jul-3-morning", "jul-20-morning", "aug-1-morning", "aug-2-evening", "aug-4-evening", "oct-12-morning", "nov-4-morning"]},
+{"w": "Cot", "t": "A small cottage.", "r": ["mar-12-morning"]},
+{"w": "Coulter", "t": "The blade on a plow that cuts the soil.", "r": ["mar-2-morning"]},
+{"w": "Countermined", "t": "Dug tunnels to destroy an enemy’s tunnels.", "r": ["jan-11-evening"]},
+{"w": "Countersign", "t": "Here, a password.", "r": ["jun-5-evening"]},
+{"w": "Counting-house", "t": "A business office.", "r": ["jan-20-evening"]},
+{"w": "Crab", "t": "A wild apple tree with small, sour fruit.", "r": ["jul-13-morning"]},
+{"w": "Creature", "t": "Anything created.", "r": ["feb-17-morning", "apr-14-evening", "apr-26-morning", "may-16-evening", "jun-8-evening", "jun-17-morning", "jun-25-evening", "aug-9-morning", "aug-13-evening", "sep-12-morning", "sep-14-morning", "sep-16-morning", "sep-24-morning", "oct-11-morning", "oct-28-evening", "nov-13-morning", "nov-22-evening", "nov-23-morning", "dec-31-morning"]},
+{"w": "Cruse", "t": "A small jar for oil or water.", "r": ["jan-6-morning"]},
+{"w": "Cruse", "t": "A small jar.", "r": ["oct-5-morning"]},
+{"w": "Cumber", "t": "Burden or hinder.", "r": ["may-20-evening"]},
+{"w": "Cumbered", "t": "Weighed down.", "r": ["jan-24-evening"]},
+{"w": "Cunning", "t": "Here, skillful.", "r": ["dec-21-evening"]},
+{"w": "Curiously", "t": "Here, skillfully.", "r": ["aug-8-morning"]},
+{"w": "Curiously wrought", "t": "Skillfully made.", "r": ["dec-21-evening"]},
+{"w": "Dastard", "t": "A coward.", "r": ["nov-14-morning"]},
+{"w": "Daub", "t": "A crude painting.", "r": ["jan-28-evening"]},
+{"w": "De profundis", "t": "Latin for “out of the depths.” See Psalm 130:1.", "r": ["oct-8-evening"]},
+{"w": "Decry", "t": "Speak against.", "r": ["sep-2-morning"]},
+{"w": "Delectable Mountains", "t": "A place of rest in Bunyan’s The Pilgrim’s Progress.", "r": ["jan-25-morning"]},
+{"w": "Denizen", "t": "An inhabitant.", "r": ["mar-16-morning"]},
+{"w": "Diadem", "t": "A crown.", "r": ["apr-23-evening", "apr-27-evening", "jul-22-evening", "jul-26-evening", "dec-30-morning"]},
+{"w": "Discomfited", "t": "Defeated.", "r": ["apr-16-evening"]},
+{"w": "Discover", "t": "Here, reveal.", "r": ["feb-1-morning", "may-22-evening", "jun-23-evening", "sep-12-evening"]},
+{"w": "Discovered", "t": "Here, revealed.", "r": ["oct-7-morning"]},
+{"w": "Disinterested", "t": "Here, unselfish.", "r": ["dec-7-morning"]},
+{"w": "Dispensation", "t": "Here, a way God deals with people.", "r": ["dec-16-morning"]},
+{"w": "Dissent", "t": "Here, refusing to belong to the state church.", "r": ["jun-27-morning"]},
+{"w": "Divers", "t": "Various.", "r": ["jan-20-evening"]},
+{"w": "Divine", "t": "Here, a minister or theologian.", "r": ["jan-15-evening", "feb-9-morning", "mar-22-evening", "may-8-morning", "jun-27-evening", "jul-20-morning", "sep-25-evening"]},
+{"w": "Dole", "t": "A free share of food or money given to the poor.", "r": ["dec-5-morning"]},
+{"w": "Dolorous", "t": "Mournful.", "r": ["jan-1-evening", "apr-3-morning", "apr-3-evening", "jun-14-evening"]},
+{"w": "Draught", "t": "A drink.", "r": ["feb-1-evening", "mar-19-evening", "jul-15-evening", "sep-19-evening", "oct-6-morning", "oct-8-morning", "dec-31-morning"]},
+{"w": "Draughts", "t": "Long drinks.", "r": ["jan-4-morning"]},
+{"w": "Dropsy", "t": "Swelling caused by fluid.", "r": ["may-7-morning"]},
+{"w": "Dross", "t": "The waste left when metal is melted.", "r": ["mar-7-evening", "apr-30-morning", "may-24-evening", "jun-19-morning", "jul-17-evening", "oct-23-morning", "dec-7-morning"]},
+{"w": "Dryshod", "t": "With dry feet.", "r": ["mar-29-morning"]},
+{"w": "Dumb", "t": "Unable to speak.", "r": ["nov-13-evening"]},
+{"w": "Dust of the balance", "t": "The dust on a pair of scales, too light to affect the weight. See Isaiah 40:15.", "r": ["jan-6-morning"]},
+{"w": "Ebenezer", "t": "“stone of help.”", "r": ["dec-29-morning"]},
+{"w": "Ebullition", "t": "A sudden overflow of feeling.", "r": ["aug-14-morning"]},
+{"w": "Economy", "t": "Here, the way God orders things.", "r": ["dec-13-morning"]},
+{"w": "Efficacy", "t": "Power to do what is intended.", "r": ["jan-27-morning", "apr-16-morning", "apr-18-morning", "may-11-morning", "jun-18-morning", "aug-17-morning", "dec-5-morning", "dec-8-evening"]},
+{"w": "Effulgence", "t": "Radiant brightness.", "r": ["aug-3-morning", "oct-20-morning"]},
+{"w": "Elias", "t": "Elijah, in the Greek form of his name.", "r": ["jan-2-morning", "may-19-evening"]},
+{"w": "Emulation", "t": "Jealous rivalry.", "r": ["jan-8-morning"]},
+{"w": "Engaged", "t": "Here, pledged.", "r": ["feb-23-morning", "dec-11-morning"]},
+{"w": "Engagement", "t": "Here, promise.", "r": ["dec-22-morning"]},
+{"w": "Engagements", "t": "Promises.", "r": ["apr-28-morning", "nov-6-evening", "nov-16-evening"]},
+{"w": "Engines", "t": "Here, weapons of war.", "r": ["aug-7-evening"]},
+{"w": "Enjoins", "t": "Commands.", "r": ["jan-25-evening"]},
+{"w": "Entailed", "t": "Legally bound to pass to the heir, so it can’t be lost.", "r": ["jan-10-morning"]},
+{"w": "Entailed", "t": "Of property: legally bound to pass to the heirs and can’t be sold away from them.", "r": ["jan-3-morning"]},
+{"w": "Entailed", "t": "Settled on someone for good.", "r": ["nov-25-morning"]},
+{"w": "Ephah and hin", "t": "Measures for grain and for liquids.", "r": ["sep-4-evening"]},
+{"w": "Ere", "t": "Before.", "r": ["feb-2-evening", "feb-22-evening", "feb-23-evening", "feb-27-morning", "mar-13-morning", "apr-1-evening", "apr-2-morning", "apr-9-evening", "apr-20-morning", "may-7-evening", "may-9-morning", "may-13-morning", "may-17-evening", "may-28-morning", "jun-3-morning", "jun-5-evening", "jun-12-evening", "jul-24-morning", "jul-24-evening", "jul-30-morning", "aug-7-evening", "aug-23-morning", "sep-3-evening", "sep-11-morning", "oct-1-evening", "oct-27-evening", "nov-24-evening", "dec-4-morning", "dec-15-evening", "dec-24-morning", "dec-25-evening", "dec-29-evening", "dec-31-morning", "dec-31-evening"]},
+{"w": "Ere long", "t": "Before long.", "r": ["jan-10-morning", "jan-21-evening"]},
+{"w": "Esaias", "t": "Isaiah, in the Greek form of his name.", "r": ["mar-20-morning"]},
+{"w": "Escalade", "t": "Climbing the walls with ladders.", "r": ["nov-3-evening"]},
+{"w": "Escutcheon", "t": "A shield with a family’s coat of arms.", "r": ["jul-8-morning"]},
+{"w": "Eshcol", "t": "The valley where Israel’s spies cut a huge cluster of grapes. See Numbers 13:23.", "r": ["may-15-morning", "jul-20-morning", "aug-3-morning", "oct-28-morning"]},
+{"w": "Eshcol’s clusters", "t": "The grapes the spies brought back from Canaan. See Numbers 13:23.", "r": ["jan-29-morning"]},
+{"w": "Espousal", "t": "Betrothal.", "r": ["feb-11-evening", "dec-12-evening"]},
+{"w": "Espousals", "t": "Betrothal.", "r": ["jan-25-morning"]},
+{"w": "Espoused", "t": "Pledged in marriage.", "r": ["jan-7-evening", "jul-22-morning", "oct-4-evening", "nov-5-evening"]},
+{"w": "Estate", "t": "Condition in life.", "r": ["jan-8-evening", "mar-30-morning", "apr-12-evening", "may-9-morning", "may-18-evening", "jun-15-morning", "jun-19-morning", "jul-9-evening", "jul-16-evening", "jul-29-morning", "oct-31-evening"]},
+{"w": "Excelsior", "t": "Latin for “ever higher.”", "r": ["may-26-evening"]},
+{"w": "Exchange", "t": "The place where merchants met to trade.", "r": ["jan-12-evening"]},
+{"w": "Exchequer", "t": "A royal treasury.", "r": ["apr-5-evening"]},
+{"w": "Execrate", "t": "Detest or curse.", "r": ["dec-12-evening"]},
+{"w": "Experimental", "t": "Here, known by experience.", "r": ["may-8-evening", "jul-8-evening", "jul-15-morning", "sep-9-morning", "sep-18-morning"]},
+{"w": "Experimentally", "t": "Here, by experience.", "r": ["feb-29-morning", "mar-4-evening", "may-16-evening", "jul-27-morning", "sep-17-morning", "oct-13-morning", "nov-2-evening", "nov-13-morning"]},
+{"w": "Expostulate", "t": "Reason earnestly with someone.", "r": ["jul-20-evening", "nov-22-morning"]},
+{"w": "Extremities", "t": "Times of desperate need.", "r": ["jan-14-evening"]},
+{"w": "Eyrie", "t": "An eagle’s nest.", "r": ["nov-25-morning"]},
+{"w": "Fagot", "t": "A bundle of sticks for burning.", "r": ["jun-11-evening"]},
+{"w": "Fain", "t": "Gladly.", "r": ["feb-23-evening", "mar-13-morning", "mar-31-morning", "apr-1-evening", "aug-5-evening", "sep-12-morning", "oct-17-evening", "nov-30-evening", "dec-31-evening"]},
+{"w": "Fan", "t": "A tool for tossing grain so the wind carries off the chaff.", "r": ["jun-20-morning"]},
+{"w": "Farthing", "t": "The smallest British coin, a quarter of a penny.", "r": ["may-20-morning", "aug-10-evening", "nov-15-morning"]},
+{"w": "Fast", "t": "Here, firmly.", "r": ["mar-3-morning"]},
+{"w": "Fat of kidneys of wheat", "t": "The finest wheat. See Deuteronomy 32:14.", "r": ["aug-8-evening"]},
+{"w": "Felix", "t": "The governor who put off Paul’s message. See Acts 24:25.", "r": ["dec-31-evening"]},
+{"w": "Fen", "t": "A marsh.", "r": ["jul-19-evening"]},
+{"w": "Fiat", "t": "A decree that brings something about.", "r": ["jan-5-morning"]},
+{"w": "Fie", "t": "Shame.", "r": ["jan-22-morning"]},
+{"w": "Fillet", "t": "A headband.", "r": ["may-28-evening"]},
+{"w": "Flagon", "t": "A large bottle for wine.", "r": ["apr-25-evening", "jun-30-morning"]},
+{"w": "Foil", "t": "Here, a dark background that makes a jewel shine.", "r": ["jul-6-evening"]},
+{"w": "Foil", "t": "Metal leaf set behind a gem to make it shine.", "r": ["feb-18-morning"]},
+{"w": "Fondly", "t": "Here, foolishly.", "r": ["jun-24-morning"]},
+{"w": "Fowler", "t": "One who traps birds.", "r": ["jan-24-morning"]},
+{"w": "Frame", "t": "Here, a state of mind.", "r": ["jun-28-morning"]},
+{"w": "Frames", "t": "Here, states of mind.", "r": ["mar-6-evening", "sep-9-morning", "oct-23-evening", "oct-27-evening"]},
+{"w": "Free of", "t": "Here, members of.", "r": ["may-31-morning"]},
+{"w": "Freighted", "t": "Loaded.", "r": ["jan-13-morning"]},
+{"w": "Fustian", "t": "Rough cloth for work clothes. Broadcloth: fine cloth for good clothes.", "r": ["jun-13-morning"]},
+{"w": "Gabbatha", "t": "The stone pavement where Pilate judged Jesus. See John 19:13.", "r": ["apr-10-morning"]},
+{"w": "Gainsay", "t": "Deny or contradict.", "r": ["apr-2-morning", "may-8-morning"]},
+{"w": "Gale", "t": "Here, a good sailing wind.", "r": ["jan-30-morning"]},
+{"w": "Gall", "t": "Something very bitter.", "r": ["feb-20-morning"]},
+{"w": "Gave no credit to", "t": "Did not believe.", "r": ["jan-4-evening"]},
+{"w": "Gird", "t": "Fasten on, as with a belt.", "r": ["mar-11-morning", "jul-28-evening", "sep-10-morning", "oct-11-morning", "oct-14-morning"]},
+{"w": "Gird up the loins", "t": "Get ready for action.", "r": ["jan-31-evening"]},
+{"w": "Glass", "t": "A mirror.", "r": ["jun-4-morning", "jun-10-evening", "oct-27-evening"]},
+{"w": "Gloria in excelsis", "t": "“Glory in the highest.”", "r": ["oct-8-evening"]},
+{"w": "Gnosticism", "t": "Early false teaching that salvation comes by secret knowledge.", "r": ["sep-25-evening"]},
+{"w": "Gordian knot", "t": "A knot no one can untie.", "r": ["apr-18-morning", "aug-7-morning"]},
+{"w": "Goshen", "t": "Where Israel had light while Egypt was dark. See Exodus 10:23.", "r": ["apr-29-morning"]},
+{"w": "Gourd", "t": "A fast-growing vine.", "r": ["feb-12-morning", "mar-7-evening", "dec-9-evening"]},
+{"w": "Gourd", "t": "A plant like the one that shaded Jonah. See Jonah 4:6.", "r": ["oct-6-morning"]},
+{"w": "Halting", "t": "Here, stumbling.", "r": ["jul-7-morning", "sep-11-evening"]},
+{"w": "Hap", "t": "Chance.", "r": ["oct-25-evening"]},
+{"w": "Hard by", "t": "Close beside.", "r": ["jan-4-morning"]},
+{"w": "Hart", "t": "A male deer.", "r": ["dec-10-morning"]},
+{"w": "Hearken", "t": "Listen.", "r": ["jul-1-evening", "jul-6-morning", "sep-30-morning", "oct-18-evening", "oct-30-evening"]},
+{"w": "Heartsease", "t": "A wild pansy.", "r": ["may-1-morning"]},
+{"w": "Hephzibah", "t": "“My delight is in her.” See Isaiah 62:4.", "r": ["mar-26-evening"]},
+{"w": "Heretofore", "t": "Until now.", "r": ["jun-18-morning", "aug-1-evening"]},
+{"w": "Hies", "t": "Hurries.", "r": ["jan-14-evening"]},
+{"w": "Hoarfrost", "t": "White frost.", "r": ["dec-1-morning"]},
+{"w": "Hoary", "t": "White or gray with age.", "r": ["apr-18-evening"]},
+{"w": "Hodman", "t": "A laborer who carries bricks.", "r": ["aug-14-evening"]},
+{"w": "Holden", "t": "Held back.", "r": ["oct-29-evening"]},
+{"w": "Holdfasts", "t": "Things that grip and hold firmly, like clamps.", "r": ["jan-7-evening"]},
+{"w": "Horse-leech", "t": "A bloodsucker. See Proverbs 30:15.", "r": ["nov-16-morning"]},
+{"w": "Humour", "t": "Here, mood or liking.", "r": ["jun-23-morning"]},
+{"w": "Husbandman", "t": "A farmer.", "r": ["mar-1-morning", "may-13-morning", "may-13-evening", "may-25-morning", "jun-18-evening", "jul-1-evening", "aug-4-evening", "aug-13-morning", "sep-30-morning", "nov-11-evening"]},
+{"w": "Husbandry", "t": "Farming.", "r": ["sep-8-morning"]},
+{"w": "Hyssop", "t": "A plant used for sprinkling in Old Testament cleansing.", "r": ["aug-15-morning"]},
+{"w": "Ignominiously", "t": "In public disgrace.", "r": ["jan-26-evening"]},
+{"w": "Ill-favoured", "t": "Here, bad-looking.", "r": ["jul-3-morning"]},
+{"w": "Ill-favoured", "t": "Here, unattractive.", "r": ["nov-14-evening"]},
+{"w": "Illimitable", "t": "Without limit.", "r": ["feb-4-morning"]},
+{"w": "Immured", "t": "Shut in by walls.", "r": ["jun-26-evening"]},
+{"w": "Import", "t": "Here, mean.", "r": ["aug-31-evening"]},
+{"w": "Imports", "t": "Here, means.", "r": ["nov-28-morning"]},
+{"w": "Importunate", "t": "Persistent in asking.", "r": ["mar-22-morning", "sep-9-morning", "dec-7-evening"]},
+{"w": "Importunity", "t": "Persistent asking.", "r": ["may-24-morning", "aug-7-evening", "sep-10-evening", "sep-28-evening", "oct-8-evening", "nov-12-evening"]},
+{"w": "Impotent", "t": "Here, unable to walk.", "r": ["may-7-evening", "may-8-morning"]},
+{"w": "Imprimatur", "t": "Official approval.", "r": ["jun-9-evening"]},
+{"w": "Indefatigable", "t": "Never tiring.", "r": ["may-9-evening", "dec-11-morning"]},
+{"w": "Indentures", "t": "A legal contract.", "r": ["may-5-morning"]},
+{"w": "Ineffable", "t": "Too great for words.", "r": ["jul-20-morning", "nov-4-evening", "dec-12-evening"]},
+{"w": "Insipid", "t": "Tasteless.", "r": ["jun-13-evening"]},
+{"w": "Instant", "t": "Here, urgent and constant.", "r": ["dec-9-morning"]},
+{"w": "Intercourse", "t": "Here, close fellowship.", "r": ["jan-29-evening", "feb-17-morning", "mar-9-evening", "apr-10-evening", "may-27-morning", "jun-7-morning", "jul-31-morning", "aug-22-morning", "sep-10-morning", "sep-16-morning", "oct-3-morning", "nov-21-evening"]},
+{"w": "Interest", "t": "A share or claim.", "r": ["jan-16-evening", "apr-17-evening", "may-9-morning", "may-21-morning", "jun-16-evening", "jun-19-evening", "jun-25-evening", "aug-26-morning", "sep-3-morning", "oct-4-evening", "dec-25-morning"]},
+{"w": "Jangling", "t": "Noisy quarreling.", "r": ["sep-7-evening"]},
+{"w": "Jealous", "t": "Here, watchful.", "r": ["mar-27-morning", "may-21-morning", "sep-11-evening", "oct-13-morning"]},
+{"w": "Jealously", "t": "Here, watchfully.", "r": ["jul-23-morning"]},
+{"w": "Jealousy", "t": "Here, watchful concern.", "r": ["mar-14-evening", "sep-24-morning"]},
+{"w": "Jehovah Nissi", "t": "“The LORD is my banner.” See Exodus 17:15.", "r": ["jun-2-morning"]},
+{"w": "Jehovah Rophi", "t": "“The LORD who heals.” See Exodus 15:26.", "r": ["jun-2-morning"]},
+{"w": "Jehovah-rophi", "t": "“The LORD who heals.” See Exodus 15:26.", "r": ["feb-20-morning"]},
+{"w": "Jeremy", "t": "Jeremiah.", "r": ["nov-20-morning"]},
+{"w": "Jeshurun", "t": "A name for Israel. See Deuteronomy 32:15.", "r": ["dec-13-morning"]},
+{"w": "Jeshurun", "t": "A poetic name for Israel.", "r": ["apr-27-evening"]},
+{"w": "Journeymen", "t": "Hired workers.", "r": ["dec-11-evening"]},
+{"w": "Kedar", "t": "A desert tribe. See Psalm 120:5.", "r": ["apr-25-morning", "jul-22-morning"]},
+{"w": "Kedar", "t": "A desert tribe. See Song of Solomon 1:5-6.", "r": ["may-27-evening"]},
+{"w": "Kine", "t": "Cows.", "r": ["jul-3-morning"]},
+{"w": "Knit", "t": "Here, set into fruit.", "r": ["jun-20-evening"]},
+{"w": "Lachrymatory", "t": "A small bottle for tears.", "r": ["nov-3-morning"]},
+{"w": "Languish", "t": "Grow weak.", "r": ["apr-8-evening", "may-22-evening", "jul-3-morning", "aug-28-evening", "oct-19-evening"]},
+{"w": "Lapidary", "t": "One who cuts and polishes gems.", "r": ["dec-30-morning"]},
+{"w": "Large room", "t": "Here, an open space. See Psalm 31:8.", "r": ["apr-24-morning"]},
+{"w": "Latchet", "t": "A strap for a shoe.", "r": ["dec-11-evening"]},
+{"w": "Laud", "t": "Praise.", "r": ["aug-1-evening"]},
+{"w": "Lave", "t": "Wash.", "r": ["apr-9-morning"]},
+{"w": "Lead your captivity captive", "t": "Take your captors captive. See Judges 5:12.", "r": ["dec-1-evening"]},
+{"w": "Leading captivity captive", "t": "Taking the captors captive. See Ephesians 4:8.", "r": ["dec-3-evening"]},
+{"w": "Leaguered", "t": "Besieged.", "r": ["oct-20-evening"]},
+{"w": "Lees", "t": "The sediment in wine, which deepens its flavor.", "r": ["may-17-morning", "aug-22-evening", "oct-28-morning"]},
+{"w": "Legal", "t": "Here, relying on law-keeping instead of grace.", "r": ["feb-10-evening", "sep-6-evening", "nov-6-morning"]},
+{"w": "Let", "t": "Here, hinder.", "r": ["sep-19-morning"]},
+{"w": "Leviathan", "t": "The great sea beast of Job 41.", "r": ["nov-3-evening"]},
+{"w": "Lictor", "t": "An officer who carried rods before a Roman magistrate.", "r": ["mar-31-morning"]},
+{"w": "Liege", "t": "Owed loyalty and service.", "r": ["apr-7-morning"]},
+{"w": "Lime-twigs", "t": "Twigs smeared with glue to catch birds.", "r": ["jun-26-evening"]},
+{"w": "Linsey-wolsey", "t": "Cloth of mixed linen and wool, which the Law did not allow. See Deuteronomy 22:11.", "r": ["aug-13-evening"]},
+{"w": "Lintel", "t": "The beam across the top of a doorway.", "r": ["aug-13-evening"]},
+{"w": "Lively", "t": "Here, living.", "r": ["sep-15-morning"]},
+{"w": "Livery", "t": "The uniform worn by a household’s servants.", "r": ["jan-9-evening", "mar-12-evening", "may-17-evening"]},
+{"w": "Lodestone", "t": "A natural magnet.", "r": ["mar-9-morning", "oct-21-morning"]},
+{"w": "Lot", "t": "Here, one’s place in life.", "r": ["dec-19-morning"]},
+{"w": "Lowering", "t": "Here, dark and threatening.", "r": ["aug-6-morning"]},
+{"w": "Lowers", "t": "Here, grows dark and threatening.", "r": ["feb-12-morning"]},
+{"w": "Madam Bubble", "t": "A character in Bunyan’s The Pilgrim’s Progress who stands for the world’s temptations.", "r": ["jul-25-morning"]},
+{"w": "Magazines", "t": "Here, storehouses.", "r": ["feb-22-evening"]},
+{"w": "Malady", "t": "An illness.", "r": ["may-11-evening", "may-31-evening", "nov-3-evening"]},
+{"w": "Malcham", "t": "Milcom, the god of the Ammonites.", "r": ["nov-14-morning"]},
+{"w": "Mammon", "t": "Riches, treated as a god.", "r": ["may-4-morning", "dec-4-evening"]},
+{"w": "Mammonites", "t": "People who live for money.", "r": ["oct-14-evening"]},
+{"w": "Mattock", "t": "A tool like a pickaxe.", "r": ["mar-2-morning"]},
+{"w": "Mean", "t": "Low or unworthy.", "r": ["jan-7-morning", "mar-2-morning", "apr-2-morning", "apr-19-morning", "apr-29-evening", "may-27-evening", "jun-3-morning", "oct-21-evening", "dec-6-morning", "dec-15-evening"]},
+{"w": "Meanest", "t": "Lowliest.", "r": ["mar-15-morning"]},
+{"w": "Meat", "t": "Here, food of any kind.", "r": ["mar-4-evening", "mar-19-evening", "jun-9-evening", "aug-9-morning", "oct-16-morning", "oct-25-morning", "nov-23-morning", "nov-23-evening"]},
+{"w": "Meet", "t": "Fit.", "r": ["jan-22-evening", "may-28-morning", "jun-10-morning", "jun-22-morning", "sep-9-evening", "oct-10-morning"]},
+{"w": "Meet", "t": "Fitting.", "r": ["aug-8-evening"]},
+{"w": "Meetness", "t": "Fitness.", "r": ["jul-12-morning"]},
+{"w": "Melioration", "t": "Improvement.", "r": ["jan-8-morning"]},
+{"w": "Meroz", "t": "A town cursed for not joining the battle. See Judges 5:23.", "r": ["aug-5-evening"]},
+{"w": "Mess", "t": "A portion of food. Benjamin’s was five times larger than his brothers’. See Genesis 43:34.", "r": ["mar-4-evening"]},
+{"w": "Methinks", "t": "It seems to me.", "r": ["jan-29-morning", "may-15-evening", "jun-1-evening", "jul-20-evening"]},
+{"w": "Miasma", "t": "Foul, unhealthy air.", "r": ["apr-4-evening", "apr-17-evening"]},
+{"w": "Missives", "t": "Letters.", "r": ["mar-24-morning"]},
+{"w": "Mitre", "t": "The turban worn by the high priest.", "r": ["jun-18-morning", "oct-24-evening"]},
+{"w": "Mizar and Hermon", "t": "Places where the psalmist remembered God. See Psalm 42:6.", "r": ["jan-25-morning", "mar-18-evening"]},
+{"w": "Morsel", "t": "A small bite.", "r": ["may-20-morning", "aug-10-morning", "oct-10-evening", "dec-1-morning"]},
+{"w": "Mortified", "t": "Here, denied what the flesh wants.", "r": ["may-26-evening"]},
+{"w": "Mortify", "t": "Put to death.", "r": ["jan-19-morning", "feb-8-evening"]},
+{"w": "Mortise", "t": "A slot cut to receive the end of a beam.", "r": ["nov-27-evening"]},
+{"w": "Multum in parvo", "t": "Latin for “much in little.”", "r": ["jan-14-morning"]},
+{"w": "Munition", "t": "A fortress.", "r": ["feb-28-evening", "nov-9-evening"]},
+{"w": "Munitions", "t": "Here, fortresses.", "r": ["oct-28-morning", "nov-20-evening"]},
+{"w": "Munitions", "t": "Here, fortresses. See Isaiah 33:16.", "r": ["aug-22-evening"]},
+{"w": "Myrmidons", "t": "Followers who obey without question.", "r": ["nov-30-evening"]},
+{"w": "Myrrh", "t": "A costly, bitter perfume.", "r": ["feb-15-evening", "apr-13-morning", "jun-10-evening", "jun-21-morning", "nov-5-evening", "nov-27-morning", "dec-26-evening"]},
+{"w": "Naughty", "t": "Here, wicked.", "r": ["sep-27-evening"]},
+{"w": "Nehushtan", "t": "A name for the bronze serpent of Moses after Israel worshiped it. See 2 Kings 18:4.", "r": ["oct-16-evening"]},
+{"w": "Neology", "t": "New teaching that explained away the miracles of the Bible.", "r": ["sep-25-evening"]},
+{"w": "Nether", "t": "Lower.", "r": ["apr-28-evening", "jul-1-morning", "aug-1-evening", "oct-27-morning"]},
+{"w": "Niggardly", "t": "“Niggardly” is an old word for “stingy” with no connection to race.", "r": ["may-23-evening"]},
+{"w": "Night-bell", "t": "A bell for calling a doctor at night.", "r": ["may-3-evening"]},
+{"w": "Non plus", "t": "A loss for what to do.", "r": ["jul-7-morning"]},
+{"w": "Non-suited", "t": "Having one’s case thrown out of court.", "r": ["sep-28-evening"]},
+{"w": "Noph and Tahapanes", "t": "Cities in Egypt.", "r": ["jul-20-evening"]},
+{"w": "Note of hand", "t": "A written promise to pay.", "r": ["apr-28-morning"]},
+{"w": "Nought", "t": "Nothing.", "r": ["jan-22-evening"]},
+{"w": "Obdurate", "t": "Stubbornly hard.", "r": ["jan-11-morning", "apr-28-evening"]},
+{"w": "Oblation", "t": "An offering.", "r": ["feb-6-evening", "nov-29-evening"]},
+{"w": "Odoriferous", "t": "Fragrant.", "r": ["jun-22-morning"]},
+{"w": "Old corn", "t": "Stored grain from an earlier harvest.", "r": ["jan-1-morning"]},
+{"w": "Old man", "t": "Here, our old sinful nature.", "r": ["apr-23-morning"]},
+{"w": "On its beam-ends", "t": "Tipped over on its side.", "r": ["aug-31-morning"]},
+{"w": "On our beam ends", "t": "Tipped over on our side.", "r": ["sep-22-evening"]},
+{"w": "Ophthalmia", "t": "A disease of the eyes.", "r": ["may-7-morning", "jul-24-evening"]},
+{"w": "Oratory", "t": "Here, a place for prayer.", "r": ["nov-12-evening"]},
+{"w": "Oriental", "t": "Here, of the ancient Near East.", "r": ["dec-19-evening"]},
+{"w": "Osier", "t": "A willow that bends easily.", "r": ["aug-15-evening"]},
+{"w": "Outlandish", "t": "Foreign.", "r": ["mar-16-morning"]},
+{"w": "Own", "t": "Here, acknowledge.", "r": ["mar-12-morning", "apr-27-evening"]},
+{"w": "Own", "t": "Here, admit.", "r": ["jul-24-evening", "aug-12-morning", "aug-30-evening"]},
+{"w": "Own", "t": "Here, claim as his own.", "r": ["nov-4-morning"]},
+{"w": "Own", "t": "Here, claim as one’s own.", "r": ["oct-31-evening"]},
+{"w": "Owned", "t": "Here, confessed.", "r": ["jul-15-evening"]},
+{"w": "Owns", "t": "Here, confesses.", "r": ["aug-13-morning"]},
+{"w": "Paeans", "t": "Songs of triumph.", "r": ["apr-7-morning"]},
+{"w": "Palliate", "t": "Make something seem less bad.", "r": ["mar-11-morning", "apr-2-morning"]},
+{"w": "Palsied", "t": "Paralyzed.", "r": ["sep-7-morning"]},
+{"w": "Palsy", "t": "Paralysis.", "r": ["may-7-morning"]},
+{"w": "Papists", "t": "An old and unfriendly name for Roman Catholics.", "r": ["mar-2-morning"]},
+{"w": "Papists", "t": "An old and unfriendly name for Roman Catholics. Sectaries: members of sects.", "r": ["sep-2-morning"]},
+{"w": "Papists", "t": "An old and unfriendly name for Roman Catholics. This is the Gunpowder Plot.", "r": ["nov-5-morning"]},
+{"w": "Parley", "t": "Talk or bargain.", "r": ["jan-31-evening"]},
+{"w": "Parsimony", "t": "Stinginess.", "r": ["oct-26-morning"]},
+{"w": "Paschal", "t": "Of the Passover.", "r": ["oct-5-morning"]},
+{"w": "Passionate", "t": "Here, quick-tempered.", "r": ["jul-13-morning"]},
+{"w": "Paste", "t": "Glass cut to look like a gem.", "r": ["jan-8-evening"]},
+{"w": "Peculiar", "t": "Here, belonging specially to someone.", "r": ["mar-4-evening", "mar-20-evening", "apr-3-evening", "apr-10-evening", "may-4-evening", "may-5-morning", "may-12-morning", "may-25-evening", "jul-9-evening", "jul-18-morning", "jul-26-evening", "aug-3-evening", "aug-4-morning", "aug-20-evening", "aug-31-morning", "oct-21-evening", "oct-27-evening", "nov-12-evening", "dec-9-morning", "dec-9-evening"]},
+{"w": "Pellucid", "t": "Clear enough for light to pass through.", "r": ["dec-13-evening"]},
+{"w": "Pensioner", "t": "One who lives on another’s support.", "r": ["jan-22-morning", "feb-6-morning"]},
+{"w": "Pensioners", "t": "Here, people who live on what another gives them.", "r": ["may-20-morning"]},
+{"w": "Penury", "t": "Extreme poverty.", "r": ["mar-17-morning"]},
+{"w": "Peradventure", "t": "Perhaps.", "r": ["may-21-morning"]},
+{"w": "Permutation", "t": "Exchange.", "r": ["dec-26-morning"]},
+{"w": "Petulant", "t": "Childishly bad-tempered.", "r": ["feb-23-evening", "aug-18-evening", "dec-4-evening", "dec-12-evening"]},
+{"w": "Pharmacopoeia", "t": "A list of all known medicines.", "r": ["feb-21-morning"]},
+{"w": "Picklock", "t": "A tool for opening locks.", "r": ["dec-7-morning"]},
+{"w": "Pillory", "t": "A wooden frame that held an offender for public shame.", "r": ["jul-3-evening"]},
+{"w": "Pisgah", "t": "The mountain where Moses saw the promised land.", "r": ["feb-23-morning", "may-22-morning", "sep-9-morning"]},
+{"w": "Pitch", "t": "Sticky black tar.", "r": ["mar-14-evening"]},
+{"w": "Plaint", "t": "A cry of sorrow.", "r": ["aug-10-evening"]},
+{"w": "Plebeian", "t": "Common.", "r": ["jun-23-evening"]},
+{"w": "Plethora", "t": "An unhealthy excess.", "r": ["dec-13-morning"]},
+{"w": "Plummet", "t": "A weight on a line, used to test whether a wall is straight.", "r": ["nov-26-evening"]},
+{"w": "Policy", "t": "Here, doing whatever pays.", "r": ["jun-24-evening"]},
+{"w": "Popery", "t": "An old and unfriendly name for Roman Catholicism.", "r": ["may-29-evening", "jul-11-evening", "aug-6-morning"]},
+{"w": "Potsherd", "t": "A piece of broken pottery.", "r": ["jul-21-morning", "aug-16-morning"]},
+{"w": "Prebendal stall", "t": "The seat of a salaried cathedral clergyman.", "r": ["jun-27-evening"]},
+{"w": "Precipitancy", "t": "Rushing ahead without thinking.", "r": ["jul-24-morning"]},
+{"w": "Prescient", "t": "Knowing beforehand.", "r": ["dec-8-evening"]},
+{"w": "Prescriptive", "t": "Here, long established.", "r": ["may-14-morning"]},
+{"w": "Press", "t": "Here, a crowd.", "r": ["feb-14-evening"]},
+{"w": "Prevail", "t": "Here, succeed in gaining what is asked.", "r": ["mar-22-morning", "oct-4-evening", "oct-8-evening"]},
+{"w": "Prevalence", "t": "Here, success in prayer.", "r": ["mar-22-morning", "oct-18-morning"]},
+{"w": "Prevalence", "t": "Power to succeed.", "r": ["jan-27-morning"]},
+{"w": "Prevalent", "t": "Here, successful in gaining what is asked.", "r": ["jan-15-evening", "feb-6-evening", "apr-20-evening"]},
+{"w": "Prevent", "t": "Here, go before.", "r": ["apr-11-morning"]},
+{"w": "Pricks", "t": "Sharp sticks for driving oxen.", "r": ["jul-21-morning"]},
+{"w": "Priestcraft", "t": "The use of religious office to gain power over people.", "r": ["jan-31-evening", "may-29-evening"]},
+{"w": "Prise", "t": "A lever for forcing things open.", "r": ["feb-21-evening"]},
+{"w": "Prodigy", "t": "Here, a wonder.", "r": ["jul-22-evening"]},
+{"w": "Professor", "t": "Here, one who claims to be a Christian.", "r": ["feb-8-evening", "mar-25-morning", "may-9-evening", "may-17-morning", "may-24-evening", "jun-5-morning", "jun-14-morning", "jun-17-morning", "jun-26-morning", "oct-14-evening", "dec-18-evening", "dec-30-evening"]},
+{"w": "Professors", "t": "Here, people who claim to be Christians.", "r": ["feb-2-evening", "jun-27-morning", "jul-4-evening", "jul-8-evening", "jul-13-morning", "jul-14-morning", "jul-25-evening", "jul-28-evening", "aug-20-evening", "aug-24-evening", "aug-29-morning"]},
+{"w": "Prognostics", "t": "Signs of what is coming.", "r": ["aug-16-evening"]},
+{"w": "Progress", "t": "Here, a king’s ceremonial journey through his land.", "r": ["jan-3-evening"]},
+{"w": "Property", "t": "Here, ownership.", "r": ["apr-21-morning"]},
+{"w": "Propitious", "t": "Favorable.", "r": ["dec-31-evening"]},
+{"w": "Propounds", "t": "Sets forth.", "r": ["jan-5-morning"]},
+{"w": "Proud flesh", "t": "Swollen tissue in a wound.", "r": ["aug-5-morning"]},
+{"w": "Provender", "t": "Food for animals.", "r": ["jun-20-morning"]},
+{"w": "Psaltery", "t": "A stringed instrument like a small harp.", "r": ["jan-28-evening"]},
+{"w": "Purblind", "t": "Half blind.", "r": ["nov-4-evening"]},
+{"w": "Pursuivant", "t": "A royal messenger.", "r": ["oct-3-morning"]},
+{"w": "Quaff", "t": "Drink deeply.", "r": ["dec-31-morning"]},
+{"w": "Quash", "t": "Put an end to.", "r": ["nov-5-morning"]},
+{"w": "Quassia", "t": "A very bitter wood used as medicine.", "r": ["may-6-evening", "sep-19-evening"]},
+{"w": "Quaternion", "t": "A squad of four soldiers.", "r": ["apr-7-morning"]},
+{"w": "Quick", "t": "Living.", "r": ["oct-15-morning", "dec-31-evening"]},
+{"w": "Quicken", "t": "Bring to life.", "r": ["jan-20-evening", "feb-11-evening", "feb-26-morning", "mar-15-morning"]},
+{"w": "Quicksilver", "t": "Mercury, a metal that is liquid and hard to hold.", "r": ["jan-15-evening"]},
+{"w": "Quietus", "t": "Here, something that quiets.", "r": ["oct-21-evening"]},
+{"w": "Radix", "t": "Root.", "r": ["oct-24-morning"]},
+{"w": "Ragged Schools", "t": "Free schools for poor children in Spurgeon’s day.", "r": ["dec-5-evening"]},
+{"w": "Ravish", "t": "Fill with delight.", "r": ["may-22-evening", "jun-4-evening", "dec-11-morning", "dec-21-morning"]},
+{"w": "Ravished", "t": "Filled with delight.", "r": ["jan-9-morning", "sep-9-evening"]},
+{"w": "Ravishing", "t": "Filling with delight.", "r": ["nov-5-evening"]},
+{"w": "Receipt", "t": "Here, a recipe.", "r": ["jul-16-evening", "sep-17-morning"]},
+{"w": "Recreant", "t": "A coward or deserter.", "r": ["mar-27-morning"]},
+{"w": "Redolent", "t": "Giving off the fragrance.", "r": ["jan-12-morning", "mar-14-morning"]},
+{"w": "Redound", "t": "Add to.", "r": ["nov-28-evening"]},
+{"w": "Redundance", "t": "Overflowing abundance.", "r": ["mar-19-evening"]},
+{"w": "Remphan and Tammuz", "t": "False gods. See Acts 7:43 and Ezekiel 8:14.", "r": ["may-4-morning"]},
+{"w": "Repair", "t": "Go.", "r": ["jan-31-evening"]},
+{"w": "Repair", "t": "Here, go.", "r": ["mar-15-morning", "apr-28-morning", "jul-16-morning"]},
+{"w": "Repaired", "t": "Here, went.", "r": ["mar-5-evening"]},
+{"w": "Respect", "t": "Here, favor.", "r": ["jan-20-morning"]},
+{"w": "Respect of persons", "t": "Showing favoritism.", "r": ["dec-31-morning"]},
+{"w": "Rifled", "t": "Robbed.", "r": ["dec-22-morning"]},
+{"w": "Rill", "t": "A small stream.", "r": ["jun-3-evening"]},
+{"w": "Roadstead", "t": "A sheltered place where ships can anchor.", "r": ["dec-2-evening"]},
+{"w": "Romanism", "t": "An old and unfriendly name for Roman Catholicism.", "r": ["dec-24-evening"]},
+{"w": "Roof-tree", "t": "The main beam of a roof.", "r": ["feb-27-morning"]},
+{"w": "Rounds", "t": "Here, the rungs of a ladder.", "r": ["nov-3-morning"]},
+{"w": "Rout", "t": "A disorderly crowd.", "r": ["apr-9-morning"]},
+{"w": "Rubric", "t": "A written rule for worship.", "r": ["sep-30-morning"]},
+{"w": "Sable", "t": "Black.", "r": ["dec-23-evening"]},
+{"w": "Sackbut", "t": "An early form of the trombone.", "r": ["jan-1-evening"]},
+{"w": "Sacramental", "t": "Here, bound by a soldier’s oath.", "r": ["apr-20-evening"]},
+{"w": "Salem", "t": "Jerusalem. The name is tied to the word for peace.", "r": ["dec-3-evening"]},
+{"w": "Sarepta", "t": "Zarephath. See 1 Kings 17:9-16.", "r": ["aug-21-morning"]},
+{"w": "Satisfactory", "t": "Here, making full payment.", "r": ["dec-3-evening"]},
+{"w": "Saturnalia", "t": "Wild parties.", "r": ["nov-5-morning"]},
+{"w": "Savour", "t": "Smell or taste.", "r": ["feb-15-evening", "feb-19-evening", "mar-9-morning", "jul-7-morning", "nov-27-morning"]},
+{"w": "Schoolmen", "t": "Medieval teachers who argued over fine points.", "r": ["nov-19-morning"]},
+{"w": "Scullery", "t": "The room for washing dishes.", "r": ["dec-11-evening"]},
+{"w": "Secret", "t": "Here, a private council. See Genesis 49:6.", "r": ["jul-23-morning", "oct-18-evening"]},
+{"w": "Secure", "t": "Here, overconfident.", "r": ["jan-17-evening", "mar-10-morning"]},
+{"w": "Sensible", "t": "Here, aware.", "r": ["may-8-morning", "may-14-evening"]},
+{"w": "Sensible", "t": "Here, felt.", "r": ["dec-28-morning"]},
+{"w": "Sensibly", "t": "Here, in a way that can be felt.", "r": ["nov-2-evening"]},
+{"w": "Sententious", "t": "Saying much in few words.", "r": ["jun-17-morning"]},
+{"w": "Sere", "t": "Dry and withered.", "r": ["jan-19-morning"]},
+{"w": "Servile", "t": "Like a slave’s.", "r": ["jan-25-evening", "may-19-morning", "dec-11-evening"]},
+{"w": "Servitor", "t": "An attendant.", "r": ["jul-10-morning", "oct-3-morning"]},
+{"w": "Shoal", "t": "Shallow water where ships run aground.", "r": ["feb-9-morning", "sep-1-morning", "sep-6-morning", "oct-8-morning"]},
+{"w": "Shod", "t": "Wearing shoes.", "r": ["dec-21-evening"]},
+{"w": "Signet", "t": "A ring used as a seal.", "r": ["jul-29-morning", "sep-29-evening"]},
+{"w": "Similitude", "t": "A likeness.", "r": ["feb-10-evening", "mar-23-evening", "aug-4-morning", "aug-29-evening", "dec-17-morning"]},
+{"w": "Simple", "t": "Here, foolish or easily misled.", "r": ["aug-19-evening"]},
+{"w": "Sinew", "t": "A tendon, and so a source of strength.", "r": ["mar-31-morning", "may-18-morning", "aug-2-morning", "sep-3-evening", "oct-11-morning", "oct-12-morning"]},
+{"w": "Skiff", "t": "A small boat.", "r": ["jul-19-evening"]},
+{"w": "Smart", "t": "Here, feel the sting.", "r": ["mar-6-evening", "apr-24-morning"]},
+{"w": "Smart", "t": "Here, sting.", "r": ["apr-8-morning"]},
+{"w": "Snuff", "t": "The burnt end of a wick.", "r": ["aug-28-morning"]},
+{"w": "Solicitude", "t": "Anxious care.", "r": ["aug-27-evening"]},
+{"w": "Soporific", "t": "Something that causes sleep.", "r": ["aug-18-evening"]},
+{"w": "Specious", "t": "Appealing but false.", "r": ["jan-24-evening"]},
+{"w": "Speckled bird", "t": "One that others attack for being different. See Jeremiah 12:9.", "r": ["mar-16-morning"]},
+{"w": "Spikenard", "t": "A costly perfumed oil.", "r": ["mar-9-morning", "may-20-morning"]},
+{"w": "Spirituals", "t": "Spiritual things.", "r": ["mar-7-evening"]},
+{"w": "Spoil", "t": "Goods taken in battle.", "r": ["aug-24-morning"]},
+{"w": "Spongioles", "t": "The soft tips of roots.", "r": ["oct-24-morning"]},
+{"w": "Sponsor", "t": "Here, one who answers for others.", "r": ["dec-26-morning"]},
+{"w": "Sponsors", "t": "Here, godparents.", "r": ["jul-11-evening"]},
+{"w": "Stablished", "t": "Made firm.", "r": ["jul-11-morning"]},
+{"w": "Starvelings", "t": "People weak from lack of food.", "r": ["jan-2-evening"]},
+{"w": "Staves", "t": "Staffs.", "r": ["jun-17-evening"]},
+{"w": "Stay", "t": "Calm or hold back.", "r": ["jan-6-evening"]},
+{"w": "Stay", "t": "Here, a support.", "r": ["jul-5-evening"]},
+{"w": "Stay", "t": "Here, hold back.", "r": ["nov-30-morning"]},
+{"w": "Stay", "t": "Here, keep back.", "r": ["mar-10-evening"]},
+{"w": "Stay", "t": "Here, stop.", "r": ["mar-21-evening", "may-13-evening", "aug-18-evening", "sep-8-evening", "sep-28-morning"]},
+{"w": "Stay", "t": "Here, stop. See 2 Kings 4:6.", "r": ["may-16-morning"]},
+{"w": "Stay", "t": "Here, support.", "r": ["apr-12-morning"]},
+{"w": "Stay yourself", "t": "Lean.", "r": ["jul-6-morning"]},
+{"w": "Stern-sheets", "t": "The space at the back of a boat.", "r": ["aug-5-morning"]},
+{"w": "Strait", "t": "Narrow.", "r": ["aug-18-morning"]},
+{"w": "Straitened", "t": "Pressed or limited.", "r": ["nov-24-morning", "dec-13-morning"]},
+{"w": "Straitness", "t": "Here, shortage.", "r": ["jul-25-evening"]},
+{"w": "Straits", "t": "Difficulties.", "r": ["jan-25-morning", "jul-19-morning", "jul-24-morning"]},
+{"w": "Sublunary", "t": "Under the moon, so belonging to this earth.", "r": ["oct-26-evening"]},
+{"w": "Succour", "t": "Help in time of need.", "r": ["feb-6-morning", "mar-25-evening", "may-21-evening", "jul-5-evening", "aug-9-evening", "oct-3-evening", "nov-3-evening"]},
+{"w": "Suffer", "t": "Allow.", "r": ["jan-2-evening", "jan-13-evening", "jan-14-evening", "jan-28-evening", "mar-1-evening", "mar-29-evening", "mar-30-morning", "apr-6-evening", "apr-15-evening", "apr-26-morning", "jun-26-evening", "aug-21-evening", "sep-12-morning", "sep-17-morning", "sep-20-morning", "oct-18-evening", "nov-9-evening", "nov-29-morning", "nov-30-evening", "dec-4-morning", "dec-6-morning", "dec-12-evening", "dec-24-evening", "dec-26-evening"]},
+{"w": "Suffer", "t": "Allow. Want: be in need.", "r": ["jan-23-morning"]},
+{"w": "Sufferance", "t": "Permission.", "r": ["dec-11-evening"]},
+{"w": "Suffering", "t": "Here, allowing.", "r": ["jul-5-evening"]},
+{"w": "Sundry", "t": "Various.", "r": ["jul-20-evening"]},
+{"w": "Supine", "t": "Lying back lazily.", "r": ["sep-24-evening"]},
+{"w": "Suppliant", "t": "One who begs humbly.", "r": ["jan-14-evening", "mar-22-evening", "jul-2-evening", "aug-3-evening", "oct-8-evening", "nov-3-morning"]},
+{"w": "Surfeit", "t": "Too much, to the point of sickness.", "r": ["mar-9-evening", "oct-28-morning"]},
+{"w": "Swathe", "t": "Wrap in bands of cloth.", "r": ["jun-1-evening", "jul-31-evening"]},
+{"w": "Tabor", "t": "A small drum.", "r": ["apr-10-morning", "apr-23-evening", "nov-20-morning"]},
+{"w": "Tabor", "t": "The mountain where, by tradition, Jesus was transfigured.", "r": ["mar-18-evening", "sep-9-morning", "nov-23-evening"]},
+{"w": "Tantalized", "t": "Here, teased and tormented.", "r": ["may-8-morning"]},
+{"w": "Tares", "t": "Weeds that look like wheat.", "r": ["apr-26-evening", "dec-18-evening"]},
+{"w": "Tarn", "t": "A small mountain lake.", "r": ["sep-14-evening"]},
+{"w": "Tartar", "t": "A person from Central Asia.", "r": ["mar-16-morning"]},
+{"w": "Temporals", "t": "Things of this life.", "r": ["mar-7-evening"]},
+{"w": "Temporizing", "t": "Giving way to suit the moment.", "r": ["aug-29-evening"]},
+{"w": "Thraldom", "t": "Slavery.", "r": ["oct-10-morning"]},
+{"w": "Threescore furlongs", "t": "About seven miles.", "r": ["may-25-evening"]},
+{"w": "Throes", "t": "Violent pains.", "r": ["jun-3-evening"]},
+{"w": "Timbrel", "t": "A tambourine.", "r": ["sep-29-evening"]},
+{"w": "Title", "t": "Here, the smallest mark of a letter.", "r": ["jun-9-evening"]},
+{"w": "Tittle", "t": "The smallest mark in writing.", "r": ["sep-25-morning"]},
+{"w": "Toils", "t": "Here, nets.", "r": ["aug-19-evening"]},
+{"w": "Train", "t": "Here, a group of followers.", "r": ["feb-1-evening"]},
+{"w": "Travail", "t": "Labor and pain.", "r": ["feb-15-evening", "feb-24-evening", "mar-8-evening", "oct-28-morning", "dec-20-evening"]},
+{"w": "Tribune", "t": "A speaker’s platform.", "r": ["jan-12-evening"]},
+{"w": "Turtle", "t": "Here, a turtledove.", "r": ["mar-3-evening", "mar-20-morning", "apr-24-evening"]},
+{"w": "Ultimatum", "t": "Here, the final end.", "r": ["aug-17-evening"]},
+{"w": "Un-emparadised", "t": "Without a taste of paradise.", "r": ["may-16-morning"]},
+{"w": "Unalloyed", "t": "Pure, with nothing mixed in.", "r": ["jan-1-morning"]},
+{"w": "Unimproved", "t": "Here, not put to good use.", "r": ["apr-24-evening"]},
+{"w": "Upas", "t": "A tree once said to poison everything near it.", "r": ["feb-25-evening"]},
+{"w": "Van", "t": "Here, the front of a march.", "r": ["dec-27-evening"]},
+{"w": "Van", "t": "The front line of an army.", "r": ["jun-7-evening"]},
+{"w": "Van", "t": "The front of an army.", "r": ["jul-18-morning"]},
+{"w": "Vassal", "t": "One who holds land under a lord and owes him service.", "r": ["mar-12-evening"]},
+{"w": "Verdant", "t": "Green with growth.", "r": ["sep-26-morning", "dec-1-morning", "dec-29-morning"]},
+{"w": "Verity", "t": "A truth.", "r": ["may-21-morning"]},
+{"w": "Vernal", "t": "Of spring.", "r": ["mar-21-evening"]},
+{"w": "Vesture", "t": "Clothing.", "r": ["apr-19-morning", "jun-4-evening", "jul-13-evening", "nov-2-morning", "dec-18-morning", "dec-21-evening"]},
+{"w": "Via Crucis", "t": "Latin for “the way of the cross.”", "r": ["feb-23-evening"]},
+{"w": "Viands", "t": "Food.", "r": ["nov-8-evening"]},
+{"w": "Vile", "t": "Here, lowly or worthless.", "r": ["jun-6-morning", "aug-2-evening", "sep-13-evening"]},
+{"w": "Virtue", "t": "Here, power.", "r": ["feb-14-evening", "apr-13-morning", "may-7-morning", "may-31-evening", "aug-3-evening", "aug-30-evening", "oct-25-evening"]},
+{"w": "Vouchsafe", "t": "Graciously grant.", "r": ["jun-9-morning"]},
+{"w": "Vouchsafed", "t": "Graciously granted.", "r": ["jan-3-evening", "jan-6-evening"]},
+{"w": "Wain", "t": "A farm wagon.", "r": ["aug-16-evening"]},
+{"w": "Want", "t": "Lack or need.", "r": ["mar-7-evening", "apr-27-morning", "apr-28-evening", "may-6-morning", "may-27-evening", "nov-24-morning", "dec-17-evening"]},
+{"w": "Want", "t": "Lack.", "r": ["jan-2-morning"]},
+{"w": "Wanting", "t": "Lacking.", "r": ["jan-31-morning"]},
+{"w": "Warder", "t": "A guard.", "r": ["aug-12-morning"]},
+{"w": "Wave-sheaf", "t": "The first sheaf of the harvest, waved before the LORD. See Leviticus 23:10-11.", "r": ["aug-16-evening"]},
+{"w": "Wax", "t": "Grow.", "r": ["nov-2-morning", "dec-13-morning", "dec-14-morning"]},
+{"w": "Wayfaring man", "t": "A traveler.", "r": ["jan-27-evening", "jan-31-evening", "apr-26-morning", "dec-10-morning"]},
+{"w": "Wayworn", "t": "Tired from traveling.", "r": ["aug-10-morning"]},
+{"w": "Weal", "t": "Well-being.", "r": ["jul-7-morning"]},
+{"w": "Well-favoured", "t": "Good-looking.", "r": ["nov-14-evening"]},
+{"w": "Whereunto", "t": "To which.", "r": ["nov-12-morning"]},
+{"w": "Whithersoever", "t": "Wherever.", "r": ["may-27-morning"]},
+{"w": "Wiles", "t": "Crafty tricks.", "r": ["aug-8-morning"]},
+{"w": "Will-be-will", "t": "A character in Bunyan’s The Holy War who stands for the human will.", "r": ["aug-15-evening"]},
+{"w": "Will-worship", "t": "Worship of our own making. See Colossians 2:23.", "r": ["oct-18-evening"]},
+{"w": "Winnow", "t": "Separate grain from chaff.", "r": ["jun-9-evening", "jun-20-morning", "oct-15-morning"]},
+{"w": "Withal", "t": "Besides, or with it.", "r": ["aug-9-evening"]},
+{"w": "Wont", "t": "Accustomed. As a noun, it means custom or habit.", "r": ["jan-30-morning", "mar-20-morning", "mar-25-evening", "may-23-evening", "sep-22-morning", "oct-17-evening", "dec-10-evening"]},
+{"w": "Wormwood", "t": "A very bitter plant.", "r": ["feb-20-morning", "mar-9-evening", "apr-29-morning", "may-28-evening"]},
+{"w": "Worsted", "t": "Defeated.", "r": ["jun-8-morning"]},
+{"w": "Wot", "t": "Know.", "r": ["feb-5-evening"]},
+{"w": "Wreckers", "t": "People who lured ships onto the rocks with false lights.", "r": ["sep-6-morning"]},
+{"w": "Wrought", "t": "Worked or done.", "r": ["feb-6-evening", "feb-14-evening", "feb-29-evening", "mar-31-morning", "apr-19-morning", "apr-29-evening", "may-7-morning", "may-7-evening", "may-8-morning", "may-15-evening", "jun-7-morning", "jun-9-evening", "jul-9-morning", "jul-21-evening", "jul-28-evening", "aug-8-morning", "sep-2-morning", "sep-3-morning", "sep-8-evening", "oct-23-evening", "oct-24-morning", "nov-5-morning", "nov-15-evening", "nov-27-evening", "dec-3-evening", "dec-6-evening", "dec-18-morning", "dec-26-morning"]},
+{"w": "Wrought", "t": "Worked.", "r": ["jan-18-evening"]},
+{"w": "Wrought out", "t": "Accomplished.", "r": ["jan-3-morning"]},
+{"w": "Yon", "t": "That one over there.", "r": ["apr-20-morning", "jul-13-evening", "sep-22-evening", "dec-7-morning"]}
+]}

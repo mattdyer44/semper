@@ -6,7 +6,7 @@ A quiet web app with four parts, each of which stands on its own:
 
 - **Bible**: the Berean Standard Bible
 - **Common Prayer**: the 1874 Reformed Episcopal Book of Common Prayer in contemporary language (an unofficial edition)
-- **Morning & Evening**: C. H. Spurgeon's devotional with Scripture from the Berean Standard Bible (January so far)
+- **Morning & Evening**: C. H. Spurgeon's devotional with Scripture from the Berean Standard Bible
 - **Analogy of Faith**: a 365-day systematic theology reading plan by Kasey Marsters
 
 There's also a **References** section that explains theological terms and doctrines.
@@ -32,8 +32,6 @@ There are no ads, accounts or tracking code. A reader's place, checkmarks and se
 1. Edit the file.
 2. Run `python3 tools/stamp.py`, so phones know there's a new version.
 3. Commit both.
-
-To add a month of Morning & Evening, add `devotional/<month>.json` and put the month's number in `READY` at the top of `devotional.js`.
 
 ## Sources
 
