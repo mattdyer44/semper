@@ -15,6 +15,7 @@ const para = t => { const p = el('p'); linkRefs(p, t, 'rf'); for (const n of [..
   // Keep a reference on the same line as the parentheses around it
   for (const b of p.querySelectorAll('.rf')) { const a = b.previousSibling, z = b.nextSibling, w = el('span', 'nw'); if (a?.data?.endsWith('(')) { a.data = a.data.slice(0, -1); w.append('('); } b.replaceWith(w); w.append(b); const t = z?.data?.match(/^[).,;]+/); if (t) { z.data = z.data.slice(t[0].length); w.append(t[0]); } }
   return p; };
+const source = t => { const n = t.indexOf(':') + 1, p = el('p'); p.append(el('b', '', t.slice(0, n)), t.slice(n)); return p; }; // a name in bold, then what it's based on
 const several = list => { const p = el('p', 'rfs'); p.append(...list); return p; };
 const head = (m, h, up, name) => { const d = el('div', 'bk'); d.append(link(up, '‹ ' + name, 'pill')); m.append(d, el('h1', '', h)); };
 const row = e => { const a = link('ref-' + e.id, '', 'rd'); a.append(el('span', '', e.t)); a.insertAdjacentHTML('beforeend', '<svg class="i"><use href="#s-right"/></svg>'); return a; };
@@ -29,7 +30,7 @@ const list = (m, E) => {
   const go = (h, t, n) => { const a = link(h, '', 'rd'); const s = el('span', '', t); if (n) s.append(el('small', '', n)); a.append(s); a.insertAdjacentHTML('beforeend', '<svg class="i"><use href="#s-right"/></svg>'); return a; };
   q.oninput = () => {
     const w = q.value.trim().toLowerCase(); no.textContent = '';
-    if (!w) return box.replaceChildren(go('references-terms', 'Terms', 'Short definitions'), go('references-doctrines', 'Doctrines', 'The 30 doctrines of Analogy of Faith'), go('ref-confessions', 'The confessions and the prayer book', 'Where these pages come from'));
+    if (!w) return box.replaceChildren(go('references-terms', 'Terms', 'Short definitions'), go('references-doctrines', 'Doctrines', 'The 30 doctrines of Analogy of Faith'), go('ref-confessions', 'Source documents', 'The confessions and prayer book behind Semper'));
     const pick = L => [...L.filter(e => e.t.toLowerCase().includes(w)), ...L.filter(e => !e.t.toLowerCase().includes(w) && text(e).includes(w))], a = pick(E.terms), b = pick(E.doctrines);
     box.replaceChildren(...a.length ? [el('h2', '', 'Terms'), ...a.map(row)] : [], ...b.length ? [el('h2', '', 'Doctrines'), ...b.map(row)] : []);
     if (!a.length && !b.length) no.textContent = 'Nothing here on “' + q.value.trim() + '” yet.';
@@ -54,7 +55,7 @@ const entry = async (m, e, E) => {
   }
   more(true); // a note on the confession comes after its text
   if (e.o) { h('Where others differ'); m.append(...e.o.map(para)); }
-  if (e.p) { h('In the prayer book'); m.append(...e.p.map(para), several([.../Article/.test(e.p[0]) ? [link('prayerbook-articles', 'Read the Articles')] : [], .../Declaration/.test(e.p[0]) ? [link('prayerbook-declaration', 'Read the Declaration')] : [], link('ref-confessions', 'Where the prayer book fits')])); }
+  if (e.p) { h('In the prayer book'); m.append(...e.p.map(para), several([.../Article/.test(e.p[0]) ? [link('prayerbook-articles', 'Read the Articles')] : [], .../Declaration/.test(e.p[0]) ? [link('prayerbook-declaration', 'Read the Declaration')] : [], link('ref-confessions', 'Source documents')])); }
   if (e.r) { h('Read'); m.append(several(e.r.split(', ').map(verse))); }
   if (e.m) try { let n = 1; for (const x of await file('theology/plan.json')) { if (Semper.doctrine(x.t) === e.id) { h('In Analogy of Faith'); m.append(several([link('theology-' + n, x.days.length > 1 ? `Days ${n} to ${n + x.days.length - 1}` : 'Day ' + n)])); break; } n += x.days.length; } } catch {}
   if (e.s) { h('Related'); m.append(several(e.s.map(id => link('ref-' + id, !e.m && id.startsWith('doctrine-') ? 'Doctrine: ' + all.get(id).t : all.get(id).t === e.t ? 'Short definition' : all.get(id).t)))); }
@@ -65,7 +66,7 @@ const page = async h => {
     const E = await load();
     if (h === 'references') list(box, E);
     else if (LISTS[h.slice(11)]) { const k = h.slice(11); head(box, LISTS[k], 'references', NAME); box.append(...E[k].map(row)); document.title = LISTS[k] + ' | Semper'; }
-    else if (h === 'ref-confessions') { from ? head(box, 'The confessions and the prayer book', from, 'Day ' + from.split('-')[1]) : head(box, 'The confessions and the prayer book', 'references', NAME); box.append(...E.confessions.map(t => t.startsWith('# ') ? el('h2', '', t.slice(2)) : el('p', '', t)), several([link('prayerbook-articles', 'Read the Articles'), link('prayerbook-declaration', 'Read the Declaration'), link('ref-baptismal-regeneration', 'Baptismal regeneration')])); }
+    else if (h === 'ref-confessions') { from ? head(box, 'Source documents', from, 'Day ' + from.split('-')[1]) : head(box, 'Source documents', 'references', NAME); document.title = 'Source documents | Semper'; box.append(el('p', 'small', 'The confessions and prayer book behind Semper'), ...E.confessions.map(t => t.startsWith('# ') ? el('h2', '', t.slice(2)) : t.startsWith('* ') ? source(t.slice(2)) : el('p', '', t)), several([link('prayerbook-articles', 'Read the Articles'), link('prayerbook-declaration', 'Read the Declaration'), link('ref-baptismal-regeneration', 'Baptismal regeneration')])); }
     else { const e = [...E.terms, ...E.doctrines].find(x => 'ref-' + x.id === h); if (!e) { location.replace('#references'); return; } await entry(box, e, E); document.title = e.t + ' | Semper'; }
   } catch (x) { console.error(x); box.replaceChildren(); head(box, NAME, 'home', 'Home'); box.append(el('p', '', 'This page didn’t load. Check your connection and try again.')); }
   if (mine !== asked || location.hash !== '#' + h) return;
