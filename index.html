@@ -64,7 +64,7 @@ main{max-width:680px;margin:0 auto;padding:0 22px 90px}
     <button class="row" id="goBible"><span><b>Bible</b><span>Berean Standard Bible</span><span id="cont"></span></span><svg class="i"><use href="#s-right"/></svg></button>
     <a class="row" href="#prayer"><span><b>Common Prayer</b><span id="pCont"></span></span><svg class="i"><use href="#s-right"/></svg></a>
     <a class="row" href="#devotional"><span><b>Morning &amp; Evening</b><span id="dCont"></span></span><svg class="i"><use href="#s-right"/></svg></a>
-    <a class="row" href="#theology"><span><b>Systematic Theology</b><span id="tCont"></span></span><svg class="i"><use href="#s-right"/></svg></a>
+    <a class="row" href="#theology"><span><b>Analogy of Faith</b><span id="tCont" style="text-wrap:balance"></span></span><svg class="i"><use href="#s-right"/></svg></a>
   </main>
 </div>
 
@@ -204,7 +204,7 @@ dl{margin:14px 0 0}dt{font-weight:600}dd{margin:0 0 16px}dd a{display:inline-blo
 <p><b>Bible:</b> the Berean Standard Bible, which is in the public domain. Tap a small letter in the text to read a note.</p>
 <p><b><a href="#about-prayer">Common Prayer</a>:</b> the 1874 Reformed Episcopal prayer book in today’s English.</p>
 <p><b><a href="#about-devotional">Morning &amp; Evening</a>:</b> Charles Spurgeon’s daily devotional. January is ready so far.</p>
-<p><b><a href="#about-theology">Systematic Theology</a>:</b> the whole Bible in a year, arranged by doctrine.</p>
+<p><b><a href="#about-theology">Analogy of Faith</a>:</b> a 365-day systematic theology reading plan.</p>
 <h2>Your privacy</h2>
 <p>There are no ads, accounts or tracking code. Your place, checkmarks and settings stay on your device, and I can’t see them. GitHub hosts the app and records visitors’ internet addresses for security.</p>
 <h2>Mistakes</h2>
@@ -246,7 +246,7 @@ dl{margin:14px 0 0}dt{font-weight:600}dd{margin:0 0 16px}dd a{display:inline-blo
 <div class="drop" id="dMenu" role="group" aria-label="Menu" hidden><div>
   <div id="samp"><p>“…He who began a good work in you will carry it on to completion until the day of Christ Jesus.”</p></div>
   <label class="sz"><span>A</span><span class="rng"><input type="range" id="size" min="17" max="30" aria-label="Text size"></span><span>A</span></label>
-  <label class="set">Open Semper to<select id="open"><option value="home">Home screen</option><option value="bible">Bible</option><option value="prayer">Common Prayer</option><option value="devotional">Morning &amp; Evening</option><option value="theology">Systematic Theology</option></select></label>
+  <label class="set">Open Semper to<select id="open"><option value="home">Home screen</option><option value="bible">Bible</option><option value="prayer">Common Prayer</option><option value="devotional">Morning &amp; Evening</option><option value="theology">Analogy of Faith</option></select></label>
   <label class="set">Appearance<select id="look"><option value="auto">Automatic</option><option value="light">Light</option><option value="dark">Dark</option></select></label>
   <a class="set" data-for="Common Prayer" href="#prayer-settings" hidden>Prayer settings</a>
   <div class="two" data-for="Morning &amp; Evening" hidden><button data-to-page="notes">Notes</button><button data-to-page="glossary">Glossary</button></div>
@@ -263,6 +263,7 @@ dl{margin:14px 0 0}dt{font-weight:600}dd{margin:0 0 16px}dd a{display:inline-blo
 </style>
 <svg hidden><symbol id="s-left" viewBox="0 0 24 24"><path d="M15 4l-8 8 8 8"/></symbol><symbol id="s-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.3M12 19.2v2.3M2.5 12h2.3M19.2 12h2.3M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M18.7 5.3l-1.6 1.6M6.9 17.1l-1.6 1.6"/></symbol><symbol id="s-moon" viewBox="0 0 24 24"><path d="M20 14.2A8.3 8.3 0 0 1 9.8 4a8.3 8.3 0 1 0 10.2 10.2z"/></symbol><symbol id="s-home" viewBox="0 0 24 24"><path d="M4 11.5L12 4.5l8 7M6.5 10v9h11v-9"/></symbol><symbol id="s-down" viewBox="0 0 24 24"><path d="M6 9.5l6 6 6-6"/></symbol><symbol id="s-right" viewBox="0 0 24 24"><path d="M9 4l8 8-8 8"/></symbol><symbol id="s-find" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6"/><path d="M15 15l5 5"/></symbol><symbol id="s-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></symbol><symbol id="s-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></symbol></svg>
 <template id="abtTheo">
+<p><i>A 365-day systematic theology reading plan</i></p>
 <p>This plan goes through the whole Bible in 365 days, arranged under 30 doctrines. It starts with the holiness of God. My friend Kasey Marsters made it and let me use it here.</p>
 <h2>How it works</h2>
 <p>Start any day of the year. Each day has a theme verse and a few readings. Check off the day when you’re done, and the next one will be waiting. If you miss a day, pick up where you left off.</p>

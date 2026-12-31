@@ -1,9 +1,9 @@
-// Systematic Theology: the whole Bible in 365 days, arranged by doctrine. The schedule is theology/plan.json.
+// Analogy of Faith: the whole Bible in 365 days, arranged by doctrine. The schedule is theology/plan.json.
 // In a day, q is the theme phrase from the BSB, v is its verse, and r is the readings: [book, chapter, first verse, last verse].
 // Each day has a fixed id, so checkmarks stay with their readings even if the order of the days is changed later.
 {
 const { $, el, get, set, BOOKS, OT, title, words, jump, tour, show, back, drop, ys, extra, plans } = Semper;
-const NAME = 'Systematic Theology';
+const NAME = 'Analogy of Faith';
 let PLAN = null, wait = null; // {sections, days}
 const load = () => wait ||= fetch('theology/plan.json').then(r => { if (!r.ok) throw Error(r.status); return r.json(); }).then(S => {
   const days = []; S.forEach((s, k) => { s.from = days.length + 1; for (const d of s.days) { d.n = days.length + 1; d.s = k; days.push(d); } s.to = days.length; });
@@ -70,7 +70,7 @@ const pick = async box => {
 /* ---------- moving around ---------- */
 extra.push({
   view: 'theo', pick, flip() {},
-  home: () => { const s = $('tCont'); s.textContent = 'The Bible in a year, by doctrine'; load().then(() => { const d = current(); if (count()) s.textContent = d ? `Day ${d.n}: ${PLAN.sections[d.s].t}` : 'Finished'; }).catch(() => {}); },
+  home: () => { const s = $('tCont'); s.textContent = 'A 365-day systematic theology reading plan'; load().then(() => { const d = current(); if (count()) s.textContent = d ? `Day ${d.n}: ${PLAN.sections[d.s].t}` : 'Finished'; }).catch(() => {}); },
   route: h => {
     const m = h.match(/^theology-(\d+)$/);
     if (h === 'theology') { load().catch(() => {}).then(() => { if (location.hash !== '#theology') return; const n = PLAN ? (current() || PLAN.days[0]).n : 1; history.replaceState(null, '', '#theology-' + n); Semper.moved(); open(n); }); return true; }
