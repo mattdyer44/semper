@@ -205,21 +205,40 @@ const jump = (i, c, v) => {
 $('back').onclick = () => { const l = trail.pop(); if (l.find) { findY = l.y; location.hash = '#search'; } else if (l.h) { ys[l.h] = l.y; location.hash = l.h; } else go2(l.i, l.c, l.v); };
 
 /* ---------- choosing a book and chapter ---------- */
+// Books turn on a wheel at the left. The one in the shaded band, near the top, is chosen, and its chapters show at the right.
+const ROW = 54; // the same height as .wh button
+let aim = () => {};
 const chapters = i => {
-  const d = $('dPick').firstElementChild, head = el('div', 'ph'), all = el('button', '', 'All books'), g = el('div', 'cg');
-  head.append(el('h2', '', BOOKS[i][0]), all); all.onclick = books;
-  for (let c = 1; c <= BOOKS[i][2]; c++) { const b = el('button', '', c); b.setAttribute('aria-label', title(i, c)); if (now && now.i === i && now.c === c) b.setAttribute('aria-current', 'true'); b.onclick = () => { drop(null); trail = []; go2(i, c); }; g.append(b); }
-  d.replaceChildren(head, g); $('dPick').scrollTop = 0;
-};
-const books = () => {
-  const d = $('dPick').firstElementChild, w = el('div', 'bl');
-  for (const [t, a, z] of [['Old Testament', 0, OT], ['New Testament', OT, 66]]) {
-    const g = el('div');
-    for (let i = a; i < z; i++) { const b = el('button', '', BOOKS[i][0]); if (now && now.i === i) b.setAttribute('aria-current', 'true'); b.onclick = () => { if (BOOKS[i][2] === 1) { drop(null); trail = []; go2(i, 1); } else chapters(i); }; g.append(b); }
-    w.append(el('h3', '', t), g);
-  }
-  d.replaceChildren(w); $('dPick').scrollTop = 0;
-  const c = d.querySelector('[aria-current]'); if (c && now.i >= OT) $('dPick').scrollTop = c.offsetTop - 120;
+  const d = $('dPick').firstElementChild, head = el('div', 'tt'), two = el('div', 'pk'), left = el('div', 'whl'), wheel = el('div', 'wh'), grid = el('div', 'cg');
+  let shown = -1, wait, goal = -1;
+  const tabs = [['Old Testament', 0], ['New Testament', OT]].map(([t, at]) => { const b = el('button', '', t); b.onclick = () => turn(at); return b; });
+  const items = BOOKS.map((b, k) => { const x = el('button', '', b[0]); x.onclick = () => turn(k); return x; });
+  const hint = () => grid.classList.toggle('more', grid.scrollTop + grid.clientHeight < grid.scrollHeight - 8); grid.onscroll = hint;
+  const show = k => {
+    if (k === shown) return; shown = k; grid.replaceChildren(); grid.setAttribute('aria-label', 'Chapters of ' + BOOKS[k][0]);
+    for (let c = 1; c <= BOOKS[k][2]; c++) { const b = el('button', '', c); b.setAttribute('aria-label', title(k, c) + (BOOKS[k][2] === 1 ? ' 1' : '')); if (now && now.i === k && now.c === c) b.setAttribute('aria-current', 'true'); b.onclick = () => { drop(null); trail = []; go2(k, c); }; grid.append(b); }
+    const c = grid.querySelector('[aria-current]'); grid.scrollTop = c ? c.offsetTop - grid.clientHeight / 2 + 27 : 0; hint();
+  };
+  const mid = () => Math.min(65, Math.max(0, Math.round(wheel.scrollTop / ROW)));
+  const paint = () => {
+    const at = wheel.scrollTop / ROW, k = mid();
+    items.forEach((x, n) => { const far = Math.abs(n - at); if (far > 14) return; x.style.opacity = Math.max(.45, 1 - far * (n < at ? .25 : .07)); x.style.transform = `scale(${Math.max(.88, 1 - far * .02)})`; });
+    for (const x of wheel.querySelectorAll('.on')) if (x !== items[k]) { x.classList.remove('on'); x.removeAttribute('aria-current'); }
+    items[k].classList.add('on'); items[k].setAttribute('aria-current', 'true');
+    tabs[0].setAttribute('aria-pressed', k < OT); tabs[1].setAttribute('aria-pressed', k >= OT);
+  };
+  // A tapped book shows its chapters at once, while the wheel turns to it. A far one is jumped to.
+  const turn = k => { goal = k; show(k); const y = k * ROW; wheel.scrollTo({ top: y, behavior: Math.abs(wheel.scrollTop - y) > 12 * ROW || matchMedia('(prefers-reduced-motion:reduce)').matches ? 'auto' : 'smooth' }); };
+  wheel.onscroll = () => { paint(); if (goal === mid()) goal = -1; clearTimeout(wait); wait = setTimeout(() => { goal = -1; show(mid()); }, 110); if (goal < 0 && shown !== mid()) grid.classList.add('old'); else grid.classList.remove('old'); };
+  const fresh = new MutationObserver(() => grid.classList.remove('old')); fresh.observe(grid, { childList: true });
+  wheel.setAttribute('role', 'group'); wheel.setAttribute('aria-label', 'Books'); grid.setAttribute('role', 'group');
+  wheel.append(...items); left.append(wheel); two.append(left, grid); head.append(...tabs); const foot = el('div', 'pf'), no = el('button', 'pill', 'Cancel'); no.onclick = () => { drop(null); $('where').focus({ preventScroll: true }); };
+  foot.append(no); d.replaceChildren(head, two, foot);
+  aim = () => { 
+    // The band sits in the top third: two books above it, or one on a small screen
+    const h = wheel.clientHeight, top = Math.max(0, Math.min(2, Math.floor((h / 3 - ROW / 2) / ROW))) * ROW;
+    left.style.setProperty('--band', top + 'px'); wheel.style.padding = `${top}px 0 ${Math.max(0, h - top - ROW)}px`;
+    wheel.scrollTop = i * ROW; show(i); paint(); $('dPick').scrollTop = 0; };
 };
 
 /* ---------- search ---------- */
@@ -324,7 +343,7 @@ $('goAbout').onclick = () => { drop(null); location.hash = '#about'; };
 const room = () => { if ($('dMenu').hidden) return; const box = $('samp'), p = box.firstElementChild; box.style.height = ''; p.style.fontSize = $('size').max + 'px'; const h = box.offsetHeight; p.style.fontSize = ''; box.style.height = h + 'px'; };
 $('bMenu').onclick = () => { note(''); drop('dMenu'); room(); };
 addEventListener('resize', room); document.fonts?.ready.then(room);
-$('where').onclick = () => { note(''); if (openDrop !== 'dPick') { if (view === 'read') chapters(now.i); else { extra.find(x => x.view === view).pick($('dPick').firstElementChild); $('dPick').scrollTop = 0; } } drop('dPick'); };
+$('where').onclick = () => { note(''); if (openDrop !== 'dPick') { if (view === 'read') chapters(now.i); else { extra.find(x => x.view === view).pick($('dPick').firstElementChild); $('dPick').scrollTop = 0; } } drop('dPick'); if (openDrop === 'dPick' && view === 'read') aim(); };
 [...$('hv').children].forEach((b, e) => { b.onclick = () => { drop(null); extra.find(x => x.view === view).flip(!!e); }; });
 $('scrim').onclick = () => drop(null);
 $('noteX').onclick = () => note('');
