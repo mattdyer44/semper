@@ -47,12 +47,10 @@ const entry = async (m, e, E) => {
   if (e.c) {
     h('What the 1689 says');
     for (const n of e.c) {
-      const c = E.C[n - 1], num = (t, k) => { const p = el('p'); if (c.p.length > 1) p.append(el('sup', '', k)); p.append(t); return p; }, more = e.c.length > 1 ? 0 : 1; // several chapters start closed
-      m.append(...c.p.slice(0, more).map((t, k) => num(t, k + 1)));
-      if (c.p.length > more) { const d = el('details', 'nd'); d.append(el('summary', '', more ? `Read all ${c.p.length} paragraphs` : `Chapter ${n}: ${c.t}`), ...c.p.slice(more).map((t, k) => num(t, k + 1 + more))); m.append(d); }
-      if (more) m.append(el('p', 'small', `1689 Baptist Confession, chapter ${n}, “${c.t}.” Spelling is modernized.`));
+      const c = E.C[n - 1], d = el('details', 'nd'); d.append(el('summary', '', `Chapter ${n}: ${c.t}`));
+      c.p.forEach((t, k) => { const p = el('p'); if (c.p.length > 1) p.append(el('sup', '', k + 1)); p.append(t); d.append(p); }); m.append(d);
     }
-    if (e.c.length > 1) m.append(el('p', 'small', '1689 Baptist Confession. Spelling is modernized.'));
+    m.append(el('p', 'small', '1689 Baptist Confession. Spelling is modernized.'));
   }
   more(true); // a note on the confession comes after its text
   if (e.o) { h('Where others differ'); m.append(...e.o.map(para)); }
