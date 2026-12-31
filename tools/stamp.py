@@ -7,7 +7,7 @@ The version changes whenever a file does, and that is how phones know to fetch t
 import hashlib, json, pathlib
 
 root = pathlib.Path(__file__).resolve().parent.parent
-skip = {'sw.js', 'README.md', '404.html', 'CNAME', 'font-license.txt', '.nojekyll'}
+skip = {'sw.js', 'README.md', '404.html', 'CNAME', 'font-license.txt', 'goudy-license.txt', '.nojekyll'}
 files = sorted(p.relative_to(root).as_posix() for p in root.rglob('*')
                if p.is_file() and not p.relative_to(root).as_posix().startswith(('.git', 'tools/')) and p.name not in skip)
 h = hashlib.sha256()

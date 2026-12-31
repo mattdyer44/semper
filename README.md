@@ -31,6 +31,6 @@ To add a month of Morning & Evening, add `devotional/<month>.json` and put the m
 
 ## Sources
 
-The Berean Standard Bible, the 1874 prayer book and Spurgeon's *Morning and Evening* are in the public domain. The typeface is EB Garamond, under the SIL Open Font License (`font-license.txt`).
+The Berean Standard Bible, the 1874 prayer book and Spurgeon's *Morning and Evening* are in the public domain. The typeface is EB Garamond, under the SIL Open Font License (`font-license.txt`). The Semper name is set in Goudy Bookletter 1911 by Barry Schwartz (`goudy-license.txt`).
 
 Made with the help of AI. Corrections: matt@beingredeemed.com

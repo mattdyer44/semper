@@ -6,6 +6,7 @@
 <meta name="apple-mobile-web-app-title" content="Semper"><meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme:light)"><meta name="theme-color" content="#161211" media="(prefers-color-scheme:dark)">
 <style>
+@font-face{font-family:"Goudy Bookletter 1911";src:url(goudy-bookletter.woff2) format("woff2");font-weight:400;font-style:normal;font-display:swap}
 @font-face{font-family:"EB Garamond";src:url(garamond.woff2) format("woff2");font-weight:400 800;font-style:normal;font-display:swap}
 @font-face{font-family:"EB Garamond";src:url(garamond-italic.woff2) format("woff2");font-weight:400 800;font-style:italic;font-display:swap}
 :root{--top:env(safe-area-inset-top,0px);color-scheme:light dark;--bg:light-dark(#fff,#161211);--ink:light-dark(#221816,#eee6df);--soft:light-dark(#6d5c57,#b3a49c);--red:light-dark(#961c1c,#f08f7f);--line:light-dark(#e6dcd8,#3a2f2c);--tint:light-dark(#faf1ee,#2a201d);--mark:light-dark(#fde9b8,#59401a)}
@@ -49,8 +50,9 @@ main{max-width:680px;margin:0 auto;padding:0 22px 90px}
 <style>
 #brand{display:flex;align-items:center;gap:clamp(12px,4.6vw,20px);max-width:680px;margin:auto;padding:24px 22px 20px}
 #brand img{width:clamp(88px,29vw,120px);height:auto;border-radius:22.5%;flex:none}
-#brand h1{font-size:clamp(46px,15vw,62px);line-height:.95;letter-spacing:-.01em;color:var(--red)}
-#brand p{margin:9px 0 0;font-size:clamp(18px,5.6vw,23px);line-height:1.2;white-space:nowrap}#brand b{font-weight:500;color:var(--red)}
+#brand h1,#brand b{font-family:"Goudy Bookletter 1911","EB Garamond",Georgia,serif;font-weight:400;color:var(--red)}
+#brand h1{font-size:clamp(47px,15.5vw,64px);line-height:.95;letter-spacing:-.01em;color:var(--red)}
+#brand p{margin:9px 0 0;font-size:clamp(18px,5.6vw,23px);line-height:1.2;white-space:nowrap}
 .top{max-width:680px;margin:auto;padding:24px 22px 0}.top h1{font-size:40px;line-height:1.1;color:var(--red)}.top p{margin:4px 0 0;font-size:20px;font-style:italic;color:var(--soft)}
 .row:first-child{border-top:1px solid var(--line)}.row{display:flex;align-items:center;justify-content:space-between;gap:16px;width:100%;min-height:140px;border-bottom:1px solid var(--line);text-align:left;text-decoration:none;color:inherit}
 .row:last-child{border:0}.row b{display:block;font-size:31px;font-weight:500;line-height:1.1;color:var(--red)}
