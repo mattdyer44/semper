@@ -396,6 +396,39 @@ addEventListener('keydown', e => {
 });
 // A tap on the page lets go of the highlighted passage. Scrolling doesn't.
 $('vRead').addEventListener('click', () => { for (const x of $('text').querySelectorAll('.hit')) x.classList.remove('hit'); });
+// Copied Scripture goes out as clean text with its reference: no verse numbers, note letters or section headings.
+const cleaned = range => {
+  const d = el('div'); d.append(range.cloneContents());
+  for (const x of d.querySelectorAll('sup,.n,h2,h3,.r,.ms,.qa,.fn')) x.remove();
+  for (const x of d.querySelectorAll('.sc')) x.textContent = x.textContent.toUpperCase(); // LORD, as the BSB prints it in plain text
+  for (const x of d.querySelectorAll('p,.gap')) x.append('\n');
+  return d.textContent.replace(/[ \t\u00a0]+/g, ' ').replace(/ ?\n ?/g, '\n').replace(/\n{3,}/g, '\n\n').trim();
+};
+document.addEventListener('copy', e => {
+  const sel = getSelection(); if (!sel.rangeCount || sel.isCollapsed || !e.clipboardData) return;
+  const range = sel.getRangeAt(0).cloneRange(), from = range.startContainer, near = (from.nodeType === 1 ? from : from.parentElement);
+  const box = near.closest('.bt,#verse') || [...document.querySelectorAll('.bt,#verse')].find(x => x.offsetParent && range.intersectsNode(x)); if (!box) return;
+  // A selection that runs on into other text, such as the rest of a service, is copied as it is
+  if (box.id !== 'text' && !(box.contains(range.startContainer) && box.contains(range.endContainer))) return;
+  if (!box.contains(range.startContainer)) range.setStart(box, 0);
+  if (!box.contains(range.endContainer)) range.setEnd(box, box.childNodes.length);
+  let ref, text;
+  if (box.id === 'verse') { if (range.intersectsNode(box.lastChild)) range.setEndBefore(box.lastChild); ref = box.querySelector('cite').firstChild.textContent; text = cleaned(range); }
+  else {
+    const p = box.dataset.pass && JSON.parse(box.dataset.pass), i = p ? findBook(p[0]) : now.i, c = p ? p[1] : now.c;
+    const touched = [...box.querySelectorAll('[data-v]')].filter(x => {
+      if (!range.intersectsNode(x)) return false;
+      const r = document.createRange(); r.selectNodeContents(x);
+      if (r.compareBoundaryPoints(Range.START_TO_START, range) < 0) r.setStart(range.startContainer, range.startOffset);
+      if (r.compareBoundaryPoints(Range.END_TO_END, range) > 0) r.setEnd(range.endContainer, range.endOffset);
+      return cleaned(r) !== '';
+    }).map(x => +x.dataset.v);
+    if (!touched.length) return;
+    const a = touched[0], z = touched[touched.length - 1]; ref = title(i, c, a) + (z > a ? '–' + z : ''); text = cleaned(range);
+  }
+  if (!text) return;
+  e.clipboardData.setData('text/plain', text + '\n' + ref + ' (BSB)'); e.preventDefault();
+});
 // Swipe between chapters, away from the screen edges so the phone's own back swipe still works.
 let tx, ty;
 $('vRead').addEventListener('touchstart', e => { tx = e.touches[0].clientX; ty = e.touches[0].clientY; }, { passive: true });
