@@ -20,6 +20,20 @@ const several = list => { const p = el('p', 'rfs'); p.append(...list); return p;
 const head = (m, h, up, name) => { const d = el('div', 'bk'); d.append(link(up, '‹ ' + name, 'pill')); m.append(d, el('h1', '', h)); };
 const row = e => { const a = link('ref-' + e.id, '', 'rd'); a.append(el('span', '', e.t)); a.insertAdjacentHTML('beforeend', '<svg class="i"><use href="#s-right"/></svg>'); return a; };
 
+// On the Terms page a tap opens the definition under the word and closes the one that was open. The tapped word stays where it is on the screen.
+let opened = ''; // so that the same word is still open on the way back from its page
+const fold = e => {
+  const d = el('details', 'tfold'), h = el('summary', '', e.t), a = el('div'); d.id = 'tfold-' + e.id; d.open = opened === e.id;
+  h.insertAdjacentHTML('beforeend', '<svg class="i"><use href="#s-down"/></svg>');
+  a.append(...e.d.map(para), several([link('ref-' + e.id, 'Sources and passages')])); d.append(h, a);
+  h.onclick = v => {
+    v.preventDefault(); const y = h.getBoundingClientRect().top, on = !d.open;
+    for (const o of d.parentNode.querySelectorAll('.tfold[open]')) o.open = false;
+    d.open = on; opened = on ? e.id : ''; scrollBy({ top: h.getBoundingClientRect().top - y, behavior: 'instant' });
+  };
+  return d;
+};
+
 const LISTS = { terms: 'Terms', doctrines: 'Doctrines' };
 const list = (m, E) => {
   head(m, NAME, 'home', 'Home');
@@ -66,13 +80,14 @@ const page = async h => {
   try {
     const E = await load();
     if (h === 'references') list(box, E);
-    else if (LISTS[h.slice(11)]) { const k = h.slice(11); head(box, LISTS[k], 'references', NAME); box.append(...E[k].map(row)); document.title = LISTS[k] + ' | Semper'; }
+    else if (LISTS[h.slice(11)]) { const k = h.slice(11); head(box, LISTS[k], 'references', NAME); box.append(...E[k].map(k === 'terms' ? fold : row)); document.title = LISTS[k] + ' | Semper'; }
     else if (h === 'ref-confessions') { from ? head(box, 'Source documents', from, 'Day ' + from.split('-')[1]) : head(box, 'Source documents', 'references', NAME); document.title = 'Source documents | Semper'; box.append(el('p', 'small', 'The confessions and prayer book behind Semper'), ...E.confessions.map(t => t.startsWith('# ') ? el('h2', '', t.slice(2)) : t.startsWith('* ') ? source(t.slice(2)) : el('p', '', t)), several([link('prayerbook-articles', 'Read the Articles'), link('prayerbook-declaration', 'Read the Declaration'), link('ref-baptismal-regeneration', 'Baptismal regeneration')])); }
     else { const e = [...E.terms, ...E.doctrines].find(x => 'ref-' + x.id === h); if (!e) { location.replace('#references'); return; } await entry(box, e, E); document.title = e.t + ' | Semper'; }
   } catch (x) { console.error(x); box.replaceChildren(); head(box, NAME, 'home', 'Home'); box.append(el('p', '', 'This page didn’t load. Check your connection and try again.')); }
   if (mine !== asked || location.hash !== '#' + h) return;
   m.append(box); back();
+  if (h === 'references-terms' && opened) $('tfold-' + opened)?.scrollIntoView({ block: 'center', behavior: 'instant' });
 };
 $('tAbout').onclick = () => { from = location.hash.slice(1); };
-extra.push({ view: 'refs', route: h => { if (h !== 'references' && !LISTS[h.replace('references-', '')] && !h.startsWith('ref-')) return; if (h.startsWith('references')) from = ''; if (h.startsWith('references-')) kept = ''; page(h); return true; } });
+extra.push({ view: 'refs', route: h => { if (h !== 'references' && !LISTS[h.replace('references-', '')] && !h.startsWith('ref-')) return; if (h.startsWith('references')) from = ''; if (h === 'references') opened = ''; if (h.startsWith('references-')) kept = ''; page(h); return true; } });
 }
