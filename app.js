@@ -398,7 +398,7 @@ $('scrim').onclick = () => drop(null);
 $('noteX').onclick = () => note('');
 // The x in a search box empties it and leaves the cursor there
 document.addEventListener('click', e => { const x = e.target.closest('.clr'); if (!x) return; const f = x.previousElementSibling; f.value = ''; f.dispatchEvent(new Event('input', { bubbles: true })); f.focus(); });
-document.addEventListener('click', e => { if (!e.target.closest('#note,.n,.fn,.tm')) note(''); });
+document.addEventListener('click', e => { if (!e.target.closest('#note,.n,.fn,.tm,.cq')) note(''); });
 addEventListener('keydown', e => {
   if (e.key === 'Escape') { note(''); drop(null); }
   if (view === 'read' && !openDrop && !e.metaKey && !e.ctrlKey && !e.altKey) { if (e.key === 'ArrowRight' && !$('next').hidden) $('next').click(); if (e.key === 'ArrowLeft' && !$('prev').hidden) $('prev').click(); }

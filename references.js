@@ -1,9 +1,9 @@
 // References: theological terms, and a page for each doctrine in Analogy of Faith. The text is in references/entries.json.
-// An entry holds: t title, d definition, o where others differ, p in the prayer book, r passages, s related entries.
+// An entry holds: t title, d definition, q the older sources behind it (name, quotation), o where others differ, p in the prayer book, r passages, s related entries.
 // A doctrine can also hold: m main passages with a note on each, x extra sections, c its chapters of the 1689 Baptist Confession.
 // The confession is in references/1689.json. A doctrine's id comes from its name in Analogy of Faith, so the two must match.
 {
-const { $, el, words, parseRef, linkRefs, jump, show, back, extra } = Semper;
+const { $, el, words, parseRef, linkRefs, jump, show, back, note, extra } = Semper;
 const NAME = 'References';
 Semper.doctrine = t => 'doctrine-' + t.toLowerCase().replace(/’/g, '').replace(/[^a-z0-9]+/g, '-');
 let wait = null, asked = 0, from = ''; // from: the day in Analogy of Faith that the reader came from
@@ -43,6 +43,7 @@ const entry = async (m, e, E) => {
   from ? head(m, e.t, from, 'Day ' + from.split('-')[1]) : kept ? head(m, e.t, 'references', 'Search') : e.m ? head(m, e.t, 'references-doctrines', 'Doctrines') : head(m, e.t, 'references-terms', 'Terms');
   const h = t => m.append(el('h2', '', t)), all = new Map([...E.terms, ...E.doctrines].map(x => [x.id, x]));
   m.append(...e.d.map(para));
+  if (e.q) m.append(several(e.q.map(([c, t]) => { const b = el('button', 'rf cq', c); b.onclick = () => note(t + ' (' + c + ')'); return b; })));
   if (e.m) { h('Main passages'); const u = el('ul', 'pas'); for (const [r, t] of e.m) { const l = el('li'); const s = el('span'); words(s, t, true); l.append(verse(r), s); u.append(l); } m.append(u); }
   const more = late => { for (const [t, ...ps] of e.x || []) if (/1689/.test(t) === late) { h(t); m.append(...ps.map(para)); } }; more(false);
   if (e.c) {
