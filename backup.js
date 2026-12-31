@@ -18,11 +18,12 @@ function render() {
     <p>Your checkmarks save by themselves on this device. A backup is a small file that protects them if you lose or replace it, and lets you move them to another device.</p>
     <div class="box">${plans.map(p => `<p>${p.name}: <strong>${days(ticked(p))}</strong> checked</p>`).join('')}<p class="small" id="bkLast"></p></div>
     <h2>Back up</h2>
-    <ol class="how">${iphone ? '<li>Tap <strong>Back up now</strong>.</li><li>Choose <strong>Save to Files</strong>, then pick a folder in iCloud Drive.</li><li>Tap <strong>Save</strong>. If it asks about an older backup, choose <strong>Replace</strong>.</li>'
-      : '<li>Choose <strong>Back up now</strong>. The file goes to your Downloads folder.</li><li>Move it somewhere safe, such as a cloud drive.</li><li>Keep the newest file. You can delete older ones.</li>'}</ol>
+    <p>It’s best to save the file in a cloud drive, such as iCloud Drive, OneDrive or Google Drive. Then you can open it from your other devices.</p>
+    <ol class="how">${iphone ? '<li>Tap <strong>Back up now</strong>.</li><li>Choose <strong>Save to Files</strong>, then pick a folder in iCloud Drive or another cloud drive.</li><li>Tap <strong>Save</strong>. If it asks about an older backup, choose <strong>Replace</strong>.</li>'
+      : '<li>Choose <strong>Back up now</strong>. The file goes to your Downloads folder.</li><li>Move it to your cloud drive.</li><li>Keep the newest file. You can delete older ones.</li>'}</ol>
     <p><button class="pill on" id="bkGo" ${n ? '' : 'disabled'}>Back up now</button></p><p class="small" id="bkMsg" role="status">${n ? '' : 'There’s nothing to back up until you check off a day.'}</p>
     <h2>Restore</h2>
-    <ol class="how"><li>Open this page on the device you want to use.</li><li>Tap <strong>Choose backup file</strong> and pick <strong>${BK}</strong>.</li></ol>
+    <ol class="how"><li>Open this page on the device you want to use.</li><li>Tap <strong>Choose backup file</strong> and pick <strong>${BK}</strong> from your cloud drive, or wherever you saved it.</li></ol>
     <p>Restoring adds the backup to what’s already here. If a day was changed in both places, the newer change is kept.</p>
     <p>A backup from the separate prayer book app works here too.</p>
     <p><button class="pill" id="rsGo">Choose backup file</button><input type="file" id="rsFile" accept=".txt,text/plain" hidden></p><p class="small" id="rsMsg" role="status"></p>
