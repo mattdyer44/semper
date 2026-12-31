@@ -18,9 +18,6 @@
    "d": [
     "What Christ did on the cross to deal with sin and reconcile us to God. Reformed churches teach that he stood in our place, bore the penalty we owed and satisfied God’s justice."
    ],
-   "o": [
-    "Christians disagree about whom Christ died to save. The Reformed Canons of Dort say his death is “abundantly sufficient” for the sins of the whole world, and that God intended it to redeem the elect effectually. The Arminian Remonstrance of 1610 says he died “for all men and for every man,” though only believers receive forgiveness. Lutherans and Roman Catholics also teach that he died for all."
-   ],
    "p": [
     "Article XXX says Christ’s offering is the “perfect redemption, propitiation and satisfaction, for all the sins of the whole world.”"
    ],
@@ -37,9 +34,6 @@
    "d": [
     "Washing with water in the name of the Father, the Son and the Holy Spirit, as Christ commanded. It pictures union with Christ, forgiveness and new life. The 1689 calls it a sign of these things. Westminster calls it a sign and seal, which means it also confirms God’s promise of them."
    ],
-   "o": [
-    "Presbyterian and many other Reformed churches baptize believers and their children. Baptists, including Reformed Baptists, baptize only those who profess faith, normally by immersion. Roman Catholic, Orthodox and Lutheran churches baptize infants and teach that God gives new birth through baptism."
-   ],
    "p": [
     "Article XXVI calls it “a sign of regeneration or new birth” and keeps the baptism of young children as “agreeable to ancient usage and not contrary to Holy Writ.” Article XXV says a sacrament is “only a symbol or sign,” which is less than Westminster’s “sign and seal.”"
    ],
@@ -54,9 +48,6 @@
    "t": "Baptismal regeneration",
    "d": [
     "The teaching that God gives new birth through baptism. Reformed churches reject it. The Westminster Confession says a person can be regenerated without baptism, and that not everyone who is baptized is regenerated."
-   ],
-   "o": [
-    "Roman Catholics teach that baptism brings forgiveness and “new birth in the Holy Spirit.” The Orthodox teach that in baptism a person dies to sin and is born again of the Spirit. Lutherans teach that baptism “works forgiveness of sins” by the Word of God joined to the water, and that faith trusts that Word."
    ],
    "p": [
     "The Declaration of Principles rejects the idea “that Regeneration is inseparably connected with Baptism.”"
@@ -74,9 +65,6 @@
    "d": [
     "God’s promise, after the fall, to save sinners through Jesus Christ. He requires faith in Christ and gives the Spirit so that his people will believe."
    ],
-   "o": [
-    "Westminster sees one covenant of grace running through both Testaments, given in different forms, and baptizes children partly for that reason. Reformed Baptists also teach one covenant of grace, but many say it was promised in the Old Testament and formally established in the New. Dispensationalists make a sharper distinction between Israel and the church."
-   ],
    "r": "Genesis 17:7, Jeremiah 31:31-34, Hebrews 8:6-13",
    "s": [
     "doctrine-gods-covenant",
@@ -89,9 +77,6 @@
    "t": "Election",
    "d": [
     "God’s choice, before creation, of those he would save in Christ. Reformed churches teach that he chose them out of his free grace and love, and not because he foresaw their faith or good works."
-   ],
-   "o": [
-    "The Arminian Remonstrance of 1610 says God determined to save those who would believe in Christ and persevere by his grace. Lutherans teach that God’s election is a cause of salvation and that nothing in us moved him to choose us. They don’t teach that God also predestined others to be lost."
    ],
    "p": [
     "Article XVIII affirms both election and human responsibility, then “submits them to the individual judgment of its members.”"
@@ -109,9 +94,6 @@
    "d": [
     "God’s verdict that a sinner is righteous in his sight. He pardons our sins and counts Christ’s righteousness as ours. We receive it by faith alone, and that faith is his gift. The faith that justifies always bears fruit in love."
    ],
-   "o": [
-    "Roman Catholics teach that Christ merited our justification and that it comes by grace, but they include “the sanctification and renewal of the interior man” in it and say it is conferred in baptism. Reformed churches hold that renewal always comes with justification but is a separate gift. Lutherans agree with the Reformed that it is by faith alone."
-   ],
    "p": [
     "Article XII says “that we are justified by Faith only, is a most wholesome doctrine, and very full of comfort.”"
    ],
@@ -128,9 +110,6 @@
    "d": [
     "A sacrifice that turns away God’s just anger at sin. God himself provided it, out of love, by giving his Son. The BSB says “atoning sacrifice” where older Bibles say “propitiation.”"
    ],
-   "o": [
-    "Scholars debate the Greek word in Romans 3:25. C. H. Dodd argued that it means removing sin (expiation) and not turning away wrath. Leon Morris answered that God’s wrath is part of the meaning. Daniel Bailey argued that it points to the mercy seat on the ark of the covenant."
-   ],
    "r": "Romans 3:25, Hebrews 2:17, 1 John 2:2, 1 John 4:10",
    "s": [
     "doctrine-christ-the-mediator",
@@ -142,9 +121,6 @@
    "t": "Regeneration",
    "d": [
     "New birth. The Holy Spirit gives spiritual life to someone who was dead in sin. Reformed churches teach that this is God’s work alone and that it’s what enables a person to believe."
-   ],
-   "o": [
-    "Arminian Christians agree that no one can come to Christ without grace, but they teach that this grace can be resisted, and most place new birth after faith. Roman Catholic, Orthodox and Lutheran churches connect new birth with baptism."
    ],
    "p": [
     "Article X calls it “the creative act of the Holy Ghost, whereby he imparts to the soul a new spiritual life.”"
@@ -160,9 +136,6 @@
    "t": "Sanctification",
    "d": [
     "The Holy Spirit’s work of making God’s people holy. It grows over a lifetime, reaches the whole person and isn’t finished until glory. Christians keep fighting sin, but sin no longer rules them."
-   ],
-   "o": [
-    "Wesleyan and Holiness churches teach that God can bring a believer in this life to entire sanctification, a heart made pure in love. They don’t mean that such a person stops growing or never makes a mistake."
    ],
    "r": "Romans 6:11-14, Philippians 2:12-13, 1 Thessalonians 5:23",
    "s": [
@@ -1556,19 +1529,19 @@
   }
  ],
  "confessions": [
-"Each part of Semper has its own source. They’re all Protestant and mostly agree, but they aren’t the same.",
-"* Bible: the Berean Standard Bible. It isn’t tied to a confession.",
-"* Common Prayer: the 1874 Reformed Episcopal prayer book. Its doctrine is in the Declaration of Principles (1873) and the Articles of Religion (1875), which revise the Church of England’s Thirty-Nine Articles.",
-"* Morning & Evening: Charles Spurgeon’s own readings. He was a Baptist who held to the 1689 Confession, but the readings aren’t based on it.",
-"* Analogy of Faith: Kasey Marsters’ reading plan. The readings are straight from the Bible, arranged by doctrine.",
-"* References: the doctrine pages follow the 1689 Baptist Confession and quote it. The short definitions are Reformed, but don’t come from one document. Notes marked “In the prayer book” come from the 1874 prayer book.",
-"* The Westminster Confession: not the source for any part. I mention it because the 1689 was adapted from it, and because it helps show where the others differ.",
-"# Where they differ",
-"The 1689 and Westminster agree on most things. They differ most on baptism, the covenant and how the church is governed.",
-"The prayer book is closer to Westminster on infant baptism, which it keeps. It says less than either confession about election. It calls the sacraments signs, where Westminster calls them signs and seals.",
-"# Baptism and new birth",
-"The Articles in the prayer book are the Reformed Episcopal Church’s own revision, adopted in 1875, and they counter baptismal regeneration on purpose. Opposition to that teaching was one of the main reasons the church was founded in 1873. Its founders objected to the Episcopal baptism service, which said that the person just baptized was now regenerate.",
-"The Declaration of Principles rejects the idea “that Regeneration is inseparably connected with Baptism.” The Church of England’s article calls baptism a sign of new birth “whereby, as by an instrument,” people are grafted into the church. The 1875 article keeps the sign and leaves out the instrument. A separate article calls regeneration “the creative act of the Holy Ghost.” The prayer book’s baptism services never say that the person baptized is now regenerate.",
-"Anglicans have long disagreed about how to read the older wording, and many of them reject baptismal regeneration too. The 1875 Articles settle the question for this prayer book."
-]
+  "Each part of Semper has its own source. They’re all Protestant and mostly agree, but they aren’t the same.",
+  "* Bible: the Berean Standard Bible. It isn’t tied to a confession.",
+  "* Common Prayer: the 1874 Reformed Episcopal prayer book. Its doctrine is in the Declaration of Principles (1873) and the Articles of Religion (1875), which revise the Church of England’s Thirty-Nine Articles.",
+  "* Morning & Evening: Charles Spurgeon’s own readings. He was a Baptist who held to the 1689 Confession, but the readings aren’t based on it.",
+  "* Analogy of Faith: Kasey Marsters’ reading plan. The readings are straight from the Bible, arranged by doctrine.",
+  "* References: the doctrine pages follow the 1689 Baptist Confession and quote it. The short definitions are Reformed, but don’t come from one document. Notes marked “In the prayer book” come from the 1874 prayer book.",
+  "* The Westminster Confession: not the source for any part. I mention it because the 1689 was adapted from it, and because it helps show where the others differ.",
+  "# Where they differ",
+  "The 1689 and Westminster agree on most things. They differ most on baptism, the covenant and how the church is governed.",
+  "The prayer book is closer to Westminster on infant baptism, which it keeps. It says less than either confession about election. It calls the sacraments signs, where Westminster calls them signs and seals.",
+  "# Baptism and new birth",
+  "The Articles in the prayer book are the Reformed Episcopal Church’s own revision, adopted in 1875, and they counter baptismal regeneration on purpose. Opposition to that teaching was one of the main reasons the church was founded in 1873. Its founders objected to the Episcopal baptism service, which said that the person just baptized was now regenerate.",
+  "The Declaration of Principles rejects the idea “that Regeneration is inseparably connected with Baptism.” The Church of England’s article calls baptism a sign of new birth “whereby, as by an instrument,” people are grafted into the church. The 1875 article keeps the sign and leaves out the instrument. A separate article calls regeneration “the creative act of the Holy Ghost.” The prayer book’s baptism services never say that the person baptized is now regenerate.",
+  "Anglicans have long disagreed about how to read the older wording, and many of them reject baptismal regeneration too. The 1875 Articles settle the question for this prayer book."
+ ]
 }
