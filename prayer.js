@@ -57,7 +57,7 @@ const longDate = I => `${I.wd}, ${I.mo} ${I.d}${I.y === ymd(todayN())[0] ? '' : 
 const head = () => {
   const I = dayInfo(day), name = eve ? 'Evening Prayer' : 'Morning Prayer';
   bar(I.mo, I.d, eve); document.title = name + ' | Semper';
-  $('pSky').classList.toggle('eve', eve); $('pTitle').textContent = name; $('pDate').textContent = longDate(I);
+  $('pTitle').textContent = name; $('pDate').textContent = longDate(I);
   $('feast').textContent = I.name; $('toToday').hidden = day === todayN();
 };
 async function renderOffice() {

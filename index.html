@@ -46,19 +46,17 @@ main{max-width:680px;margin:0 auto;padding:0 22px 90px}
 </div></div>
 
 <style>
-.sky{position:relative;height:176px;overflow:hidden;--up:#f6c95c;--lo:#e9943f;--orb:#b8432a;--t:#4a1010;--x:max(92px,calc(50% - 248px));background:linear-gradient(var(--up) 112px,var(--lo) 112px);color:var(--t)}
-.sky.eve{--up:#4a5da3;--lo:#1c2856;--orb:#c8cbd0;--t:#fff8ea}
-.sky i{position:absolute;background:#fff8ea}.sky .o{right:calc(var(--x) - 48px);bottom:0;width:96px;height:48px;border-radius:48px 48px 0 0;background:var(--orb)}
-.sky .bh{inset:109px 0 auto;height:6px}.sky .bv{inset:0 calc(var(--x) - 3px) 0 auto;width:6px}
-.sky div{position:relative;max-width:680px;margin:auto;padding:14px 22px 0}
-.sky h1{font-size:60px;line-height:1;letter-spacing:-.01em}.sky.s h1{font-size:min(48px,(100vw - 118px)/6.4);line-height:1.1;letter-spacing:0}.sky p{margin:2px 0 0;font-size:21px;font-style:italic;line-height:1.2}
-.row{display:flex;align-items:center;justify-content:space-between;gap:16px;width:100%;min-height:140px;border-bottom:1px solid var(--line);text-align:left;text-decoration:none;color:inherit}
+#brand{display:flex;align-items:center;gap:clamp(12px,4.6vw,20px);max-width:680px;margin:auto;padding:24px 22px 20px}
+#brand img{width:clamp(88px,29vw,120px);height:auto;border-radius:22.5%;flex:none}
+#brand h1{font-size:clamp(46px,15vw,62px);line-height:.95;letter-spacing:-.01em;color:var(--red)}
+#brand p{margin:9px 0 0;font-size:clamp(18px,5.6vw,23px);line-height:1.2;white-space:nowrap}#brand b{font-weight:500;color:var(--red)}
+.top{max-width:680px;margin:auto;padding:24px 22px 0}.top h1{font-size:40px;line-height:1.1;color:var(--red)}.top p{margin:4px 0 0;font-size:20px;font-style:italic;color:var(--soft)}
+.row:first-child{border-top:1px solid var(--line)}.row{display:flex;align-items:center;justify-content:space-between;gap:16px;width:100%;min-height:140px;border-bottom:1px solid var(--line);text-align:left;text-decoration:none;color:inherit}
 .row:last-child{border:0}.row b{display:block;font-size:31px;font-weight:500;line-height:1.1;color:var(--red)}
 .row span span{display:block;margin-top:5px;line-height:1.25;color:var(--soft)}.row .i{width:20px;height:20px;color:var(--soft);flex:none}
 </style>
 <div id="vHome" hidden>
-  <div class="sky" id="sky"><i class="o"></i><i class="bh"></i><i class="bv"></i>
-    <div><h1>Semper</h1><p>Being redeemed</p></div></div>
+  <header id="brand"><img src="icon.svg" alt="" width="120" height="120"><div><h1>Semper</h1><p>“Redeemed, and<br><b>always</b> being redeemed.”</p></div></header>
   <main>
     <button class="row" id="goBible"><span><b>Bible</b><span id="cont"></span></span><svg class="i"><use href="#s-right"/></svg></button>
     <a class="row" href="#prayer"><span><b>Common Prayer</b><span id="pCont"></span></span><svg class="i"><use href="#s-right"/></svg></a>
@@ -114,7 +112,7 @@ input[type=checkbox]{width:24px;height:24px;accent-color:var(--red);flex:none;ma
 .two{display:flex;border-top:1px solid var(--line)}.two button{flex:1;min-height:52px;text-align:left}.two button+button{border-left:1px solid var(--line);padding-left:22px}
 </style>
 <style>
-#feast{font-size:24px;font-weight:500;line-height:1.2;color:var(--red);margin:22px 0 14px;text-wrap:balance}
+#feast{font-size:24px;font-weight:500;line-height:1.2;margin:16px 0 14px;text-wrap:balance}
 #pToday{margin-top:16px}#pToday p{margin:0 0 4px}
 .pr .step,.pr .txt{font-size:var(--fs,21px)}
 .pr p{margin:0 0 .55em}.step{padding-top:38px;overflow-wrap:break-word}
@@ -146,7 +144,7 @@ dialog{border:0;border-radius:18px;background:var(--bg);color:var(--ink);width:m
 dialog .ph{position:sticky;top:0;background:var(--bg);padding-top:10px}
 </style>
 <div id="vPray" class="pr" hidden>
-  <div class="sky s" id="pSky"><i class="o"></i><i class="bh"></i><i class="bv"></i><div><h1 id="pTitle"></h1><p id="pDate"></p></div></div>
+  <header class="top"><h1 id="pTitle"></h1><p id="pDate"></p></header>
   <main><h2 id="feast"></h2>
     <div class="pills"><button class="pill on" id="toToday" hidden>Go to today</button><a class="pill" href="#readings">Reading plan</a><a class="pill" href="#prayerbook">Whole prayer book</a></div>
     <div class="box" id="pToday" hidden></div><div id="steps"></div></main>
@@ -164,7 +162,7 @@ dialog .ph{position:sticky;top:0;background:var(--bg);padding-top:10px}
 dl{margin:14px 0 0}dt{font-weight:600}dd{margin:0 0 16px}dd a{display:inline-block;padding:6px 10px 6px 0}.dv [role=status] span{display:block}.dv [role=status] a{display:inline-block;padding:10px 0}
 </style>
 <div id="vDevo" hidden>
-  <div class="sky s" id="dSky"><i class="o"></i><i class="bh"></i><i class="bv"></i><div><h1 id="dTitle"></h1><p id="dDate"></p></div></div>
+  <header class="top"><h1 id="dTitle"></h1><p id="dDate"></p></header>
   <main><div class="box" id="soon" hidden><p></p></div><blockquote id="verse"></blockquote><article id="dText"></article><button class="pill" id="dNext" hidden></button></main>
 </div>
 <main id="vPage" hidden></main>
@@ -181,7 +179,7 @@ dl{margin:14px 0 0}dt{font-weight:600}dd{margin:0 0 16px}dd a{display:inline-blo
 
 <style>#vAbout h1{font-size:40px;color:var(--red);margin:26px 0 14px}#vAbout h2{font-size:24px;color:var(--red);margin:26px 0 6px}#vAbout p{margin:0 0 .7em}#mark{display:block;margin:26px 0 -8px;border-radius:19px}#from{display:flex;align-items:center;gap:16px;margin-top:34px;padding-top:24px;border-top:1px solid var(--line);font-size:21px;font-style:italic}#from img{border-radius:50%}</style>
 <main id="vAbout" hidden><img id="mark" src="icon.svg" alt="Semper icon: an arched window with morning on the left, evening on the right and a cream cross" width="84" height="84"><h1>About Semper</h1>
-<p><i>Semper</i> is Latin for “always.” With the motto, it reads “always being redeemed.”</p>
+<p><i>Semper</i> is Latin for “always,” as in “Redeemed, and always being redeemed.”</p>
 <p>It’s a quiet place to read the Bible, pray, and use a daily devotional. Each part stands on its own, so use whichever you like.</p>
 <h2>The three parts</h2><p>The Bible is the Berean Standard Bible.</p><p><a href="#about-prayer">Common Prayer</a> is the 1874 Reformed Episcopal prayer book in contemporary language.</p><p><a href="#about-devotional">Morning &amp; Evening</a> is C. H. Spurgeon’s devotional with Scripture from the Berean Standard Bible. January is ready so far.</p>
 <h2>The Bible text</h2><p>The text is the Berean Standard Bible, which its publishers have placed in the public domain. The section headings, cross-references and translators’ notes are theirs. Tap a small letter in the text to read a note.</p>

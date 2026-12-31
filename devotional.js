@@ -30,7 +30,7 @@ const noteBtn = (r, n) => { const b = el('button', 'fn', n); b.setAttribute('ari
 async function open() {
   const mine = ++asked, p = at;
   show('devo', NAME); bar(MO[p.m - 1], p.d, !!p.e); document.title = lab(p) + ' | Semper';
-  $('dSky').classList.toggle('eve', !!p.e); $('dTitle').textContent = p.e ? 'Evening' : 'Morning'; $('dDate').textContent = `${MO[p.m - 1]} ${p.d}`;
+  $('dTitle').textContent = p.e ? 'Evening' : 'Morning'; $('dDate').textContent = `${MO[p.m - 1]} ${p.d}`;
   $('soon').hidden = !!today();
   $('soon').firstElementChild.textContent = READY.length > 1 ? `${MO[new Date().getMonth()]} isn’t ready yet. You can read the other months now.` : `Only ${MO[READY[0] - 1]} is ready so far. The other months will follow.`;
   let r;
@@ -120,9 +120,9 @@ extra.push({
     if (Object.hasOwn(PAGES, h)) { page(h); return true; }
   }
 });
-$('dSky').parentElement.addEventListener('touchstart', e => { tx = e.touches[0].clientX; ty = e.touches[0].clientY; }, { passive: true });
+$('vDevo').addEventListener('touchstart', e => { tx = e.touches[0].clientX; ty = e.touches[0].clientY; }, { passive: true });
 let tx, ty;
-$('dSky').parentElement.addEventListener('touchend', e => {
+$('vDevo').addEventListener('touchend', e => {
   const x = e.changedTouches[0].clientX - tx, y = e.changedTouches[0].clientY - ty;
   if (tx < 28 || tx > innerWidth - 28 || Math.abs(x) < 80 || Math.abs(y) > 45 || String(getSelection())) return;
   const n = step(at, x < 0 ? 1 : -1); if (n) go(n);

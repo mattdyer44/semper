@@ -287,7 +287,6 @@ const bar = (month, day, eve) => {
 const back = () => scrollTo(0, ys[location.hash] || 0);
 const home = () => {
   const d = new Date(); show('home', d.toLocaleDateString('en-US', { weekday: 'long', month: 'long', day: 'numeric' })); document.title = 'Semper: Bible, Prayer & Devotional';
-  $('sky').classList.toggle('eve', d.getHours() >= 15 || d.getHours() < 4); // evening starts at 3 p.m., as in Morning & Evening
   $('cont').textContent = (get('place', '') ? 'Continue in ' : 'Start in ') + title(bySlug.get(place.b), place.c);
   for (const x of extra) x.home?.(); scrollTo(0, 0);
 };

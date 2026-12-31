@@ -1,6 +1,6 @@
 # Semper: Bible, Prayer & Devotional
 
-*Being redeemed*
+*Redeemed, and always being redeemed.*
 
 A quiet web app with three parts, each of which stands on its own:
 
