@@ -179,18 +179,25 @@ const draw = async (i, c, v) => {
   go($('next'), c < BOOKS[i][2] ? [i, c + 1] : i < 65 ? [i + 1, 1] : null);
   let t = null;
   if (v > 1 || v && hitNext) { for (const s of $('text').querySelectorAll('[data-v]')) { if (+s.dataset.v > v) break; if (!t || s.dataset.v !== t.dataset.v) t = s; } }
-  if (t) { if (hitNext) for (const s of $('text').querySelectorAll('[data-v="' + t.dataset.v + '"]')) s.classList.add('hit'); scrollTo(0, Math.max(0, t.getBoundingClientRect().top + scrollY - 90)); }
+  if (t) { if (hitNext) for (const s of $('text').querySelectorAll('[data-v="' + t.dataset.v + '"]')) s.classList.add('hit'); 
+    // Bring the verse to just under the top bar. The bar's height depends on the phone, so it is measured,
+    // and checked again once the page has settled, unless the reader has already moved.
+    const put = () => { scrollTo(0, Math.max(0, t.getBoundingClientRect().top + scrollY - under() - 33)); return scrollY; };
+    let y = put(); const again = () => { if (mine === drawn && t.isConnected && !$('vRead').hidden && Math.abs(scrollY - y) < 2) y = put(); };
+    requestAnimationFrame(() => requestAnimationFrame(again)); document.fonts?.ready.then(again);
+  }
   else scrollTo(0, 0);
   hitNext = false;
   if (!visiting()) { place = { b: slug, c, v: v || 1 }; set('place', JSON.stringify(place)); }
   $('back').hidden = !trail.length; if (trail.length) { const l = trail[trail.length - 1]; $('back').textContent = '‹ Back to ' + (l.find ? 'search' : l.h ? l.name : title(l.i, l.c)); }
   const near = c < BOOKS[i][2] ? null : BOOKS[i + 1]; if (near) book(near[1]).catch(() => {});
 };
+const under = () => $('bar').getBoundingClientRect().bottom;
 let hitNext = false;
 // Opening a chapter from the prayer book or the devotional is a visit: it leaves the reader's own place in the Bible alone.
 const visiting = () => !!trail[0]?.h;
 const go2 = (i, c, v) => { const h = '#' + BOOKS[i][1] + '-' + c + (v ? '-' + v : ''); if (location.hash === h) route(); else location.hash = h; };
-const topVerse = () => { let t = 1; for (const s of $('text').querySelectorAll('[data-v]')) { if (s.getBoundingClientRect().top > 100) break; t = +s.dataset.v; } return t; };
+const topVerse = () => { let t = 1; for (const s of $('text').querySelectorAll('[data-v]')) { if (s.getBoundingClientRect().top > under() + 43) break; t = +s.dataset.v; } return t; };
 // A jump from a cross-reference or a search result leaves a way back.
 const jump = (i, c, v) => {
   trail.push(view === 'find' ? { find: 1, y: scrollY } : view === 'read' ? { i: now.i, c: now.c, v: topVerse() } : { h: location.hash, y: scrollY, name: part }); hitNext = !!v; go2(i, c, v);
