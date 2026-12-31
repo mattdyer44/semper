@@ -88,7 +88,7 @@ main{max-width:680px;margin:0 auto;padding:0 22px 90px}
 .bt .q1+p.q1,.bt .q2+p.q1,.bt .d+.q1,.bt .li1+.li1,.bt .r+.q1,.bt .li2+.li1{margin-top:0}
 sup{font-size:.6em;line-height:0;color:var(--red);margin-right:.25em;text-indent:0;user-select:none;-webkit-user-select:none}
 .n{color:var(--soft);font:italic .72em/1 "EB Garamond",Georgia,serif;vertical-align:.42em;padding:10px 6px;margin:-10px -3px;text-indent:0}
-.sc{font-variant-caps:small-caps}.hit{background:var(--mark);box-decoration-break:clone;-webkit-box-decoration-break:clone}
+.sc{font-variant-caps:small-caps}#vRead{-webkit-tap-highlight-color:transparent;min-height:calc(100vh - 57px)}.bt [data-v]{transition:background-color .4s}.hit{background:var(--mark);box-decoration-break:clone;-webkit-box-decoration-break:clone}
 .pn{display:flex;justify-content:space-between;gap:10px;margin-top:34px}
 .pill{min-height:48px;padding:0 20px;border:1px solid var(--line);border-radius:24px;background:var(--bg)}
 #back{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(18px + env(safe-area-inset-bottom,0px));z-index:3;background:var(--red);color:var(--bg);border:0;white-space:nowrap}
@@ -171,14 +171,17 @@ dl{margin:14px 0 0}dt{font-weight:600}dd{margin:0 0 16px}dd a{display:inline-blo
 <main id="vPage" hidden></main>
 
 <style>
-#q{width:100%;min-height:50px;font-size:20px;border:1px solid var(--soft);border-radius:25px;background:var(--bg);padding:0 20px;margin:22px 0 6px}
+#q{width:100%;min-height:50px;font-size:20px;border:1px solid var(--soft);border-radius:25px;background:var(--bg);padding:0 20px}
 #q::placeholder{color:var(--soft);opacity:1}
+.fld{position:relative;margin:12px 0 8px}#vFind .fld{margin:22px 0 6px}.fld input{margin:0;padding-right:54px}.fld input::-webkit-search-cancel-button{display:none}
+.clr{position:absolute;right:3px;top:3px;width:44px;height:44px;display:grid;place-items:center;color:var(--soft)}.clr .i{width:20px;height:20px}.fld input:placeholder-shown+.clr{display:none}
+.res.quo{padding:16px 18px;margin:8px 0;border:0;border-radius:14px;background:var(--tint);font-size:20px;line-height:1.5}.quo b{font-size:22px;margin-bottom:4px}.quo sup{margin-left:.1em}.quo u{display:block;margin-top:10px;font-size:18px;color:var(--red);text-underline-offset:4px}
 #stat{margin:8px 4px;color:var(--soft);font-size:17px;min-height:26px}
 .res{display:block;width:100%;text-align:left;padding:12px 4px;border-bottom:1px solid var(--line);line-height:1.4}
 .res b{display:block;font-weight:500;color:var(--red)}mark{background:var(--mark);color:inherit}
 #more{margin:20px auto 0;display:block}
 </style>
-<main id="vFind" hidden><input id="q" type="search" placeholder="A word, a phrase or John 3:16" aria-label="Search the Bible" autocomplete="off" autocapitalize="off" spellcheck="false"><p id="stat" role="status"></p><div id="hits"></div><button class="pill" id="more" hidden>Show more</button></main>
+<main id="vFind" hidden><div class="fld"><input id="q" type="search" placeholder="A word, a phrase or John 3:16" aria-label="Search the Bible" autocomplete="off" autocapitalize="off" spellcheck="false"><button class="clr" type="button" aria-label="Clear the search"><svg class="i"><use href="#s-x"/></svg></button></div><p id="stat" role="status"></p><div id="hits"></div><button class="pill" id="more" hidden>Show more</button></main>
 
 <style>#vAbout h1{font-size:40px;color:var(--red);margin:26px 0 14px}#vAbout h2{font-size:24px;color:var(--red);margin:26px 0 6px}#vAbout p{margin:0 0 .7em}#mark{display:block;margin:26px 0 -8px;border-radius:19px}#from{display:flex;align-items:center;gap:16px;margin-top:34px;padding-top:24px;border-top:1px solid var(--line);font-size:21px;font-style:italic}#from img{border-radius:50%}</style>
 <main id="vAbout" hidden><img id="mark" src="icon.svg" alt="Semper icon: an arched window with morning on the left, evening on the right and a cream cross" width="84" height="84"><h1>About Semper</h1>

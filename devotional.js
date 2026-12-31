@@ -94,7 +94,7 @@ const PAGES = {
       if (n.length) { d.append(el('h2', '', 'From the footnotes')); for (const x of n) { const e = el('dd', '', x.t + ' '); for (const j of x.r) { const l = el('a', '', lab(fromId(j))); l.href = '#' + j; e.append(l, ' '); } d.append(el('dt', '', x.w), e); } }
       no.replaceChildren(); if (w && !a.length && !n.length) { const l = el('a', '', 'Look up “' + k + '” on Dictionary.com'); l.href = 'https://www.dictionary.com/browse/' + encodeURIComponent(w); l.target = '_blank'; l.rel = 'noopener'; no.append(el('span', '', '“' + k + '” isn’t defined in this book.'), l); }
     };
-    m.append(s, no, d); s.oninput();
+    const f = el('div', 'fld'); f.innerHTML = '<button class="clr" type="button" aria-label="Clear the search"><svg class="i"><use href="#s-x"/></svg></button>'; f.prepend(s); m.append(f, no, d); s.oninput();
   },
   'about-devotional': async m => { top(m, 'About Morning & Evening', '#about', 'About'); m.append($('abtDevo').content.cloneNode(true)); }
 };

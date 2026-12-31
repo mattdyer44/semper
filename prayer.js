@@ -267,7 +267,7 @@ async function renderBook(m) {
   B.forEach(s => (g[s.group] ||= []).push(s));
   const order = ['Daily prayer', 'Sunday and season', 'Psalms', 'Services of the church', 'Ministry', 'Front matter'];
   m.innerHTML = shell('#prayer', 'Prayer') + `<h1>The Book of Common Prayer</h1><p class="small">Reformed Episcopal Church, 1874, in contemporary language. An unofficial edition.</p>
-    <input id="pq" class="field" type="search" placeholder="Search the prayer book" aria-label="Search the prayer book" autocomplete="off"><div id="pHits"></div>
+    <div class="fld"><input id="pq" class="field" type="search" placeholder="Search the prayer book" aria-label="Search the prayer book" autocomplete="off"><button class="clr" type="button" aria-label="Clear the search"><svg class="i"><use href="#s-x"/></svg></button></div><div id="pHits"></div>
     <div class="list" id="toc">${order.map(k => `<h2>${k}</h2>` + (k === 'Sunday and season' ? '<a class="i" href="#calendar">Calendar of the church year</a>' : '') + g[k].map(s => `<a class="i" href="#prayerbook-${s.id}">${esc(s.title)}</a>`).join('')).join('')}</div>`;
   $('pq').value = q; $('pq').oninput = e => { q = e.target.value; find(B); }; find(B);
 }

@@ -100,12 +100,14 @@ const findBook = s => {
   return BOOKS.findIndex(b => b[0].toLowerCase().startsWith(s));
 };
 const parseRef = s => {
-  const m = s.trim().match(/^((?:[1-3]|i{1,3})?\s*[a-z][a-z. ]*?)\s*(\d+)?(?:\s*[:.]\s*(\d+))?(?:\s*[–-]\s*[\d:]+)?$/i);
+  const m = s.trim().match(/^((?:[1-3]|i{1,3})?\s*[a-z][a-z. ]*?)\s*(\d+)?(?:\s*[:.]\s*(\d+))?(?:\s*[–—-]\s*(?:(\d+)\s*[:.]\s*)?(\d+)?)?$/i);
   if (!m) return null;
   const i = findBook(m[1]); if (i < 0) return null;
   let c = +(m[2] || 1), v = +(m[3] || 0);
   if (BOOKS[i][2] === 1 && m[2] && !m[3]) { v = c; c = 1; }
-  return c >= 1 && c <= BOOKS[i][2] ? { i, c, v, bare: !m[2] } : null;
+  // A range such as 16-18 or 3:16-4:2 ends at verse e of chapter ec
+  let ec = v && +m[4] || c, e = v && +(m[5] || 0) || v; if (ec < c || ec > BOOKS[i][2] || ec === c && e < v) { ec = c; e = v; }
+  return c >= 1 && c <= BOOKS[i][2] ? { i, c, v, ec, e, bare: !m[2] } : null;
 };
 // Fills a box with text, turning each full reference ("Hebrews 11:1–3") into a button.
 const NAMES = [...BOOKS.map(b => b[0]), 'Psalms', 'Song of Songs'].sort((a, b) => b.length - a.length).join('|');
@@ -179,7 +181,7 @@ const draw = async (i, c, v) => {
   go($('next'), c < BOOKS[i][2] ? [i, c + 1] : i < 65 ? [i + 1, 1] : null);
   let t = null;
   if (v > 1 || v && hitNext) { for (const s of $('text').querySelectorAll('[data-v]')) { if (+s.dataset.v > v) break; if (!t || s.dataset.v !== t.dataset.v) t = s; } }
-  if (t) { if (hitNext) for (const s of $('text').querySelectorAll('[data-v="' + t.dataset.v + '"]')) s.classList.add('hit'); 
+  if (t) { if (hitNext) for (const s of $('text').querySelectorAll('[data-v]')) if (+s.dataset.v >= +t.dataset.v && +s.dataset.v <= Math.max(hitNext, +t.dataset.v)) s.classList.add('hit'); 
     // Bring the verse to just under the top bar. The bar's height depends on the phone, so it is measured,
     // and checked again once the page has settled, unless the reader has already moved.
     const put = () => { scrollTo(0, Math.max(0, t.getBoundingClientRect().top + scrollY - under() - 33)); return scrollY; };
@@ -187,20 +189,20 @@ const draw = async (i, c, v) => {
     requestAnimationFrame(() => requestAnimationFrame(again)); document.fonts?.ready.then(again);
   }
   else scrollTo(0, 0);
-  hitNext = false;
+  hitNext = 0;
   if (!visiting()) { place = { b: slug, c, v: v || 1 }; set('place', JSON.stringify(place)); }
   $('back').hidden = !trail.length; if (trail.length) { const l = trail[trail.length - 1]; $('back').textContent = '‹ Back to ' + (l.find ? 'search' : l.h ? l.name : title(l.i, l.c)); }
   const near = c < BOOKS[i][2] ? null : BOOKS[i + 1]; if (near) book(near[1]).catch(() => {});
 };
 const under = () => $('bar').getBoundingClientRect().bottom;
-let hitNext = false;
+let hitNext = 0; // the last verse to highlight in the next chapter drawn
 // Opening a chapter from the prayer book or the devotional is a visit: it leaves the reader's own place in the Bible alone.
 const visiting = () => !!trail[0]?.h;
 const go2 = (i, c, v) => { const h = '#' + BOOKS[i][1] + '-' + c + (v ? '-' + v : ''); if (location.hash === h) route(); else location.hash = h; };
 const topVerse = () => { let t = 1; for (const s of $('text').querySelectorAll('[data-v]')) { if (s.getBoundingClientRect().top > under() + 43) break; t = +s.dataset.v; } return t; };
 // A jump from a cross-reference or a search result leaves a way back.
-const jump = (i, c, v) => {
-  trail.push(view === 'find' ? { find: 1, y: scrollY } : view === 'read' ? { i: now.i, c: now.c, v: topVerse() } : { h: location.hash, y: scrollY, name: part }); hitNext = !!v; go2(i, c, v);
+const jump = (i, c, v, to) => {
+  trail.push(view === 'find' ? { find: 1, y: scrollY } : view === 'read' ? { i: now.i, c: now.c, v: topVerse() } : { h: location.hash, y: scrollY, name: part }); hitNext = v ? to || v : 0; go2(i, c, v);
 };
 $('back').onclick = () => { const l = trail.pop(); if (l.find) { findY = l.y; location.hash = '#search'; } else if (l.h) { ys[l.h] = l.y; location.hash = l.h; } else go2(l.i, l.c, l.v); };
 
@@ -272,11 +274,49 @@ const more = re => {
   }
   shown = Math.min(found.length, shown + 60); $('more').hidden = shown >= found.length; $('more').onclick = () => more(re);
 };
+// A search that names verses shows them, cut short at a word when the passage is long. Whole chapters get a link alone.
+const LONG = 380;
+const quote = async (r, mine) => {
+  let chs; try { chs = await book(BOOKS[r.i][1]); } catch { if (mine === asked) $('stat').textContent = 'That passage didn’t load. Check your connection and try again.'; return; }
+  if (mine !== asked) return;
+  const list = []; let last = 0;
+  for (let c = r.c; c <= r.ec; c++) {
+    let cur = null;
+    for (const [k, ...parts] of chs[c - 1]) {
+      if (['s1', 's2', 'r', 'ms', 'mr', 'qa', 'd', 'b'].includes(k)) continue;
+      let fresh = true;
+      for (const x of parts) {
+        if (typeof x === 'number') { if (c === r.c) last = x; cur = (c > r.c || x >= r.v) && (c < r.ec || x <= r.e) ? { c, v: x, t: '' } : null; if (cur) list.push(cur); }
+        else if (typeof x === 'string' && cur) cur.t += (fresh && cur.t ? ' ' : '') + x;
+        fresh = false;
+      }
+    }
+  }
+  const b = el('button', 'res'), done = list[list.length - 1];
+  if (!done) {
+    $('stat').textContent = `${title(r.i, r.c)} has ${last} verses.`; b.append(el('b', '', 'Go to ' + title(r.i, r.c)));
+    b.onclick = () => { set('q', $('q').value); jump(r.i, r.c, 0); }; $('hits').replaceChildren(b); return;
+  }
+  const one = list.length === 1, name = title(r.i, r.c, r.v) + (one ? '' : '–' + (done.c > r.c ? done.c + ':' : '') + done.v), s = el('span');
+  let room = list.reduce((n, x) => n + x.t.length, 0) > LONG * 1.25 ? LONG : Infinity, cut = false;
+  for (const x of list) {
+    let t = x.t.replace(/\s+/g, ' ').trim();
+    if (room < 40) { cut = true; break; }
+    if (!one) s.append(s.firstChild ? ' ' : '', el('sup', '', done.c > r.c && (x.v === 1 || x === list[0]) ? x.c + ':' + x.v : x.v));
+    if (t.length > room) { t = t.slice(0, room).replace(/[\s,;:.“‘(—]*\s\S*$/, ''); cut = true; }
+    words(s, t, r.i < OT); room -= t.length; if (cut) break;
+  }
+  if (cut) s.append(/[.!?][”’]*$/.test(s.textContent) ? ' …' : '…');
+  b.classList.add('quo'); b.append(el('b', '', name), s, el('u', '', cut ? 'Read the whole passage' : 'Read it in context'));
+  b.onclick = () => { set('q', $('q').value); jump(r.i, r.c, r.v, done.c > r.c ? 999 : done.v); };
+  $('hits').replaceChildren(b);
+};
 const search = async () => {
   const raw = $('q').value.trim(), mine = ++asked; $('hits').replaceChildren(); $('more').hidden = true; found = []; shown = 0;
   if (raw.length < 2) { $('stat').textContent = ''; return; }
   const r = parseRef(raw);
-  if (r) { const b = el('button', 'res'); b.append(el('b', '', 'Go to ' + title(r.i, r.c, r.v))); b.onclick = () => { set('q', raw); jump(r.i, r.c, r.v); }; $('hits').append(b); if (!r.bare) { $('stat').textContent = ''; return; } }
+  if (r && r.v) { $('stat').textContent = ''; return quote(r, mine); }
+  if (r) { if (!r.bare) $('stat').textContent = ''; const b = el('button', 'res'); b.append(el('b', '', 'Go to ' + title(r.i, r.c, r.v))); b.onclick = () => { set('q', raw); jump(r.i, r.c, r.v); }; $('hits').append(b); if (!r.bare) return; }
   try { if (!verses) { $('stat').textContent = 'Getting the Bible ready'; await loadAll(); } } catch { if (mine === asked) $('stat').textContent = 'The search didn’t load. Check your connection and try again.'; return; }
   if (mine !== asked) return;
   const p = plain(raw), quoted = p.match(/^"(.+?)"?$/), terms = quoted ? [quoted[1].trim()] : p.replace(/"/g, '').split(/\s+/).filter(Boolean);
@@ -286,7 +326,7 @@ const search = async () => {
   if (found.length) more(new RegExp("(?<![a-z'])(?:" + [...terms].sort((a, b) => b.length - a.length).map(esc).join('|') + ')', 'g'));
 };
 let wait; $('q').oninput = () => { clearTimeout(wait); wait = setTimeout(search, 220); };
-$('q').onkeydown = e => { if (e.key === 'Enter') { clearTimeout(wait); const r = parseRef($('q').value); if (r && !r.bare) { set('q', $('q').value); jump(r.i, r.c, r.v); } else search(); $('q').blur(); } };
+$('q').onkeydown = e => { if (e.key === 'Enter') { clearTimeout(wait); const r = parseRef($('q').value); if (r && !r.bare && !r.v) { set('q', $('q').value); jump(r.i, r.c, r.v); } else search(); $('q').blur(); } };
 
 /* ---------- moving between screens ---------- */
 let view = '', part = '', last = null;
@@ -347,11 +387,15 @@ $('where').onclick = () => { note(''); if (openDrop !== 'dPick') { if (view === 
 [...$('hv').children].forEach((b, e) => { b.onclick = () => { drop(null); extra.find(x => x.view === view).flip(!!e); }; });
 $('scrim').onclick = () => drop(null);
 $('noteX').onclick = () => note('');
+// The x in a search box empties it and leaves the cursor there
+document.addEventListener('click', e => { const x = e.target.closest('.clr'); if (!x) return; const f = x.previousElementSibling; f.value = ''; f.dispatchEvent(new Event('input', { bubbles: true })); f.focus(); });
 document.addEventListener('click', e => { if (!e.target.closest('#note,.n,.fn,.tm')) note(''); });
 addEventListener('keydown', e => {
   if (e.key === 'Escape') { note(''); drop(null); }
   if (view === 'read' && !openDrop && !e.metaKey && !e.ctrlKey && !e.altKey) { if (e.key === 'ArrowRight' && !$('next').hidden) $('next').click(); if (e.key === 'ArrowLeft' && !$('prev').hidden) $('prev').click(); }
 });
+// A tap on the page lets go of the highlighted passage. Scrolling doesn't.
+$('vRead').addEventListener('click', () => { for (const x of $('text').querySelectorAll('.hit')) x.classList.remove('hit'); });
 // Swipe between chapters, away from the screen edges so the phone's own back swipe still works.
 let tx, ty;
 $('vRead').addEventListener('touchstart', e => { tx = e.touches[0].clientX; ty = e.touches[0].clientY; }, { passive: true });
