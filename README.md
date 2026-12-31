@@ -9,6 +9,8 @@ A quiet web app with four parts, each of which stands on its own:
 - **Morning & Evening**: C. H. Spurgeon's devotional with Scripture from the Berean Standard Bible (January so far)
 - **Analogy of Faith**: a 365-day systematic theology reading plan by Kasey Marsters
 
+There's also a **References** section that explains theological terms and doctrines.
+
 There are no ads, accounts or tracking code. A reader's place, checkmarks and settings stay on their own device.
 
 ## Where things are
@@ -20,6 +22,7 @@ There are no ads, accounts or tracking code. A reader's place, checkmarks and se
 | `prayer.js`, `prayer/` | Common Prayer: services, psalms, collects, lessons, reading plan, church year |
 | `devotional.js`, `devotional/` | Morning & Evening: one file per month, plus the glossary |
 | `theology.js`, `theology/plan.json` | The Analogy of Faith reading plan |
+| `references.js`, `references/entries.json` | Theological terms and doctrine pages |
 | `backup.js` | Backing up and restoring the checkmarks for both reading plans |
 | `bible/` | One file per book of the Bible |
 | `sw.js` | Keeps a copy on the phone for offline use. Made by `tools/stamp.py` |
@@ -34,6 +37,6 @@ To add a month of Morning & Evening, add `devotional/<month>.json` and put the m
 
 ## Sources
 
-The Berean Standard Bible, the 1874 prayer book and Spurgeon's *Morning and Evening* are in the public domain. The Analogy of Faith plan was made by Kasey Marsters and is used with permission. The typeface is EB Garamond, under the SIL Open Font License (`font-license.txt`). The Semper name and the red headings are set in Goudy Bookletter 1911 by Barry Schwartz (`goudy-license.txt`).
+The Berean Standard Bible, the 1874 prayer book and Spurgeon's *Morning and Evening* are in the public domain. The Analogy of Faith plan was made by Kasey Marsters and is used with permission. The 1689 Baptist Confession is in the public domain, with spelling modernized. The typeface is EB Garamond, under the SIL Open Font License (`font-license.txt`). The Semper name and the red headings are set in Goudy Bookletter 1911 by Barry Schwartz (`goudy-license.txt`).
 
 Made with the help of AI. Corrections: matt@beingredeemed.com

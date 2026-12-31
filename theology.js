@@ -24,13 +24,14 @@ const name = ([i, c, a, b]) => title(i, c, a) + (b > a ? '–' + b : '');
 async function open(n) {
   const mine = ++asked; at = n;
   show('theo', 'Day ' + n); $('where').firstElementChild.textContent = 'Day ' + n; document.title = `Day ${n}, ${NAME} | Semper`;
-  if (!PLAN) { $('tTitle').textContent = NAME; $('tDay').textContent = ''; $('tBody').replaceChildren(); }
+  if (!PLAN) { $('tTitle').textContent = NAME; $('tDay').textContent = ''; $('tAbout').hidden = true; $('tBody').replaceChildren(); }
   try { await load(); } catch {
     if (mine !== asked) return; const b = el('button', 'pill', 'Try again'); b.onclick = () => open(n); $('tBody').replaceChildren(el('p', '', 'The plan didn’t load. Check your connection.'), b); return;
   }
   if (mine !== asked) return;
   const d = PLAN.days[n - 1], s = PLAN.sections[d.s], box = document.createDocumentFragment();
   $('tTitle').textContent = s.t; $('tDay').textContent = `Day ${n} of ${PLAN.days.length}`;
+  const about = Semper.doctrine?.(s.t); $('tAbout').hidden = !about; if (about) { $('tAbout').href = '#ref-' + about; $('tAbout').textContent = 'About this doctrine'; }
   const q = el('blockquote', 'theme'), text = el('span'), cite = el('cite'), link = el('button', '', title(...d.v));
   link.setAttribute('aria-label', 'Read ' + title(...d.v) + ' in the Bible'); link.onclick = () => jump(...d.v); cite.append(link, ' (BSB)'); q.append(text, cite); box.append(q);
   words(text, '“' + (/^[a-z]/.test(d.q) ? '…' : '') + d.q + (/[.!?]$/.test(d.q) ? '”' : '.”'), d.v[0] < OT);

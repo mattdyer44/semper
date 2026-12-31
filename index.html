@@ -56,7 +56,7 @@ main{max-width:680px;margin:0 auto;padding:0 22px 90px}
 .top{max-width:680px;margin:auto;padding:24px 22px 0}.top h1{font-size:40px;line-height:1.1;color:var(--red)}.top p{margin:4px 0 0;font-size:20px;font-style:italic;color:var(--soft)}
 .row:first-child{border-top:1px solid var(--line)}.row{display:flex;align-items:center;justify-content:space-between;gap:16px;width:100%;min-height:140px;border-bottom:1px solid var(--line);text-align:left;text-decoration:none;color:inherit}
 .row:last-child{border:0}.row b{display:block;font-size:31px;font-weight:500;line-height:1.1;color:var(--red)}
-.row span span{display:block;text-wrap:balance;margin-top:5px;line-height:1.25;color:var(--soft)}.row .i{width:20px;height:20px;color:var(--soft);flex:none}.row>span{flex:1;min-width:0}.row .k{width:30px;height:30px;stroke-width:1.3}@media(max-width:359px){.row{gap:12px}.row b{font-size:26px}}
+.row span span{display:block;text-wrap:balance;margin-top:5px;line-height:1.25;color:var(--soft)}.row .i{width:20px;height:20px;color:var(--soft);flex:none}.row>span{flex:1;min-width:0}.row .k{width:30px;height:30px;stroke-width:1.3}.row.lo{min-height:84px}.row.lo b{font-size:24px}@media(max-width:359px){.row{gap:12px}.row b{font-size:26px}}
 </style>
 <div id="vHome" hidden>
   <header id="brand"><img src="icon.svg" alt="" width="120" height="120"><div><h1>Semper</h1><p>“Redeemed, and<br><b>always</b> being redeemed.”</p></div></header>
@@ -65,6 +65,7 @@ main{max-width:680px;margin:0 auto;padding:0 22px 90px}
     <a class="row" href="#prayer"><svg class="i k"><use href="#s-hands"/></svg><span><b>Common Prayer</b><span id="pCont"></span></span><svg class="i"><use href="#s-right"/></svg></a>
     <a class="row" href="#devotional"><svg class="i k"><use href="#s-daily"/></svg><span><b>Morning &amp; Evening</b><span id="dCont"></span></span><svg class="i"><use href="#s-right"/></svg></a>
     <a class="row" href="#theology"><svg class="i k"><use href="#s-faith"/></svg><span><b>Analogy of Faith</b><span id="tCont"></span></span><svg class="i"><use href="#s-right"/></svg></a>
+    <a class="row lo" href="#references"><svg class="i k"><use href="#s-refs"/></svg><span><b>References</b></span><svg class="i"><use href="#s-right"/></svg></a>
   </main>
 </div>
 
@@ -175,10 +176,12 @@ dl{margin:14px 0 0}dt{font-weight:600}dd{margin:0 0 16px}dd a{display:inline-blo
 #vTheo .done{font-size:21px;min-height:56px;margin:24px 0 10px}
 .docs{margin-top:10px}.docs details{border-bottom:1px solid var(--line)}.docs summary{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:54px;font-size:21px;line-height:1.2;cursor:pointer;list-style:none}.docs summary::-webkit-details-marker{display:none}.docs summary small{font-size:17px;color:var(--soft);flex:none}
 .docs [open] summary{color:var(--red)}.docs .cal{padding:2px 0 14px;gap:6px 2px;grid-template-columns:repeat(auto-fill,minmax(46px,1fr))}.docs .cal .read{background:var(--red);color:var(--bg)}.docs .cal [aria-current=true]{box-shadow:0 0 0 2px var(--bg),0 0 0 4px var(--ink)}.docs .cal [aria-current=true]:not(.read){background:none;color:var(--ink)}
-#dPick .meter{margin:0}
+#dPick .meter{margin:0}#tAbout{display:inline-block;margin:6px 22px 0;padding:8px 0;font-size:18px;text-underline-offset:4px}.top #tAbout{margin:2px 0 -10px}
+.ref{font-size:20px}.ref .rd{color:var(--ink);text-decoration:none;font-size:21px;line-height:1.25;padding:8px 0}.ref .rd small{display:block;margin-top:2px;font-size:17px;color:var(--soft)}.ref .nd{margin:10px 0}.ref .nd summary{color:var(--red);font-weight:400}.ref .nd:not(:has(+.nd)){border-bottom:1px solid var(--line)}.ref .rf{display:inline;color:var(--red);text-decoration:underline;text-underline-offset:4px;padding:5px 0;text-align:left}.ref p:not(.rfs) .rf{padding:0}.rfs{display:flex;flex-wrap:wrap;gap:2px 20px}.rfs .rf{min-height:40px;display:inline-flex;align-items:center}
+.pas{list-style:none;margin:0;padding:0}.pas li{padding:7px 0;line-height:1.35}.pas span{display:block;color:var(--soft)}
 </style>
 <div id="vTheo" hidden>
-  <header class="top"><h1 id="tTitle"></h1><p id="tDay"></p></header>
+  <header class="top"><h1 id="tTitle"></h1><p id="tDay"></p><a id="tAbout" hidden></a></header>
   <main id="tBody"></main>
 </div>
 <main id="vPage" hidden></main>
@@ -205,6 +208,7 @@ dl{margin:14px 0 0}dt{font-weight:600}dd{margin:0 0 16px}dd a{display:inline-blo
 <p><b><a href="#about-prayer">Common Prayer</a>:</b> the 1874 Reformed Episcopal prayer book in today’s English.</p>
 <p><b><a href="#about-devotional">Morning &amp; Evening</a>:</b> Charles Spurgeon’s daily devotional. January is ready so far.</p>
 <p><b><a href="#about-theology">Analogy of Faith</a>:</b> a 365-day systematic theology reading plan.</p>
+<p><b><a href="#references">References</a>:</b> theological terms, and a page on each doctrine in Analogy of Faith.</p>
 <h2>Your privacy</h2>
 <p>There are no ads, accounts or tracking code. Your place, checkmarks and settings stay on your device, and I can’t see them. GitHub hosts the app and records visitors’ internet addresses for security.</p>
 <h2>Mistakes</h2>
@@ -261,7 +265,7 @@ dl{margin:14px 0 0}dt{font-weight:600}dd{margin:0 0 16px}dd a{display:inline-blo
    Its 1 looks like a capital I, so the font is loaded without numerals and those come from EB Garamond. */
 .row b,.top h1,#vRead h1,.bt h2,.bt .qa,#vPage h1,#vPage h2:not(.list h2),#vAbout h1,#vAbout h2,.step h2,.pr .h2,.pr .ps,.ph h2,.mh b{font-family:"Goudy Bookletter 1911","EB Garamond",Georgia,serif;font-weight:400}
 </style>
-<svg hidden><symbol id="s-bible" viewBox="0 0 24 24"><path d="M6.5 3H19v18H6.5A2.5 2.5 0 0 1 4 18.5v-13A2.5 2.5 0 0 1 6.5 3z"/><path d="M4 18.5A2.5 2.5 0 0 1 6.5 16H19"/><path d="M12 5.8v7.4M9.6 8.2h4.8"/></symbol><symbol id="s-hands" viewBox="0 0 24 24"><path d="M12 3.6v12.4M12 5.2c0-1.2-.7-2-1.5-2s-1.3.6-1.4 1.5L8.5 10l-3.3 4.3c-.4.5-.6 1-.6 1.7v1.5l3.4 3.3 3.2-2.7c.5-.4.8-1 .8-1.7M12 5.2c0-1.2.7-2 1.5-2s1.3.6 1.4 1.5l.6 5.3 3.3 4.3c.4.5.6 1 .6 1.7v1.5L16 20.8l-3.2-2.7c-.5-.4-.8-1-.8-1.7"/></symbol><symbol id="s-daily" viewBox="0 0 24 24"><circle cx="8" cy="8" r="2.8"/><path d="M8 1.8v1M8 13.2v1M1.8 8h1M13.2 8h1M3.6 3.6l.7.7M12.4 3.6l-.7.7M3.6 12.4l.7-.7"/><path d="M21.8 17.2A5 5 0 1 1 16.3 11.6a4 4 0 0 0 5.5 5.6z"/></symbol><symbol id="s-faith" viewBox="0 0 24 24"><path d="M12 6.5C10 5 7 4.5 3 4.5V18c4 0 7 .5 9 2 2-1.5 5-2 9-2V4.5c-4 0-7 .5-9 2zM12 6.5V20"/><path d="M14.8 12l1.3 1.3 2.4-3"/></symbol><symbol id="s-left" viewBox="0 0 24 24"><path d="M15 4l-8 8 8 8"/></symbol><symbol id="s-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.3M12 19.2v2.3M2.5 12h2.3M19.2 12h2.3M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M18.7 5.3l-1.6 1.6M6.9 17.1l-1.6 1.6"/></symbol><symbol id="s-moon" viewBox="0 0 24 24"><path d="M20 14.2A8.3 8.3 0 0 1 9.8 4a8.3 8.3 0 1 0 10.2 10.2z"/></symbol><symbol id="s-home" viewBox="0 0 24 24"><path d="M4 11.5L12 4.5l8 7M6.5 10v9h11v-9"/></symbol><symbol id="s-down" viewBox="0 0 24 24"><path d="M6 9.5l6 6 6-6"/></symbol><symbol id="s-right" viewBox="0 0 24 24"><path d="M9 4l8 8-8 8"/></symbol><symbol id="s-find" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6"/><path d="M15 15l5 5"/></symbol><symbol id="s-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></symbol><symbol id="s-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></symbol></svg>
+<svg hidden><symbol id="s-bible" viewBox="0 0 24 24"><path d="M6.5 3H19v18H6.5A2.5 2.5 0 0 1 4 18.5v-13A2.5 2.5 0 0 1 6.5 3z"/><path d="M4 18.5A2.5 2.5 0 0 1 6.5 16H19"/><path d="M12 5.8v7.4M9.6 8.2h4.8"/></symbol><symbol id="s-hands" viewBox="0 0 24 24"><path d="M12 3.6v12.4M12 5.2c0-1.2-.7-2-1.5-2s-1.3.6-1.4 1.5L8.5 10l-3.3 4.3c-.4.5-.6 1-.6 1.7v1.5l3.4 3.3 3.2-2.7c.5-.4.8-1 .8-1.7M12 5.2c0-1.2.7-2 1.5-2s1.3.6 1.4 1.5l.6 5.3 3.3 4.3c.4.5.6 1 .6 1.7v1.5L16 20.8l-3.2-2.7c-.5-.4-.8-1-.8-1.7"/></symbol><symbol id="s-daily" viewBox="0 0 24 24"><circle cx="8" cy="8" r="2.8"/><path d="M8 1.8v1M8 13.2v1M1.8 8h1M13.2 8h1M3.6 3.6l.7.7M12.4 3.6l-.7.7M3.6 12.4l.7-.7"/><path d="M21.8 17.2A5 5 0 1 1 16.3 11.6a4 4 0 0 0 5.5 5.6z"/></symbol><symbol id="s-faith" viewBox="0 0 24 24"><path d="M12 6.5C10 5 7 4.5 3 4.5V18c4 0 7 .5 9 2 2-1.5 5-2 9-2V4.5c-4 0-7 .5-9 2zM12 6.5V20"/><path d="M14.8 12l1.3 1.3 2.4-3"/></symbol><symbol id="s-refs" viewBox="0 0 24 24"><path d="M5.5 3.5h13v17h-13zM8.5 8h7M8.5 12h7M8.5 16h4"/></symbol><symbol id="s-left" viewBox="0 0 24 24"><path d="M15 4l-8 8 8 8"/></symbol><symbol id="s-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.3M12 19.2v2.3M2.5 12h2.3M19.2 12h2.3M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M18.7 5.3l-1.6 1.6M6.9 17.1l-1.6 1.6"/></symbol><symbol id="s-moon" viewBox="0 0 24 24"><path d="M20 14.2A8.3 8.3 0 0 1 9.8 4a8.3 8.3 0 1 0 10.2 10.2z"/></symbol><symbol id="s-home" viewBox="0 0 24 24"><path d="M4 11.5L12 4.5l8 7M6.5 10v9h11v-9"/></symbol><symbol id="s-down" viewBox="0 0 24 24"><path d="M6 9.5l6 6 6-6"/></symbol><symbol id="s-right" viewBox="0 0 24 24"><path d="M9 4l8 8-8 8"/></symbol><symbol id="s-find" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6"/><path d="M15 15l5 5"/></symbol><symbol id="s-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></symbol><symbol id="s-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></symbol></svg>
 <template id="abtTheo">
 <p><i>A 365-day systematic theology reading plan</i><br>by Kasey Marsters</p>
 <p>This plan goes through the whole Bible in 365 days, arranged under 30 doctrines. It starts with the holiness of God.</p>
@@ -288,5 +292,6 @@ dl{margin:14px 0 0}dt{font-weight:600}dd{margin:0 0 16px}dd a{display:inline-blo
 <script src="devotional.js"></script>
 <script src="theology.js"></script>
 <script src="backup.js"></script>
+<script src="references.js"></script>
 <script>Semper.start()</script>
 </body></html>
