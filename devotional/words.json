@@ -1,0 +1,750 @@
+{
+"glossary": {
+"Advent": "The coming of Christ, either his first coming or his return in glory.",
+"Carnal": "Belonging to the sinful nature.",
+"Corruptions": "Sinful tendencies that remain in a believer.",
+"Earnest": "A down payment that guarantees the rest will follow. The Holy Spirit is the earnest of the believer’s inheritance.",
+"Federal head": "One who stands and acts for all the people he represents, as Adam did and as Christ does.",
+"Graces": "Spiritual qualities God gives, such as faith and love.",
+"Imparted": "Given to a person and worked within him. Spurgeon sets imparted righteousness beside imputed righteousness, which is credited to the believer.",
+"Imputed": "Credited to someone’s account, as Christ’s righteousness is credited to the believer.",
+"Inbred sin": "The sinfulness each person is born with.",
+"Means": "The means of grace: the ways God feeds the soul, such as Scripture, preaching, and prayer.",
+"Ordinances": "The practices Christ commanded for his church: baptism and the Lord’s Supper.",
+"Propitiation": "A sacrifice that satisfies God’s justice and turns away his wrath.",
+"Surety": "One who takes responsibility for another’s debt. Christ is the surety for his people.",
+"Type": "A person, event, or object in the Old Testament that points ahead to Christ.",
+"Unction": "The anointing of the Holy Spirit.",
+"Visitation": "God’s coming to a person, either to discipline or to bless."
+},
+"footnotes": [
+{
+"w": "Affianced",
+"t": "Engaged to be married.",
+"r": [
+"jan-7-evening"
+]
+},
+{
+"w": "Apologist",
+"t": "Defender.",
+"r": [
+"jan-25-evening"
+]
+},
+{
+"w": "Apprehend",
+"t": "Here, take hold of.",
+"r": [
+"jan-27-evening"
+]
+},
+{
+"w": "Apprehension",
+"t": "Understanding.",
+"r": [
+"jan-4-morning"
+]
+},
+{
+"w": "Assuaged",
+"t": "Relieved.",
+"r": [
+"jan-21-evening"
+]
+},
+{
+"w": "Belie",
+"t": "Contradict by the way one lives.",
+"r": [
+"jan-12-morning"
+]
+},
+{
+"w": "Besom",
+"t": "A broom.",
+"r": [
+"jan-26-evening"
+]
+},
+{
+"w": "Bestir",
+"t": "Stir to action.",
+"r": [
+"jan-30-morning"
+]
+},
+{
+"w": "Bowels",
+"t": "An older word for the seat of tender feeling, as we use “heart.”",
+"r": [
+"jan-4-evening"
+]
+},
+{
+"w": "Bushel",
+"t": "A basket for measuring grain.",
+"r": [
+"jan-12-evening"
+]
+},
+{
+"w": "Cap and bells",
+"t": "The costume of a court jester.",
+"r": [
+"jan-20-evening"
+]
+},
+{
+"w": "Cast up",
+"t": "Built up, as a road is raised above the ground around it.",
+"r": [
+"jan-3-evening"
+]
+},
+{
+"w": "Closet",
+"t": "A small private room for prayer.",
+"r": [
+"jan-19-morning"
+]
+},
+{
+"w": "Closets",
+"t": "Small private rooms.",
+"r": [
+"jan-17-evening"
+]
+},
+{
+"w": "Cloyed",
+"t": "Sickened by having too much.",
+"r": [
+"jan-4-morning"
+]
+},
+{
+"w": "Comfortable",
+"t": "Comforting.",
+"r": [
+"jan-5-evening"
+]
+},
+{
+"w": "Compass",
+"t": "Take in completely.",
+"r": [
+"jan-27-evening"
+]
+},
+{
+"w": "Complacency",
+"t": "Here, quiet delight, with no hint of smugness.",
+"r": [
+"jan-5-evening"
+]
+},
+{
+"w": "Confound",
+"t": "Mix together.",
+"r": [
+"jan-5-morning"
+]
+},
+{
+"w": "Conversation",
+"t": "Here, way of life.",
+"r": [
+"jan-12-morning",
+"jan-30-morning"
+]
+},
+{
+"w": "Countermined",
+"t": "Dug tunnels to destroy an enemy’s tunnels.",
+"r": [
+"jan-11-evening"
+]
+},
+{
+"w": "Counting-house",
+"t": "A business office.",
+"r": [
+"jan-20-evening"
+]
+},
+{
+"w": "Cruse",
+"t": "A small jar for oil or water.",
+"r": [
+"jan-6-morning"
+]
+},
+{
+"w": "Cumbered",
+"t": "Weighed down.",
+"r": [
+"jan-24-evening"
+]
+},
+{
+"w": "Daub",
+"t": "A crude painting.",
+"r": [
+"jan-28-evening"
+]
+},
+{
+"w": "Delectable Mountains",
+"t": "A place of rest in Bunyan’s The Pilgrim’s Progress.",
+"r": [
+"jan-25-morning"
+]
+},
+{
+"w": "Divers",
+"t": "Various.",
+"r": [
+"jan-20-evening"
+]
+},
+{
+"w": "Divine",
+"t": "Here, a minister or theologian.",
+"r": [
+"jan-15-evening"
+]
+},
+{
+"w": "Dolorous",
+"t": "Mournful.",
+"r": [
+"jan-1-evening"
+]
+},
+{
+"w": "Draughts",
+"t": "Long drinks.",
+"r": [
+"jan-4-morning"
+]
+},
+{
+"w": "Dust of the balance",
+"t": "The dust on a pair of scales, too light to affect the weight. See Isaiah 40:15.",
+"r": [
+"jan-6-morning"
+]
+},
+{
+"w": "Efficacy",
+"t": "Power to do what is intended.",
+"r": [
+"jan-27-morning"
+]
+},
+{
+"w": "Elias",
+"t": "Elijah, in the Greek form of his name.",
+"r": [
+"jan-2-morning"
+]
+},
+{
+"w": "Emulation",
+"t": "Jealous rivalry.",
+"r": [
+"jan-8-morning"
+]
+},
+{
+"w": "Enjoins",
+"t": "Commands.",
+"r": [
+"jan-25-evening"
+]
+},
+{
+"w": "Entailed",
+"t": "Legally bound to pass to the heir, so it can’t be lost.",
+"r": [
+"jan-10-morning"
+]
+},
+{
+"w": "Entailed",
+"t": "Of property: legally bound to pass to the heirs and can’t be sold away from them.",
+"r": [
+"jan-3-morning"
+]
+},
+{
+"w": "Ere long",
+"t": "Before long.",
+"r": [
+"jan-10-morning",
+"jan-21-evening"
+]
+},
+{
+"w": "Eshcol’s clusters",
+"t": "The grapes the spies brought back from Canaan. See Numbers 13:23.",
+"r": [
+"jan-29-morning"
+]
+},
+{
+"w": "Espousals",
+"t": "Betrothal.",
+"r": [
+"jan-25-morning"
+]
+},
+{
+"w": "Espoused",
+"t": "Pledged in marriage.",
+"r": [
+"jan-7-evening"
+]
+},
+{
+"w": "Estate",
+"t": "Condition in life.",
+"r": [
+"jan-8-evening"
+]
+},
+{
+"w": "Exchange",
+"t": "The place where merchants met to trade.",
+"r": [
+"jan-12-evening"
+]
+},
+{
+"w": "Extremities",
+"t": "Times of desperate need.",
+"r": [
+"jan-14-evening"
+]
+},
+{
+"w": "Fiat",
+"t": "A decree that brings something about.",
+"r": [
+"jan-5-morning"
+]
+},
+{
+"w": "Fie",
+"t": "Shame.",
+"r": [
+"jan-22-morning"
+]
+},
+{
+"w": "Fowler",
+"t": "One who traps birds.",
+"r": [
+"jan-24-morning"
+]
+},
+{
+"w": "Freighted",
+"t": "Loaded.",
+"r": [
+"jan-13-morning"
+]
+},
+{
+"w": "Gale",
+"t": "Here, a good sailing wind.",
+"r": [
+"jan-30-morning"
+]
+},
+{
+"w": "Gave no credit to",
+"t": "Did not believe.",
+"r": [
+"jan-4-evening"
+]
+},
+{
+"w": "Gird up the loins",
+"t": "Get ready for action.",
+"r": [
+"jan-31-evening"
+]
+},
+{
+"w": "Hard by",
+"t": "Close beside.",
+"r": [
+"jan-4-morning"
+]
+},
+{
+"w": "Hies",
+"t": "Hurries.",
+"r": [
+"jan-14-evening"
+]
+},
+{
+"w": "Holdfasts",
+"t": "Things that grip and hold firmly, like clamps.",
+"r": [
+"jan-7-evening"
+]
+},
+{
+"w": "Ignominiously",
+"t": "In public disgrace.",
+"r": [
+"jan-26-evening"
+]
+},
+{
+"w": "Intercourse",
+"t": "Here, close fellowship.",
+"r": [
+"jan-29-evening"
+]
+},
+{
+"w": "Interest",
+"t": "A share or claim.",
+"r": [
+"jan-16-evening"
+]
+},
+{
+"w": "Livery",
+"t": "The uniform worn by a household’s servants.",
+"r": [
+"jan-9-evening"
+]
+},
+{
+"w": "Mean",
+"t": "Low or unworthy.",
+"r": [
+"jan-7-morning"
+]
+},
+{
+"w": "Meet",
+"t": "Fit.",
+"r": [
+"jan-22-evening"
+]
+},
+{
+"w": "Melioration",
+"t": "Improvement.",
+"r": [
+"jan-8-morning"
+]
+},
+{
+"w": "Methinks",
+"t": "It seems to me.",
+"r": [
+"jan-29-morning"
+]
+},
+{
+"w": "Mizar and Hermon",
+"t": "Places where the psalmist remembered God. See Psalm 42:6.",
+"r": [
+"jan-25-morning"
+]
+},
+{
+"w": "Mortify",
+"t": "Put to death.",
+"r": [
+"jan-19-morning"
+]
+},
+{
+"w": "Multum in parvo",
+"t": "Latin for “much in little.”",
+"r": [
+"jan-14-morning"
+]
+},
+{
+"w": "Nought",
+"t": "Nothing.",
+"r": [
+"jan-22-evening"
+]
+},
+{
+"w": "Obdurate",
+"t": "Stubbornly hard.",
+"r": [
+"jan-11-morning"
+]
+},
+{
+"w": "Old corn",
+"t": "Stored grain from an earlier harvest.",
+"r": [
+"jan-1-morning"
+]
+},
+{
+"w": "Parley",
+"t": "Talk or bargain.",
+"r": [
+"jan-31-evening"
+]
+},
+{
+"w": "Paste",
+"t": "Glass cut to look like a gem.",
+"r": [
+"jan-8-evening"
+]
+},
+{
+"w": "Pensioner",
+"t": "One who lives on another’s support.",
+"r": [
+"jan-22-morning"
+]
+},
+{
+"w": "Prevalence",
+"t": "Power to succeed.",
+"r": [
+"jan-27-morning"
+]
+},
+{
+"w": "Prevalent",
+"t": "Here, successful in gaining what is asked.",
+"r": [
+"jan-15-evening"
+]
+},
+{
+"w": "Priestcraft",
+"t": "The use of religious office to gain power over people.",
+"r": [
+"jan-31-evening"
+]
+},
+{
+"w": "Progress",
+"t": "Here, a king’s ceremonial journey through his land.",
+"r": [
+"jan-3-evening"
+]
+},
+{
+"w": "Propounds",
+"t": "Sets forth.",
+"r": [
+"jan-5-morning"
+]
+},
+{
+"w": "Psaltery",
+"t": "A stringed instrument like a small harp.",
+"r": [
+"jan-28-evening"
+]
+},
+{
+"w": "Quicken",
+"t": "Bring to life.",
+"r": [
+"jan-20-evening"
+]
+},
+{
+"w": "Quicksilver",
+"t": "Mercury, a metal that is liquid and hard to hold.",
+"r": [
+"jan-15-evening"
+]
+},
+{
+"w": "Ravished",
+"t": "Filled with delight.",
+"r": [
+"jan-9-morning"
+]
+},
+{
+"w": "Redolent",
+"t": "Giving off the fragrance.",
+"r": [
+"jan-12-morning"
+]
+},
+{
+"w": "Repair",
+"t": "Go.",
+"r": [
+"jan-31-evening"
+]
+},
+{
+"w": "Respect",
+"t": "Here, favor.",
+"r": [
+"jan-20-morning"
+]
+},
+{
+"w": "Sackbut",
+"t": "An early form of the trombone.",
+"r": [
+"jan-1-evening"
+]
+},
+{
+"w": "Secure",
+"t": "Here, overconfident.",
+"r": [
+"jan-17-evening"
+]
+},
+{
+"w": "Sere",
+"t": "Dry and withered.",
+"r": [
+"jan-19-morning"
+]
+},
+{
+"w": "Servile",
+"t": "Like a slave’s.",
+"r": [
+"jan-25-evening"
+]
+},
+{
+"w": "Specious",
+"t": "Appealing but false.",
+"r": [
+"jan-24-evening"
+]
+},
+{
+"w": "Starvelings",
+"t": "People weak from lack of food.",
+"r": [
+"jan-2-evening"
+]
+},
+{
+"w": "Stay",
+"t": "Calm or hold back.",
+"r": [
+"jan-6-evening"
+]
+},
+{
+"w": "Straits",
+"t": "Difficulties.",
+"r": [
+"jan-25-morning"
+]
+},
+{
+"w": "Suffer",
+"t": "Allow.",
+"r": [
+"jan-2-evening",
+"jan-13-evening",
+"jan-14-evening",
+"jan-28-evening"
+]
+},
+{
+"w": "Suffer",
+"t": "Allow. Want: be in need.",
+"r": [
+"jan-23-morning"
+]
+},
+{
+"w": "Suppliant",
+"t": "One who begs humbly.",
+"r": [
+"jan-14-evening"
+]
+},
+{
+"w": "Tribune",
+"t": "A speaker’s platform.",
+"r": [
+"jan-12-evening"
+]
+},
+{
+"w": "Unalloyed",
+"t": "Pure, with nothing mixed in.",
+"r": [
+"jan-1-morning"
+]
+},
+{
+"w": "Vouchsafed",
+"t": "Graciously granted.",
+"r": [
+"jan-3-evening",
+"jan-6-evening"
+]
+},
+{
+"w": "Want",
+"t": "Lack.",
+"r": [
+"jan-2-morning"
+]
+},
+{
+"w": "Wanting",
+"t": "Lacking.",
+"r": [
+"jan-31-morning"
+]
+},
+{
+"w": "Wayfaring man",
+"t": "A traveler.",
+"r": [
+"jan-27-evening",
+"jan-31-evening"
+]
+},
+{
+"w": "Wont",
+"t": "Accustomed. As a noun, it means custom or habit.",
+"r": [
+"jan-30-morning"
+]
+},
+{
+"w": "Wrought",
+"t": "Worked.",
+"r": [
+"jan-18-evening"
+]
+},
+{
+"w": "Wrought out",
+"t": "Accomplished.",
+"r": [
+"jan-3-morning"
+]
+}
+]
+}

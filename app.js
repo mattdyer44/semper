@@ -1,0 +1,363 @@
+// Semper: the home screen, the Bible, and what every part shares (top bar, menu, notes, moving between screens).
+// Common Prayer is in prayer.js and Morning & Evening is in devotional.js.
+// The Bible text lives in bible/<book>.json: one array of chapters, one chapter per line.
+// A chapter is a list of blocks. A block is [kind, ...parts]: a number starts a verse, a string is text, {n} is a note.
+{
+const $ = id => document.getElementById(id);
+const el = (tag, cls, txt) => { const e = document.createElement(tag); if (cls) e.className = cls; if (txt != null) e.textContent = txt; return e; };
+const BOOKS = [
+  ["Genesis", "genesis", 50],
+  ["Exodus", "exodus", 40],
+  ["Leviticus", "leviticus", 27],
+  ["Numbers", "numbers", 36],
+  ["Deuteronomy", "deuteronomy", 34],
+  ["Joshua", "joshua", 24],
+  ["Judges", "judges", 21],
+  ["Ruth", "ruth", 4],
+  ["1 Samuel", "1-samuel", 31],
+  ["2 Samuel", "2-samuel", 24],
+  ["1 Kings", "1-kings", 22],
+  ["2 Kings", "2-kings", 25],
+  ["1 Chronicles", "1-chronicles", 29],
+  ["2 Chronicles", "2-chronicles", 36],
+  ["Ezra", "ezra", 10],
+  ["Nehemiah", "nehemiah", 13],
+  ["Esther", "esther", 10],
+  ["Job", "job", 42],
+  ["Psalm", "psalm", 150],
+  ["Proverbs", "proverbs", 31],
+  ["Ecclesiastes", "ecclesiastes", 12],
+  ["Song of Solomon", "song-of-solomon", 8],
+  ["Isaiah", "isaiah", 66],
+  ["Jeremiah", "jeremiah", 52],
+  ["Lamentations", "lamentations", 5],
+  ["Ezekiel", "ezekiel", 48],
+  ["Daniel", "daniel", 12],
+  ["Hosea", "hosea", 14],
+  ["Joel", "joel", 3],
+  ["Amos", "amos", 9],
+  ["Obadiah", "obadiah", 1],
+  ["Jonah", "jonah", 4],
+  ["Micah", "micah", 7],
+  ["Nahum", "nahum", 3],
+  ["Habakkuk", "habakkuk", 3],
+  ["Zephaniah", "zephaniah", 3],
+  ["Haggai", "haggai", 2],
+  ["Zechariah", "zechariah", 14],
+  ["Malachi", "malachi", 4],
+  ["Matthew", "matthew", 28],
+  ["Mark", "mark", 16],
+  ["Luke", "luke", 24],
+  ["John", "john", 21],
+  ["Acts", "acts", 28],
+  ["Romans", "romans", 16],
+  ["1 Corinthians", "1-corinthians", 16],
+  ["2 Corinthians", "2-corinthians", 13],
+  ["Galatians", "galatians", 6],
+  ["Ephesians", "ephesians", 6],
+  ["Philippians", "philippians", 4],
+  ["Colossians", "colossians", 4],
+  ["1 Thessalonians", "1-thessalonians", 5],
+  ["2 Thessalonians", "2-thessalonians", 3],
+  ["1 Timothy", "1-timothy", 6],
+  ["2 Timothy", "2-timothy", 4],
+  ["Titus", "titus", 3],
+  ["Philemon", "philemon", 1],
+  ["Hebrews", "hebrews", 13],
+  ["James", "james", 5],
+  ["1 Peter", "1-peter", 5],
+  ["2 Peter", "2-peter", 3],
+  ["1 John", "1-john", 5],
+  ["2 John", "2-john", 1],
+  ["3 John", "3-john", 1],
+  ["Jude", "jude", 1],
+  ["Revelation", "revelation", 22]
+];
+const OT = 39, bySlug = new Map(BOOKS.map((b, i) => [b[1], i]));
+
+// Saved on this device only. Keep these names: people's saved places depend on them.
+const get = (k, d) => { try { return localStorage.getItem('semper.' + k) ?? d; } catch { return d; } };
+const set = (k, v) => { try { localStorage.setItem('semper.' + k, v); } catch {} };
+let place = { b: 'john', c: 1, v: 1 };
+try { const p = JSON.parse(get('place', 'null')); if (p && bySlug.has(p.b) && p.c >= 1 && p.c <= BOOKS[bySlug.get(p.b)][2]) place = p; } catch {}
+
+const title = (i, c, v) => BOOKS[i][0] + (BOOKS[i][2] > 1 ? ' ' + c + (v ? ':' + v : '') : v ? ' ' + v : '');
+
+/* ---------- text ---------- */
+const cache = new Map();
+const book = slug => {
+  if (!cache.has(slug)) cache.set(slug, fetch('bible/' + slug + '.json').then(r => { if (!r.ok) throw Error(r.status); return r.json(); }).catch(e => { cache.delete(slug); throw e; }));
+  return cache.get(slug);
+};
+
+/* ---------- Scripture references ---------- */
+const ALIAS = { psalms: 'psalm', ps: 'psalm', psa: 'psalm', 'song of songs': 'song-of-solomon', song: 'song-of-solomon', sos: 'song-of-solomon', jn: 'john', jhn: 'john', mt: 'matthew', matt: 'matthew', mk: 'mark', mrk: 'mark', lk: 'luke', rom: 'romans', gen: 'genesis', ex: 'exodus', lev: 'leviticus', num: 'numbers', dt: 'deuteronomy', deut: 'deuteronomy', jdg: 'judges', prov: 'proverbs', prv: 'proverbs', eccl: 'ecclesiastes', isa: 'isaiah', jer: 'jeremiah', lam: 'lamentations', ezek: 'ezekiel', dan: 'daniel', phil: 'philippians', php: 'philippians', phlm: 'philemon', phm: 'philemon', jas: 'james', rev: 'revelation', revelations: 'revelation', '1 jn': '1-john', '2 jn': '2-john', '3 jn': '3-john', '1 pt': '1-peter', '2 pt': '2-peter' };
+const findBook = s => {
+  s = s.toLowerCase().replace(/\./g, '').replace(/\s+/g, ' ').trim().replace(/^(i{1,3}) /, (_, x) => x.length + ' ').replace(/^([123])(?=[a-z])/, '$1 ');
+  if (ALIAS[s]) return bySlug.get(ALIAS[s]) ?? -1;
+  const exact = BOOKS.findIndex(b => b[0].toLowerCase() === s);
+  if (exact >= 0 || s.replace(/^\d /, '').length < 2) return exact;
+  return BOOKS.findIndex(b => b[0].toLowerCase().startsWith(s));
+};
+const parseRef = s => {
+  const m = s.trim().match(/^((?:[1-3]|i{1,3})?\s*[a-z][a-z. ]*?)\s*(\d+)?(?:\s*[:.]\s*(\d+))?(?:\s*[–-]\s*[\d:]+)?$/i);
+  if (!m) return null;
+  const i = findBook(m[1]); if (i < 0) return null;
+  let c = +(m[2] || 1), v = +(m[3] || 0);
+  if (BOOKS[i][2] === 1 && m[2] && !m[3]) { v = c; c = 1; }
+  return c >= 1 && c <= BOOKS[i][2] ? { i, c, v, bare: !m[2] } : null;
+};
+// Fills a box with text, turning each full reference ("Hebrews 11:1–3") into a button.
+const NAMES = [...BOOKS.map(b => b[0]), 'Psalms', 'Song of Songs'].sort((a, b) => b.length - a.length).join('|');
+const linkRefs = (box, text, cls) => {
+  const re = new RegExp('(?:' + NAMES + ') \\d+(?::\\d+)?(?:[–-]\\d+(?::\\d+)?)?', 'g'); let at = 0;
+  for (const m of text.matchAll(re)) {
+    const r = parseRef(m[0].replace(/[–-].*/, '')); if (!r) continue;
+    box.append(text.slice(at, m.index)); at = m.index + m[0].length;
+    const b = el('button', cls, m[0]); b.onclick = () => { note(''); jump(r.i, r.c, r.v); }; box.append(b);
+  }
+  box.append(text.slice(at));
+};
+
+/* ---------- small pieces ---------- */
+const note = t => { const p = $('note').querySelector('p'); p.replaceChildren(); if (t) linkRefs(p, t, 'x'); $('note').hidden = !t; };
+let openDrop = null;
+const drop = id => {
+  if (id === openDrop) id = null; openDrop = id;
+  for (const d of ['dMenu', 'dPick']) $(d).hidden = d !== id;
+  $('scrim').hidden = !id; $('scrim').className = id === 'dPick' ? 'dim' : '';
+  $('bMenu').setAttribute('aria-expanded', id === 'dMenu'); $('bMenu').querySelector('use').setAttribute('href', id === 'dMenu' ? '#s-x' : '#s-menu');
+  $('bMenu').setAttribute('aria-label', id === 'dMenu' ? 'Close menu' : 'Menu');
+  $('where').setAttribute('aria-expanded', id === 'dPick');
+};
+// The divine name is set in small capitals, as in print. Lines already in full capitals are left alone.
+const words = (box, t, old) => {
+  if (!old || !/\b(LORD|GOD)\b/.test(t) || /\b(?!LORD|GOD)[A-Z]{2,} (?:LORD|GOD)\b|\b(?:LORD|GOD) (?!LORD|GOD)[A-Z]{2,}/.test(t)) return box.append(t);
+  for (const p of t.split(/\b(LORD|GOD)\b/)) box.append(p === 'LORD' ? el('span', 'sc', 'Lord') : p === 'GOD' ? el('span', 'sc', 'God') : p);
+};
+
+/* ---------- reading ---------- */
+// Puts a chapter into a box. With a range, it gives those verses alone, without headings or notes, for use in a service.
+const setText = (box, blocks, i, from, to) => {
+  let n = 0, cur = 0, gap = false;
+  for (const [k, ...parts] of blocks) {
+    if (from && ['s1', 's2', 'r', 'ms', 'mr', 'qa'].includes(k)) continue;
+    const at = cur || (k === 'd' ? 1 : 0); // a psalm's title line comes before its first verse
+    if (k === 's1' || k === 's2') { const h = el(k === 's1' ? 'h2' : 'h3'); words(h, parts.filter(p => typeof p === 'string').join(''), i < OT); box.append(h); continue; }
+    if (k === 'b') { if (from) gap = box.childNodes.length > 0; else box.append(el('div', 'gap')); continue; }
+    if (k === 'r') { const p = el('p', 'r'); linkRefs(p, parts[0].replace(/^\(|\)$/g, ''), ''); box.append(p); continue; }
+    const p = el('p', k === 'p' ? '' : k === 'mr' ? 'ms' : k); let last = null;
+    for (const x of parts) {
+      if (from && (typeof x === 'number' ? x : cur || at) < from) { if (typeof x === 'number') cur = x; continue; }
+      if (from && ((typeof x === 'number' ? x : cur) > to || typeof x === 'object')) { if (typeof x === 'number') cur = x; continue; }
+      if (typeof x === 'number') { cur = x; if (last) p.append(' '); last = el('span'); last.dataset.v = x; last.append(el('sup', '', x)); p.append(last); }
+      else {
+        if (!last) { last = el('span'); if (cur) last.dataset.v = cur; p.append(last); }
+        if (typeof x === 'string') words(last, x, i < OT);
+        else { const l = String.fromCharCode(97 + n++ % 26), b = el('button', 'n', l); b.setAttribute('aria-label', 'Note ' + l); b.onclick = e => { e.stopPropagation(); note(x.n); }; last.append(b); }
+      }
+    }
+    if (from && !p.firstChild) continue;
+    if (gap) { box.append(el('div', 'gap')); gap = false; }
+    box.append(p);
+  }
+};
+let now = null, trail = [], drawn = 0;
+const draw = async (i, c, v) => {
+  const mine = ++drawn, slug = BOOKS[i][1];
+  now = { i, c };
+  $('ttl').textContent = $('where').firstElementChild.textContent = title(i, c);
+  document.title = title(i, c) + ' | Semper';
+  let data;
+  try { data = await book(slug); }
+  catch { if (mine === drawn) { $('text').replaceChildren(el('p', '', 'This chapter didn’t load. Check your connection.')); const b = el('button', 'pill', 'Try again'); b.onclick = () => draw(i, c, v); $('text').append(b); } return; }
+  if (mine !== drawn) return;
+  const box = document.createDocumentFragment(); setText(box, data[c - 1], i);
+  $('text').replaceChildren(box);
+  const go = (b, t) => { b.hidden = !t; if (t) { b.textContent = title(...t); b.onclick = () => { trail = visiting() ? trail.slice(0, 1) : []; go2(...t); }; } };
+  go($('prev'), c > 1 ? [i, c - 1] : i ? [i - 1, BOOKS[i - 1][2]] : null);
+  go($('next'), c < BOOKS[i][2] ? [i, c + 1] : i < 65 ? [i + 1, 1] : null);
+  let t = null;
+  if (v > 1 || v && hitNext) { for (const s of $('text').querySelectorAll('[data-v]')) { if (+s.dataset.v > v) break; if (!t || s.dataset.v !== t.dataset.v) t = s; } }
+  if (t) { if (hitNext) for (const s of $('text').querySelectorAll('[data-v="' + t.dataset.v + '"]')) s.classList.add('hit'); scrollTo(0, Math.max(0, t.getBoundingClientRect().top + scrollY - 90)); }
+  else scrollTo(0, 0);
+  hitNext = false;
+  if (!visiting()) { place = { b: slug, c, v: v || 1 }; set('place', JSON.stringify(place)); }
+  $('back').hidden = !trail.length; if (trail.length) { const l = trail[trail.length - 1]; $('back').textContent = '‹ Back to ' + (l.find ? 'search' : l.h ? l.name : title(l.i, l.c)); }
+  const near = c < BOOKS[i][2] ? null : BOOKS[i + 1]; if (near) book(near[1]).catch(() => {});
+};
+let hitNext = false;
+// Opening a chapter from the prayer book or the devotional is a visit: it leaves the reader's own place in the Bible alone.
+const visiting = () => !!trail[0]?.h;
+const go2 = (i, c, v) => { const h = '#' + BOOKS[i][1] + '-' + c + (v ? '-' + v : ''); if (location.hash === h) route(); else location.hash = h; };
+const topVerse = () => { let t = 1; for (const s of $('text').querySelectorAll('[data-v]')) { if (s.getBoundingClientRect().top > 100) break; t = +s.dataset.v; } return t; };
+// A jump from a cross-reference or a search result leaves a way back.
+const jump = (i, c, v) => {
+  trail.push(view === 'find' ? { find: 1, y: scrollY } : view === 'read' ? { i: now.i, c: now.c, v: topVerse() } : { h: location.hash, y: scrollY, name: part }); hitNext = !!v; go2(i, c, v);
+};
+$('back').onclick = () => { const l = trail.pop(); if (l.find) { findY = l.y; location.hash = '#search'; } else if (l.h) { ys[l.h] = l.y; location.hash = l.h; } else go2(l.i, l.c, l.v); };
+
+/* ---------- choosing a book and chapter ---------- */
+const chapters = i => {
+  const d = $('dPick').firstElementChild, head = el('div', 'ph'), all = el('button', '', 'All books'), g = el('div', 'cg');
+  head.append(el('h2', '', BOOKS[i][0]), all); all.onclick = books;
+  for (let c = 1; c <= BOOKS[i][2]; c++) { const b = el('button', '', c); b.setAttribute('aria-label', title(i, c)); if (now && now.i === i && now.c === c) b.setAttribute('aria-current', 'true'); b.onclick = () => { drop(null); trail = []; go2(i, c); }; g.append(b); }
+  d.replaceChildren(head, g); $('dPick').scrollTop = 0;
+};
+const books = () => {
+  const d = $('dPick').firstElementChild, w = el('div', 'bl');
+  for (const [t, a, z] of [['Old Testament', 0, OT], ['New Testament', OT, 66]]) {
+    const g = el('div');
+    for (let i = a; i < z; i++) { const b = el('button', '', BOOKS[i][0]); if (now && now.i === i) b.setAttribute('aria-current', 'true'); b.onclick = () => { if (BOOKS[i][2] === 1) { drop(null); trail = []; go2(i, 1); } else chapters(i); }; g.append(b); }
+    w.append(el('h3', '', t), g);
+  }
+  d.replaceChildren(w); $('dPick').scrollTop = 0;
+  const c = d.querySelector('[aria-current]'); if (c && now.i >= OT) $('dPick').scrollTop = c.offsetTop - 120;
+};
+
+/* ---------- search ---------- */
+let verses = null, loading = null, found = [], shown = 0, findY = 0, asked = 0;
+const plain = s => s.toLowerCase().replace(/[’‘]/g, "'").replace(/[“”]/g, '"');
+const loadAll = () => loading ??= (async () => {
+  let done = 0; const out = [];
+  await Promise.all(BOOKS.map(async (b, i) => { out[i] = await book(b[1]); done++; if (!verses && $('q').value.trim()) $('stat').textContent = `Getting the Bible ready: ${done} of 66 books`; }));
+  const list = [];
+  out.forEach((chs, i) => chs.forEach((blocks, ci) => {
+    let cur = null, title = '';
+    for (const [k, ...parts] of blocks) {
+      if (['s1', 's2', 'r', 'ms', 'mr', 'qa', 'b'].includes(k)) continue;
+      let fresh = true;
+      for (const x of parts) {
+        if (typeof x === 'number') { list.push(cur = { i, c: ci + 1, v: x, t: title }); title = ''; }
+        else if (typeof x === 'string') { if (cur) cur.t += (fresh && cur.t ? ' ' : '') + x; else title += x + ' '; }
+        fresh = false;
+      }
+    }
+  }));
+  for (const v of list) { v.t = v.t.replace(/\s+/g, ' ').trim(); v.p = plain(v.t); }
+  return verses = list;
+})().catch(e => { loading = null; throw e; });
+const esc = s => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+const more = re => {
+  for (const v of found.slice(shown, shown + 60)) {
+    const b = el('button', 'res'); b.append(el('b', '', title(v.i, v.c, v.v))); const s = el('span'); let at = 0;
+    for (const m of v.p.matchAll(re)) { if (!m[0]) continue; s.append(v.t.slice(at, m.index), el('mark', '', v.t.slice(m.index, m.index + m[0].length))); at = m.index + m[0].length; }
+    s.append(v.t.slice(at)); b.append(s); b.onclick = () => { set('q', $('q').value); jump(v.i, v.c, v.v); }; $('hits').append(b);
+  }
+  shown = Math.min(found.length, shown + 60); $('more').hidden = shown >= found.length; $('more').onclick = () => more(re);
+};
+const search = async () => {
+  const raw = $('q').value.trim(), mine = ++asked; $('hits').replaceChildren(); $('more').hidden = true; found = []; shown = 0;
+  if (raw.length < 2) { $('stat').textContent = ''; return; }
+  const r = parseRef(raw);
+  if (r) { const b = el('button', 'res'); b.append(el('b', '', 'Go to ' + title(r.i, r.c, r.v))); b.onclick = () => { set('q', raw); jump(r.i, r.c, r.v); }; $('hits').append(b); if (!r.bare) { $('stat').textContent = ''; return; } }
+  try { if (!verses) { $('stat').textContent = 'Getting the Bible ready'; await loadAll(); } } catch { if (mine === asked) $('stat').textContent = 'The search didn’t load. Check your connection and try again.'; return; }
+  if (mine !== asked) return;
+  const p = plain(raw), quoted = p.match(/^"(.+?)"?$/), terms = quoted ? [quoted[1].trim()] : p.replace(/"/g, '').split(/\s+/).filter(Boolean);
+  const res = terms.map(t => new RegExp("(?<![a-z'])" + esc(t), 'g'));
+  found = verses.filter(v => res.every(re => { re.lastIndex = 0; return re.test(v.p); }));
+  $('stat').textContent = found.length ? `${found.length.toLocaleString()} verse${found.length > 1 ? 's' : ''}` + (terms.length > 1 && !quoted ? '. Use “quotes” for an exact phrase.' : '') : 'No verses found.';
+  if (found.length) more(new RegExp("(?<![a-z'])(?:" + [...terms].sort((a, b) => b.length - a.length).map(esc).join('|') + ')', 'g'));
+};
+let wait; $('q').oninput = () => { clearTimeout(wait); wait = setTimeout(search, 220); };
+$('q').onkeydown = e => { if (e.key === 'Enter') { clearTimeout(wait); const r = parseRef($('q').value); if (r && !r.bare) { set('q', $('q').value); jump(r.i, r.c, r.v); } else search(); $('q').blur(); } };
+
+/* ---------- moving between screens ---------- */
+let view = '', part = '', last = null;
+const ys = {}, extra = []; // where each screen was scrolled to; screens added by the other two parts
+if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
+const VIEWS = { home: 'vHome', read: 'vRead', find: 'vFind', about: 'vAbout', page: 'vPage', pray: 'vPray', devo: 'vDevo' };
+// Shows one screen. `name` is what the top bar and the "Back to" button call it.
+const show = (v, name = '') => {
+  view = v; part = name; note(''); drop(null);
+  for (const k in VIEWS) $(VIEWS[k]).hidden = k !== v;
+  const dated = v === 'pray' || v === 'devo';
+  $('bHome').hidden = v === 'home'; $('today').hidden = v === 'read' || dated; $('where').hidden = v !== 'read' && !dated;
+  $('where').style.flex = dated ? 'none' : ''; $('hv').hidden = !dated; $('bFind').hidden = !['home', 'read', 'about'].includes(v); $('jump').hidden = v !== 'pray'; $('back').hidden = true;
+  for (const e of document.querySelectorAll('[data-for]')) e.hidden = e.dataset.for !== name;
+  $('today').textContent = name;
+  if (v !== 'read' && v !== 'find') trail = [];
+};
+// The date and the morning and evening switch, for the two parts that follow the calendar. The month is shortened if it doesn't fit.
+const bar = (month, day, eve) => {
+  const w = $('where').firstElementChild, box = $('bar').firstElementChild;
+  w.textContent = month + ' ' + day; if (box.scrollWidth > box.clientWidth) w.textContent = month.slice(0, 3) + ' ' + day;
+  $('hv').children[0].setAttribute('aria-pressed', !eve); $('hv').children[1].setAttribute('aria-pressed', eve);
+};
+const back = () => scrollTo(0, ys[location.hash] || 0);
+const home = () => {
+  const d = new Date(); show('home', d.toLocaleDateString('en-US', { weekday: 'long', month: 'long', day: 'numeric' })); document.title = 'Semper: Bible, Prayer & Devotional';
+  $('sky').classList.toggle('eve', d.getHours() >= 15 || d.getHours() < 4); // evening starts at 3 p.m., as in Morning & Evening
+  $('cont').textContent = (get('place', '') ? 'Continue in ' : 'Start in ') + title(bySlug.get(place.b), place.c);
+  for (const x of extra) x.home?.(); scrollTo(0, 0);
+};
+const route = () => {
+  if (last !== null) ys[last] = scrollY; last = location.hash;
+  const h = location.hash.slice(1), m = h.match(/^(.+?)-(\d+)(?:-(\d+))?$/);
+  if (m) {
+    // "1-john-3-16" and "john-3": take the longest book name that fits
+    const s = BOOKS.map((b, i) => [b[1], i]).filter(([k]) => h.startsWith(k + '-')).sort((a, b) => b[0].length - a[0].length)[0];
+    const [c, v] = s ? h.slice(s[0].length + 1).split('-').map(Number) : [];
+    if (s && c >= 1 && c <= BOOKS[s[1]][2]) { show('read'); return draw(s[1], c, v || 0); }
+  }
+  if (h === 'search') { show('find', 'Search'); document.title = 'Search | Semper'; if (!$('q').value && findY) $('q').value = get('q', ''); scrollTo(0, findY); if (!findY) $('q').focus(); findY = 0; return; }
+  if (h === 'about') { show('about', 'About'); document.title = 'About | Semper'; scrollTo(0, 0); return; }
+  for (const x of extra) if (x.route(h)) return;
+  if (!h && !view) { const o = get('open', 'home'); if (o === 'bible') return resume(); if (OPEN.includes(o)) { location.replace('#' + o); return; } }
+  home();
+};
+const OPEN = ['prayer', 'devotional'];
+const resume = () => { trail = []; go2(bySlug.get(place.b), place.c, place.v > 1 ? place.v : 0); };
+addEventListener('hashchange', route);
+$('bHome').onclick = () => { trail = []; location.hash = '#home'; };
+$('goBible').onclick = resume;
+$('bFind').onclick = () => { findY = 0; if (view === 'read') trail = []; location.hash = '#search'; };
+for (const b of document.querySelectorAll('[data-to-page]')) b.onclick = () => { drop(null); location.hash = '#' + b.dataset.toPage; };
+$('goAbout').onclick = () => { drop(null); location.hash = '#about'; };
+// The sample sits above the slider, so a finger never covers it. Room is kept for the largest size, so the slider stays still.
+const room = () => { if ($('dMenu').hidden) return; const box = $('samp'), p = box.firstElementChild; box.style.height = ''; p.style.fontSize = $('size').max + 'px'; const h = box.offsetHeight; p.style.fontSize = ''; box.style.height = h + 'px'; };
+$('bMenu').onclick = () => { note(''); drop('dMenu'); room(); };
+addEventListener('resize', room); document.fonts?.ready.then(room);
+$('where').onclick = () => { note(''); if (openDrop !== 'dPick') { if (view === 'read') chapters(now.i); else { extra.find(x => x.view === view).pick($('dPick').firstElementChild); $('dPick').scrollTop = 0; } } drop('dPick'); };
+[...$('hv').children].forEach((b, e) => { b.onclick = () => { drop(null); extra.find(x => x.view === view).flip(!!e); }; });
+$('scrim').onclick = () => drop(null);
+$('noteX').onclick = () => note('');
+document.addEventListener('click', e => { if (!e.target.closest('#note,.n,.fn,.tm')) note(''); });
+addEventListener('keydown', e => {
+  if (e.key === 'Escape') { note(''); drop(null); }
+  if (view === 'read' && !openDrop && !e.metaKey && !e.ctrlKey && !e.altKey) { if (e.key === 'ArrowRight' && !$('next').hidden) $('next').click(); if (e.key === 'ArrowLeft' && !$('prev').hidden) $('prev').click(); }
+});
+// Swipe between chapters, away from the screen edges so the phone's own back swipe still works.
+let tx, ty;
+$('vRead').addEventListener('touchstart', e => { tx = e.touches[0].clientX; ty = e.touches[0].clientY; }, { passive: true });
+$('vRead').addEventListener('touchend', e => {
+  const x = e.changedTouches[0].clientX - tx, y = e.changedTouches[0].clientY - ty;
+  if (tx < 28 || tx > innerWidth - 28 || Math.abs(x) < 80 || Math.abs(y) > 45 || String(getSelection())) return;
+  const b = $(x < 0 ? 'next' : 'prev'); if (!b.hidden) b.click();
+}, { passive: true });
+// Remember the verse at the top of the page.
+let st; addEventListener('scroll', () => { if (view !== 'read' || openDrop) return; clearTimeout(st); st = setTimeout(() => { if (view === 'read' && now && BOOKS[now.i][1] === place.b && now.c === place.c) { place.v = scrollY < 60 ? 1 : topVerse(); set('place', JSON.stringify(place)); } }, 300); }, { passive: true });
+
+/* ---------- settings ---------- */
+const size = v => { v = Math.min(30, Math.max(17, +v || 21)); $('size').value = v; document.documentElement.style.setProperty('--fs', v + 'px'); set('size', v); };
+size(get('size', 21)); $('size').oninput = e => size(e.target.value);
+const look = v => { if (v === 'auto') delete document.documentElement.dataset.look; else document.documentElement.dataset.look = v; $('look').value = v; set('look', v); };
+look(['light', 'dark'].includes(get('look', '')) ? get('look') : 'auto'); $('look').onchange = e => look(e.target.value);
+$('open').value = ['bible', ...OPEN].includes(get('open', 'home')) ? get('open') : 'home'; $('open').onchange = e => set('open', e.target.value);
+document.addEventListener('visibilitychange', () => { if (!document.hidden && view === 'home') home(); });
+
+// What the other two parts use, and the starting gun once they have loaded.
+window.Semper = {
+  $, el, get, set, BOOKS, OT, title, book, findBook, parseRef, linkRefs, setText, note, drop, show, bar, back, jump, ys, extra,
+  moved() { last = location.hash; },
+  start() {
+    route();
+    if (!('serviceWorker' in navigator)) return;
+    // Keeps a copy for use without a connection. A new version that arrives just after opening is shown right away.
+    const had = navigator.serviceWorker.controller, t0 = Date.now(); let used = false;
+    for (const e of ['pointerdown', 'keydown']) addEventListener(e, () => { used = true; }, { once: true });
+    navigator.serviceWorker.addEventListener('controllerchange', () => { if (had && !used && Date.now() - t0 < 20000) location.reload(); });
+    navigator.serviceWorker.register('sw.js', { updateViaCache: 'none' }).catch(() => {});
+  }
+};
+}

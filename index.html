@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Semper: Bible, Prayer &amp; Devotional</title>
+<meta name="description" content="Read the Bible, pray the daily office, and use Spurgeon’s Morning and Evening. No ads and no accounts.">
+<link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon.svg"><link rel="apple-touch-icon" href="icon-180.png">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="apple-mobile-web-app-title" content="Semper"><meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme:light)"><meta name="theme-color" content="#161211" media="(prefers-color-scheme:dark)">
+<style>
+@font-face{font-family:"EB Garamond";src:url(garamond.woff2) format("woff2");font-weight:400 800;font-style:normal;font-display:swap}
+@font-face{font-family:"EB Garamond";src:url(garamond-italic.woff2) format("woff2");font-weight:400 800;font-style:italic;font-display:swap}
+:root{--top:env(safe-area-inset-top,0px);color-scheme:light dark;--bg:light-dark(#fff,#161211);--ink:light-dark(#221816,#eee6df);--soft:light-dark(#6d5c57,#b3a49c);--red:light-dark(#961c1c,#f08f7f);--line:light-dark(#e6dcd8,#3a2f2c);--tint:light-dark(#faf1ee,#2a201d);--mark:light-dark(#fde9b8,#59401a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+:root[data-look=light]{color-scheme:light}:root[data-look=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+html{scroll-padding-top:calc(76px + var(--top))}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 19px/1.5 "EB Garamond",Georgia,serif;overflow-x:clip}
+button,select,input{font:inherit;color:inherit}
+button{background:none;border:0;padding:0;cursor:pointer;-webkit-tap-highlight-color:transparent}
+a{color:var(--red)}h1,h2,h3{font-weight:500;line-height:1.15;margin:0}
+:focus-visible{outline:2px solid var(--red);outline-offset:2px;border-radius:4px}
+.i{width:24px;height:24px;display:block;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+main{max-width:680px;margin:0 auto;padding:0 22px 90px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+
+<style>
+#bar{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line);padding-top:var(--top)}
+#bar>div{max-width:696px;margin:auto;height:56px;display:flex;align-items:center;padding:0 8px}
+.ib{width:44px;height:44px;flex:none;display:grid;place-items:center}
+#where{display:flex;align-items:center;gap:4px;min-height:44px;padding:0 8px;font-size:21px;font-weight:600;white-space:nowrap}
+#where .i{width:18px;height:18px;transition:transform .2s}#where[aria-expanded=true] .i{transform:rotate(180deg)}
+#today{padding-left:14px;font-weight:500;white-space:nowrap}
+#bar .gap{flex:1}
+#hv{flex:none;display:flex;margin-right:2px;border:1px solid var(--line);border-radius:22px}#hv button{position:relative;display:flex;align-items:center;gap:5px;height:44px;padding:0 11px 0 9px;font-size:17px;color:var(--soft);isolation:isolate}
+#hv .i{width:18px;height:18px}#hv [aria-pressed=true]{color:var(--bg)}#hv [aria-pressed=true]::before{content:"";position:absolute;inset:3px;border-radius:19px;background:var(--red);z-index:-1}
+@media(max-width:374px){#hv .i{display:none}#hv button{padding:0 11px}}
+</style>
+<div id="bar"><div>
+  <button class="ib" id="bHome" aria-label="Home"><svg class="i"><use href="#s-home"/></svg></button>
+  <span id="today"></span>
+  <button id="where" aria-expanded="false" aria-controls="dPick"><span></span><svg class="i"><use href="#s-down"/></svg></button>
+  <span class="gap"></span>
+  <div id="hv" role="group" aria-label="Morning or evening" hidden><button aria-label="Morning"><svg class="i"><use href="#s-sun"/></svg>Morn</button><button aria-label="Evening"><svg class="i"><use href="#s-moon"/></svg>Eve</button></div>
+  <button class="ib" id="bFind" aria-label="Search"><svg class="i"><use href="#s-find"/></svg></button>
+  <button class="ib" id="bMenu" aria-label="Menu" aria-expanded="false" aria-controls="dMenu"><svg class="i"><use href="#s-menu"/></svg></button>
+</div></div>
+
+<style>
+.sky{position:relative;height:176px;overflow:hidden;--up:#f6c95c;--lo:#e9943f;--orb:#b8432a;--t:#4a1010;--x:max(92px,calc(50% - 248px));background:linear-gradient(var(--up) 112px,var(--lo) 112px);color:var(--t)}
+.sky.eve{--up:#4a5da3;--lo:#1c2856;--orb:#c8cbd0;--t:#fff8ea}
+.sky i{position:absolute;background:#fff8ea}.sky .o{right:calc(var(--x) - 48px);bottom:0;width:96px;height:48px;border-radius:48px 48px 0 0;background:var(--orb)}
+.sky .bh{inset:109px 0 auto;height:6px}.sky .bv{inset:0 calc(var(--x) - 3px) 0 auto;width:6px}
+.sky div{position:relative;max-width:680px;margin:auto;padding:14px 22px 0}
+.sky h1{font-size:60px;line-height:1;letter-spacing:-.01em}.sky.s h1{font-size:min(48px,(100vw - 118px)/6.4);line-height:1.1;letter-spacing:0}.sky p{margin:2px 0 0;font-size:21px;font-style:italic;line-height:1.2}
+.row{display:flex;align-items:center;justify-content:space-between;gap:16px;width:100%;min-height:140px;border-bottom:1px solid var(--line);text-align:left;text-decoration:none;color:inherit}
+.row:last-child{border:0}.row b{display:block;font-size:31px;font-weight:500;line-height:1.1;color:var(--red)}
+.row span span{display:block;margin-top:5px;line-height:1.25;color:var(--soft)}.row .i{width:20px;height:20px;color:var(--soft);flex:none}
+</style>
+<div id="vHome" hidden>
+  <div class="sky" id="sky"><i class="o"></i><i class="bh"></i><i class="bv"></i>
+    <div><h1>Semper</h1><p>Being redeemed</p></div></div>
+  <main>
+    <button class="row" id="goBible"><span><b>Bible</b><span id="cont"></span></span><svg class="i"><use href="#s-right"/></svg></button>
+    <a class="row" href="#prayer"><span><b>Common Prayer</b><span id="pCont"></span></span><svg class="i"><use href="#s-right"/></svg></a>
+    <a class="row" href="#devotional"><span><b>Morning &amp; Evening</b><span id="dCont"></span></span><svg class="i"><use href="#s-right"/></svg></a>
+  </main>
+</div>
+
+<style>
+#text{font-size:var(--fs,21px);line-height:1.55}
+#vRead h1{font-size:40px;line-height:1.1;color:var(--red);margin:26px 0 14px}
+.bt p{margin:0 0 .8em}
+.bt h2{font-size:1.14em;color:var(--red);margin:1.35em 0 .35em;text-wrap:balance}
+.bt h3{font-size:1em;font-style:italic;margin:1em 0 .3em}
+.bt>h2:first-child{margin-top:0}
+.bt .r{font-size:17px;line-height:1.4;color:var(--soft);margin:-.1em 0 .7em}
+.bt .r button,#note button.x{color:inherit;text-decoration:underline;text-decoration-color:var(--line);text-underline-offset:4px;padding:5px 0;text-align:left}
+#note button.x{text-decoration-color:currentColor}
+.bt .ms{text-align:center;font-size:18px;color:var(--soft);margin:0 0 .3em}
+.bt .d{font-style:italic;color:var(--soft)}
+.bt .q1,.bt .q2,.bt .li1,.bt .li2{margin:0;padding-left:2.8em;text-indent:-2.8em}
+.bt .q2,.bt .li2{text-indent:-1.5em}
+.bt .gap{height:.75em}.bt .qr{text-align:right;font-style:italic;margin:0}
+.bt .pmo{padding-left:1.2em}.bt .pc{text-align:center}
+.bt .qa{color:var(--red);margin:1.1em 0 .2em}
+.bt p+.q1,.bt .q1+p:not([class]),.bt .q2+p:not([class]),.bt .li1+p:not([class]),.bt .li2+p:not([class]){margin-top:.8em}
+.bt .q1+p.q1,.bt .q2+p.q1,.bt .d+.q1,.bt .li1+.li1,.bt .r+.q1,.bt .li2+.li1{margin-top:0}
+sup{font-size:.6em;line-height:0;color:var(--red);margin-right:.25em;text-indent:0;user-select:none;-webkit-user-select:none}
+.n{color:var(--soft);font:italic .72em/1 "EB Garamond",Georgia,serif;vertical-align:.42em;padding:10px 6px;margin:-10px -3px;text-indent:0}
+.sc{font-variant-caps:small-caps}.hit{background:var(--mark);box-decoration-break:clone;-webkit-box-decoration-break:clone}
+.pn{display:flex;justify-content:space-between;gap:10px;margin-top:34px}
+.pill{min-height:48px;padding:0 20px;border:1px solid var(--line);border-radius:24px;background:var(--bg)}
+#back{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(18px + env(safe-area-inset-bottom,0px));z-index:3;background:var(--red);color:var(--bg);border:0;white-space:nowrap}
+</style>
+<main id="vRead" hidden><h1 id="ttl"></h1><div id="text" class="bt"></div><div class="pn"><button class="pill" id="prev"></button><button class="pill" id="next"></button></div></main>
+<button class="pill" id="back" hidden></button>
+
+<style>
+/* What Common Prayer and Morning & Evening share */
+.pill{display:inline-flex;align-items:center;justify-content:center;color:var(--ink);text-decoration:none;line-height:1.2}.pill.on{background:var(--red);border-color:var(--red);color:var(--bg)}.pill:disabled{opacity:.45}
+.pills{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.small{font-size:17px;color:var(--soft);line-height:1.4}.mid{text-align:center}
+.box{background:var(--tint);border-radius:12px;padding:14px 16px;font-size:18px}.box p{margin:0 0 6px}.box>p:last-child{margin:0!important}
+.bk{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:18px 0}
+.field{width:100%;min-height:50px;font-size:20px;border:1px solid var(--soft);border-radius:25px;background:var(--bg);padding:0 20px;margin:12px 0 8px}.field::placeholder{color:var(--soft);opacity:1}
+.sel{min-height:48px;border:1px solid var(--line);border-radius:24px;background:var(--bg);padding:0 14px;font-size:18px;max-width:100%}
+#vPage h1{font-size:clamp(33px,9.4vw,40px);color:var(--red);margin:0 0 12px;text-wrap:balance}#vPage p{margin:0 0 .6em}
+.set u{color:var(--red);text-underline-offset:4px}a.set{color:var(--ink);text-decoration:none}
+input[type=checkbox]{width:24px;height:24px;accent-color:var(--red);flex:none;margin:0}
+.mh{display:flex;align-items:center;justify-content:center;gap:8px;min-height:48px;font-size:22px}.mh b{font-weight:500;color:var(--red);min-width:9em;text-align:center}
+.cal{display:grid;grid-template-columns:repeat(7,1fr);gap:2px}.cal button{height:44px;width:44px;margin:auto;border-radius:22px;font-size:20px}.cal>span{text-align:center;font-size:16px;color:var(--soft)}
+.cal .red{color:var(--red)}.cal .tod{box-shadow:inset 0 0 0 1px var(--soft)}.cal [aria-current=true]{background:var(--ink);color:var(--bg)}
+.cf{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:48px;padding:10px 0 12px}
+.two{display:flex;border-top:1px solid var(--line)}.two button{flex:1;min-height:52px;text-align:left}.two button+button{border-left:1px solid var(--line);padding-left:22px}
+</style>
+<style>
+#feast{font-size:24px;font-weight:500;line-height:1.2;color:var(--red);margin:22px 0 14px;text-wrap:balance}
+#pToday{margin-top:16px}#pToday p{margin:0 0 4px}
+.pr .step,.pr .txt{font-size:var(--fs,21px)}
+.pr p{margin:0 0 .55em}.step{padding-top:38px;overflow-wrap:break-word}
+.step>h2,.step>details>summary h2{font-size:1.35em;color:var(--red)}
+.help{font-size:17px;line-height:1.4;color:var(--soft)}.pr .help{margin:4px 0 0}.body{margin-top:12px}
+.pr .r{color:var(--red);font-size:.86em;line-height:1.4}.norub .step .r{display:none}.nohelp .help{display:none}
+.resp{font-weight:600}.who{font-weight:400;font-style:italic;color:var(--red)}
+.cite{display:block;text-align:right;font-style:italic;font-size:.86em;color:var(--soft)}
+.pr .h3{text-align:center;font-size:1.02em;margin:1.3em 0 .5em}.pr .h2{text-align:center;color:var(--red);font-size:min(1.25em,8.4vw);margin:2em 0 .4em}
+.pr .ps{text-align:center;color:var(--red);margin:1.4em 0 .3em;font-size:1.1em}.pr .pt{text-align:center;font-style:italic;font-size:.84em;color:var(--soft);line-height:1.35}
+.pr .v{padding-left:1.9em;position:relative}.pr .v>b{position:absolute;left:0;font-weight:400;color:var(--red);font-size:.8em;line-height:1.9}
+.lead::first-letter{color:var(--red);font-size:2.9em;float:left;line-height:.82;padding:.05em .07em 0 0}
+.alts{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 14px;font-size:18px}
+.pr details>summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:12px;align-items:baseline;min-height:44px}.pr details>summary::-webkit-details-marker{display:none}
+.pr details>summary::after{content:"Open";color:var(--red);font-size:17px;text-decoration:underline;flex:none}.pr details[open]>summary::after{content:"Close"}
+.done{display:flex;gap:12px;align-items:center;min-height:48px;margin-top:14px;font-size:19px}
+.go{color:var(--red);text-decoration:underline;text-underline-offset:3px;padding:4px 0}
+.pr .end{margin-top:44px;text-align:center;color:var(--soft)}
+#jump{position:fixed;right:16px;bottom:calc(18px + env(safe-area-inset-bottom,0px));z-index:2;box-shadow:0 2px 10px #0003}
+.pr table.wk{width:100%;border-collapse:collapse;margin:14px 0 18px}.wk th,.wk td{text-align:left;vertical-align:top;padding:10px 0;border-bottom:1px solid var(--line)}.wk thead th{color:var(--soft);font-size:17px;font-weight:400;padding:4px 0}.wk tbody th{font-weight:500;padding-top:20px;width:112px}
+.wk .sel{display:block;width:100%}.wk .sel+.sel{margin-top:8px}.wk .all{padding:20px 0 20px 15px}.pr .wkl{margin:34px 0 -18px}
+.how{margin:8px 0 14px;padding-left:1.3em}.how li{margin:4px 0}#vPage.pr>h2{margin:28px 0 6px;font-size:26px}
+.meter{height:8px;border-radius:4px;background:var(--line);margin:12px 0 6px;overflow:hidden}.meter i{display:block;height:100%;background:var(--red)}
+.week{padding:18px 0 6px;border-bottom:1px solid var(--line)}.week h3{font-size:19px;color:var(--soft)}.week.now h3{color:var(--red);font-weight:600}
+.day{display:grid;grid-template-columns:40px 62px 1fr;align-items:start;padding:3px 0;font-size:19px}.day label{display:grid;place-items:center start;height:40px}.day .dt{color:var(--soft);padding-top:6px}.day .l{display:flex;flex-wrap:wrap;gap:0 12px}.day .go{min-height:40px}.day .hd{width:100%;color:var(--soft);font-size:16px;line-height:1.3;padding-bottom:4px}
+.list h2{font-size:18px;color:var(--soft);margin:26px 0 2px}.list a.i{display:flex;width:auto;height:auto;justify-content:space-between;gap:12px;align-items:center;min-height:50px;padding:8px 0;border-bottom:1px solid var(--line);color:var(--ink);text-decoration:none;font-size:20px;line-height:1.25}.list a.i span{color:var(--soft);font-size:17px;flex:none}
+.pr .res{color:var(--ink);text-decoration:none}.flash{background:var(--mark)}
+dialog{border:0;border-radius:18px;background:var(--bg);color:var(--ink);width:min(440px,calc(100vw - 32px));max-height:82vh;padding:0 20px 12px;overflow:auto}dialog::backdrop{background:#0008}
+dialog .ph{position:sticky;top:0;background:var(--bg);padding-top:10px}
+</style>
+<div id="vPray" class="pr" hidden>
+  <div class="sky s" id="pSky"><i class="o"></i><i class="bh"></i><i class="bv"></i><div><h1 id="pTitle"></h1><p id="pDate"></p></div></div>
+  <main><h2 id="feast"></h2>
+    <div class="pills"><button class="pill on" id="toToday" hidden>Go to today</button><a class="pill" href="#readings">Reading plan</a><a class="pill" href="#prayerbook">Whole prayer book</a></div>
+    <div class="box" id="pToday" hidden></div><div id="steps"></div></main>
+</div>
+<button class="pill on" id="jump" hidden>Steps</button>
+<dialog id="dSteps" aria-label="Steps of the service"><div class="ph"><h2>Go to</h2><button class="ib" id="stepsX" aria-label="Close"><svg class="i"><use href="#s-x"/></svg></button></div><div id="stepList"></div></dialog>
+
+<style>
+#verse{margin:28px 0 26px;text-align:center;font-size:calc(var(--fs,21px)*1.3);line-height:1.3;text-wrap:balance}#verse cite{display:block;font-style:normal;font-size:18px;color:var(--soft);margin-top:6px}#verse cite button{min-height:44px;color:var(--red);text-decoration:underline;text-underline-offset:4px}
+#dText{font-size:var(--fs,21px);line-height:1.55}#dText p{margin:0 0 1em}.nw{white-space:nowrap}#soon{margin-top:20px}
+.fn{color:var(--red);font:600 .68em/1 "EB Garamond",Georgia,serif;vertical-align:.45em;padding:12px 6px;margin:-12px -3px}
+.tm{display:inline;text-decoration:underline dotted var(--red) 1.5px;text-underline-offset:4px}
+#dNext{display:flex;margin:34px auto 0}
+#vPage.dv h2{font-size:24px;color:var(--red);margin:26px 0 6px}.nd{border-top:1px solid var(--line)}.nd summary{min-height:50px;display:flex;align-items:center;cursor:pointer;font-weight:500}.nd ol{padding-left:1.6em;margin:0 0 14px}.nd li{margin-bottom:8px}
+dl{margin:14px 0 0}dt{font-weight:600}dd{margin:0 0 16px}dd a{display:inline-block;padding:6px 10px 6px 0}.dv [role=status] span{display:block}.dv [role=status] a{display:inline-block;padding:10px 0}
+</style>
+<div id="vDevo" hidden>
+  <div class="sky s" id="dSky"><i class="o"></i><i class="bh"></i><i class="bv"></i><div><h1 id="dTitle"></h1><p id="dDate"></p></div></div>
+  <main><div class="box" id="soon" hidden><p></p></div><blockquote id="verse"></blockquote><article id="dText"></article><button class="pill" id="dNext" hidden></button></main>
+</div>
+<main id="vPage" hidden></main>
+
+<style>
+#q{width:100%;min-height:50px;font-size:20px;border:1px solid var(--soft);border-radius:25px;background:var(--bg);padding:0 20px;margin:22px 0 6px}
+#q::placeholder{color:var(--soft);opacity:1}
+#stat{margin:8px 4px;color:var(--soft);font-size:17px;min-height:26px}
+.res{display:block;width:100%;text-align:left;padding:12px 4px;border-bottom:1px solid var(--line);line-height:1.4}
+.res b{display:block;font-weight:500;color:var(--red)}mark{background:var(--mark);color:inherit}
+#more{margin:20px auto 0;display:block}
+</style>
+<main id="vFind" hidden><input id="q" type="search" placeholder="A word, a phrase or John 3:16" aria-label="Search the Bible" autocomplete="off" autocapitalize="off" spellcheck="false"><p id="stat" role="status"></p><div id="hits"></div><button class="pill" id="more" hidden>Show more</button></main>
+
+<style>#vAbout h1{font-size:40px;color:var(--red);margin:26px 0 14px}#vAbout h2{font-size:24px;color:var(--red);margin:26px 0 6px}#vAbout p{margin:0 0 .7em}#mark{display:block;margin:26px 0 -8px;border-radius:19px}#from{display:flex;align-items:center;gap:16px;margin-top:34px;padding-top:24px;border-top:1px solid var(--line);font-size:21px;font-style:italic}#from img{border-radius:50%}</style>
+<main id="vAbout" hidden><img id="mark" src="icon.svg" alt="Semper icon: an arched window with morning on the left, evening on the right and a cream cross" width="84" height="84"><h1>About Semper</h1>
+<p><i>Semper</i> is Latin for “always.” With the motto, it reads “always being redeemed.”</p>
+<p>It’s a quiet place to read the Bible, pray, and use a daily devotional. Each part stands on its own, so use whichever you like.</p>
+<h2>The three parts</h2><p>The Bible is the Berean Standard Bible.</p><p><a href="#about-prayer">Common Prayer</a> is the 1874 Reformed Episcopal prayer book in contemporary language.</p><p><a href="#about-devotional">Morning &amp; Evening</a> is C. H. Spurgeon’s devotional with Scripture from the Berean Standard Bible. January is ready so far.</p>
+<h2>The Bible text</h2><p>The text is the Berean Standard Bible, which its publishers have placed in the public domain. The section headings, cross-references and translators’ notes are theirs. Tap a small letter in the text to read a note.</p>
+<h2>Your privacy</h2><p>There are no ads, no accounts and no tracking code. Your place, your text size, your checkmarks and your other choices are saved only on this device.</p><p>The app is hosted by GitHub. Like most web hosts, it records the internet address of each visitor for security.</p>
+<h2>How it was made</h2><p>Semper was made with the help of AI. Found a mistake? Write to <a href="mailto:matt@beingredeemed.com">matt@beingredeemed.com</a>.</p>
+<div id="from"><img src="being-redeemed.png" alt="Being Redeemed logo: a stained glass tree, bare on one side and green on the other, with a gold cross between" width="96" height="96"><span>From Being Redeemed</span></div></main>
+
+<style>
+.drop{position:fixed;inset:calc(57px + var(--top)) 0 auto;z-index:4;background:var(--bg);border-bottom:1px solid var(--line);box-shadow:0 10px 24px #0003;max-height:calc(100% - 57px - var(--top));overflow:auto;overscroll-behavior:contain}
+.drop>div{max-width:680px;margin:auto;padding:8px 22px 4px}
+#scrim{position:fixed;inset:calc(57px + var(--top)) 0 0;z-index:3}#scrim.dim{background:#0006}
+.sz{display:flex;align-items:center;gap:14px}.sz input{flex:1;height:44px;margin:0;accent-color:var(--red)}.sz span{font-size:17px}.sz span:last-child{font-size:27px}
+#samp{display:grid;place-items:center;padding:6px 0 4px;text-align:center;line-height:1.35}#samp p{margin:0;font-size:var(--fs,21px);text-wrap:balance}
+.sz{padding-bottom:6px}.set{display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;min-height:52px;border-top:1px solid var(--line);text-align:left}
+.set select{min-height:44px;border:0;background:var(--bg);color:var(--red);text-align:right;padding:0 4px;cursor:pointer}
+.ph{display:flex;align-items:center;justify-content:space-between;min-height:48px}.ph h2{font-size:27px;color:var(--red)}
+.ph button{min-height:44px;text-decoration:underline;text-underline-offset:4px}
+.cg{display:grid;grid-template-columns:repeat(auto-fill,minmax(44px,1fr));gap:4px;padding:4px 0 16px}
+.cg button{height:46px;border-radius:23px;font-size:20px}.cg [aria-current=true]{background:var(--ink);color:var(--bg)}
+.bl h3{color:var(--soft);font-size:18px;margin:12px 0 2px}.bl div{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));column-gap:18px;padding-bottom:8px}
+.bl div button{min-height:44px;text-align:left;font-size:20px;border-bottom:1px solid var(--line)}.bl [aria-current=true]{color:var(--red);font-weight:600}
+#note{position:fixed;inset:auto 0 0;z-index:6;background:var(--tint);border-top:1px solid var(--line);padding:14px 10px calc(18px + env(safe-area-inset-bottom,0px)) 22px}
+#note>div{max-width:680px;margin:auto;display:flex;gap:8px;align-items:flex-start}#note p{flex:1;margin:8px 0 0;line-height:1.4;max-height:40vh;overflow:auto}
+</style>
+<div id="scrim" hidden></div>
+<div class="drop" id="dMenu" role="group" aria-label="Menu" hidden><div>
+  <div id="samp"><p>“…He who began a good work in you will carry it on to completion until the day of Christ Jesus.”</p></div>
+  <label class="sz"><span>A</span><input type="range" id="size" min="17" max="30" aria-label="Text size"><span>A</span></label>
+  <label class="set">Open Semper to<select id="open"><option value="home">Home screen</option><option value="bible">Bible</option><option value="prayer">Common Prayer</option><option value="devotional">Morning &amp; Evening</option></select></label>
+  <label class="set">Appearance<select id="look"><option value="auto">Automatic</option><option value="light">Light</option><option value="dark">Dark</option></select></label>
+  <a class="set" data-for="Common Prayer" href="#prayer-settings" hidden>Prayer settings</a>
+  <div class="two" data-for="Morning &amp; Evening" hidden><button data-to-page="notes">Notes</button><button data-to-page="glossary">Glossary</button></div>
+  <button class="set" id="goAbout">About Semper</button>
+</div></div>
+<div class="drop" id="dPick" role="group" aria-label="Choose a book and chapter" hidden><div></div></div>
+<aside id="note" hidden><div><p role="status"></p><button class="ib" id="noteX" aria-label="Close note"><svg class="i"><use href="#s-x"/></svg></button></div></aside>
+
+<svg hidden><symbol id="s-left" viewBox="0 0 24 24"><path d="M15 4l-8 8 8 8"/></symbol><symbol id="s-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.3M12 19.2v2.3M2.5 12h2.3M19.2 12h2.3M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M18.7 5.3l-1.6 1.6M6.9 17.1l-1.6 1.6"/></symbol><symbol id="s-moon" viewBox="0 0 24 24"><path d="M20 14.2A8.3 8.3 0 0 1 9.8 4a8.3 8.3 0 1 0 10.2 10.2z"/></symbol><symbol id="s-home" viewBox="0 0 24 24"><path d="M4 11.5L12 4.5l8 7M6.5 10v9h11v-9"/></symbol><symbol id="s-down" viewBox="0 0 24 24"><path d="M6 9.5l6 6 6-6"/></symbol><symbol id="s-right" viewBox="0 0 24 24"><path d="M9 4l8 8-8 8"/></symbol><symbol id="s-find" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6"/><path d="M15 15l5 5"/></symbol><symbol id="s-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></symbol><symbol id="s-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></symbol></svg>
+<template id="abtDevo">
+<p>This is an adapted edition of C. H. Spurgeon’s <i>Morning and Evening</i>, with Scripture from the Berean Standard Bible (BSB). January is ready so far.</p>
+<h2>Updated pronouns and verbs</h2>
+<p>Spurgeon wrote with the older forms “thee,” “thou,” “thy,” and “thine.” They now read “you,” “your,” and “yours” throughout. The verbs that go with them are updated too, so “hath” is “has,” “doth” is “does,” and “careth” is “cares.” These changes aren’t marked in the readings.</p>
+<p>Hymn verses keep their original wording, because the older words often carry the rhyme.</p>
+<h2>Scripture</h2>
+<p>Spurgeon quoted the King James Version (KJV). His heading verses and direct quotations now follow the BSB. Where he adapted a verse to fit his sentence, the BSB wording is adapted the same way. A numbered footnote gives the words he used.</p>
+<p>Some readings depend on the KJV wording. In those, his phrase stays in the text and a footnote explains why.</p>
+<h2>Older words</h2>
+<p>Apart from these changes, Spurgeon’s own words and spelling are kept, except where the source file had a plain typing error. Words that are now uncommon, or that have changed meaning, have a footnote. Theological terms have a dotted underline and are defined in the glossary. Tap a number or an underlined term to see its note while you read. While a reading is open, the menu has the full <a href="#notes">Notes</a> and <a href="#glossary">Glossary</a>.</p>
+<h2>Sources</h2>
+<p>Spurgeon’s text comes from the Christian Classics Ethereal Library. The BSB text comes from bereanbible.com. Both works are in the public domain.</p>
+<h2>How it was made</h2>
+<p>This edition was made with the help of AI, which was used to adapt the text and write the footnotes and glossary.</p>
+<p>Found a typo or a mistake? Write to <a href="mailto:matt@beingredeemed.com">matt@beingredeemed.com</a>.</p>
+</template>
+<script src="app.js"></script>
+<script src="prayer/calendar.js"></script>
+<script src="prayer.js"></script>
+<script src="devotional.js"></script>
+<script>Semper.start()</script>
+</body></html>

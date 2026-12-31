@@ -1,1 +1,36 @@
-# semper
+# Semper: Bible, Prayer & Devotional
+
+*Being redeemed*
+
+A quiet web app with three parts, each of which stands on its own:
+
+- **Bible**: the Berean Standard Bible
+- **Common Prayer**: the 1874 Reformed Episcopal Book of Common Prayer in contemporary language (an unofficial edition)
+- **Morning & Evening**: C. H. Spurgeon's devotional with Scripture from the Berean Standard Bible (January so far)
+
+There are no ads, accounts or tracking code. A reader's place, checkmarks and settings stay on their own device.
+
+## Where things are
+
+| File | What it holds |
+| --- | --- |
+| `index.html` | The screens and their styles |
+| `app.js` | Home screen, Bible reader, search, menu |
+| `prayer.js`, `prayer/` | Common Prayer: services, psalms, collects, lessons, reading plan, church year |
+| `devotional.js`, `devotional/` | Morning & Evening: one file per month, plus the glossary |
+| `bible/` | One file per book of the Bible |
+| `sw.js` | Keeps a copy on the phone for offline use. Made by `tools/stamp.py` |
+
+## Making a change
+
+1. Edit the file.
+2. Run `python3 tools/stamp.py`, so phones know there's a new version.
+3. Commit both.
+
+To add a month of Morning & Evening, add `devotional/<month>.json` and put the month's number in `READY` at the top of `devotional.js`.
+
+## Sources
+
+The Berean Standard Bible, the 1874 prayer book and Spurgeon's *Morning and Evening* are in the public domain. The typeface is EB Garamond, under the SIL Open Font License (`font-license.txt`).
+
+Made with the help of AI. Corrections: matt@beingredeemed.com

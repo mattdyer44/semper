@@ -1,0 +1,14 @@
+{
+ "name": "Semper: Bible, Prayer & Devotional",
+ "short_name": "Semper",
+ "description": "Read the Bible, pray the daily office, and use Spurgeon’s Morning and Evening.",
+ "start_url": "./",
+ "scope": "./",
+ "display": "standalone",
+ "background_color": "#ffffff",
+ "theme_color": "#ffffff",
+ "icons": [
+  { "src": "icon-180.png", "sizes": "180x180", "type": "image/png" },
+  { "src": "icon-512.png", "sizes": "512x512", "type": "image/png" }
+ ]
+}
