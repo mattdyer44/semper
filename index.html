@@ -64,6 +64,7 @@ main{max-width:680px;margin:0 auto;padding:0 22px 90px}
     <button class="row" id="goBible"><span><b>Bible</b><span>Berean Standard Bible</span><span id="cont"></span></span><svg class="i"><use href="#s-right"/></svg></button>
     <a class="row" href="#prayer"><span><b>Common Prayer</b><span id="pCont"></span></span><svg class="i"><use href="#s-right"/></svg></a>
     <a class="row" href="#devotional"><span><b>Morning &amp; Evening</b><span id="dCont"></span></span><svg class="i"><use href="#s-right"/></svg></a>
+    <a class="row" href="#theology"><span><b>Systematic Theology</b><span id="tCont"></span></span><svg class="i"><use href="#s-right"/></svg></a>
   </main>
 </div>
 
@@ -168,6 +169,18 @@ dl{margin:14px 0 0}dt{font-weight:600}dd{margin:0 0 16px}dd a{display:inline-blo
   <header class="top"><h1 id="dTitle"></h1><p id="dDate"></p></header>
   <main><div class="box" id="soon" hidden><p></p></div><blockquote id="verse"></blockquote><article id="dText"></article><button class="pill" id="dNext" hidden></button></main>
 </div>
+<style>
+.theme{margin:26px 0 22px;text-align:center;font-size:calc(var(--fs,21px)*1.2);line-height:1.35;text-wrap:balance}.theme cite{display:block;font-style:normal;font-size:18px;color:var(--soft);margin-top:6px}.theme cite button{min-height:44px;color:var(--red);text-decoration:underline;text-underline-offset:4px}
+.tg{font-size:18px;color:var(--soft);font-weight:400;margin:22px 0 0}.rd{display:flex;width:100%;min-height:56px;align-items:center;justify-content:space-between;gap:12px;border-bottom:1px solid var(--line);text-align:left;font-size:23px}.rd .i{color:var(--soft);width:20px;height:20px}
+#vTheo .done{font-size:21px;min-height:56px;margin:24px 0 10px}
+.docs{margin-top:10px}.docs details{border-bottom:1px solid var(--line)}.docs summary{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:54px;font-size:21px;line-height:1.2;cursor:pointer;list-style:none}.docs summary::-webkit-details-marker{display:none}.docs summary small{font-size:17px;color:var(--soft);flex:none}
+.docs [open] summary{color:var(--red)}.docs .cal{padding:2px 0 14px;gap:6px 2px;grid-template-columns:repeat(auto-fill,minmax(46px,1fr))}.docs .cal .read{background:var(--red);color:var(--bg)}.docs .cal [aria-current=true]{box-shadow:0 0 0 2px var(--bg),0 0 0 4px var(--ink)}.docs .cal [aria-current=true]:not(.read){background:none;color:var(--ink)}
+#dPick .meter{margin:0}
+</style>
+<div id="vTheo" hidden>
+  <header class="top"><h1 id="tTitle"></h1><p id="tDay"></p></header>
+  <main id="tBody"></main>
+</div>
 <main id="vPage" hidden></main>
 
 <style>
@@ -191,6 +204,7 @@ dl{margin:14px 0 0}dt{font-weight:600}dd{margin:0 0 16px}dd a{display:inline-blo
 <p><b>Bible:</b> the Berean Standard Bible, which is in the public domain. Tap a small letter in the text to read a note.</p>
 <p><b><a href="#about-prayer">Common Prayer</a>:</b> the 1874 Reformed Episcopal prayer book in today’s English.</p>
 <p><b><a href="#about-devotional">Morning &amp; Evening</a>:</b> Charles Spurgeon’s daily devotional. January is ready so far.</p>
+<p><b><a href="#about-theology">Systematic Theology</a>:</b> the whole Bible in a year, arranged by doctrine.</p>
 <h2>Your privacy</h2>
 <p>There are no ads, accounts or tracking code. Your place, checkmarks and settings stay on your device, and I can’t see them. GitHub hosts the app and records visitors’ internet addresses for security.</p>
 <h2>Mistakes</h2>
@@ -232,11 +246,12 @@ dl{margin:14px 0 0}dt{font-weight:600}dd{margin:0 0 16px}dd a{display:inline-blo
 <div class="drop" id="dMenu" role="group" aria-label="Menu" hidden><div>
   <div id="samp"><p>“…He who began a good work in you will carry it on to completion until the day of Christ Jesus.”</p></div>
   <label class="sz"><span>A</span><span class="rng"><input type="range" id="size" min="17" max="30" aria-label="Text size"></span><span>A</span></label>
-  <label class="set">Open Semper to<select id="open"><option value="home">Home screen</option><option value="bible">Bible</option><option value="prayer">Common Prayer</option><option value="devotional">Morning &amp; Evening</option></select></label>
+  <label class="set">Open Semper to<select id="open"><option value="home">Home screen</option><option value="bible">Bible</option><option value="prayer">Common Prayer</option><option value="devotional">Morning &amp; Evening</option><option value="theology">Systematic Theology</option></select></label>
   <label class="set">Appearance<select id="look"><option value="auto">Automatic</option><option value="light">Light</option><option value="dark">Dark</option></select></label>
   <a class="set" data-for="Common Prayer" href="#prayer-settings" hidden>Prayer settings</a>
   <div class="two" data-for="Morning &amp; Evening" hidden><button data-to-page="notes">Notes</button><button data-to-page="glossary">Glossary</button></div>
   <button class="set" id="goAbout">About Semper</button>
+  <button class="set" id="goBackup">Back up reading plans</button>
 </div></div>
 <div class="drop" id="dPick" role="group" aria-label="Choose a book and chapter" hidden><div></div></div>
 <aside id="note" hidden><div><p role="status"></p><button class="ib" id="noteX" aria-label="Close note"><svg class="i"><use href="#s-x"/></svg></button></div></aside>
@@ -247,6 +262,14 @@ dl{margin:14px 0 0}dt{font-weight:600}dd{margin:0 0 16px}dd a{display:inline-blo
 .row b,.top h1,#vRead h1,.bt h2,.bt .qa,#vPage h1,#vPage h2:not(.list h2),#vAbout h1,#vAbout h2,.step h2,.pr .h2,.pr .ps,.ph h2,.mh b{font-family:"Goudy Bookletter 1911","EB Garamond",Georgia,serif;font-weight:400}
 </style>
 <svg hidden><symbol id="s-left" viewBox="0 0 24 24"><path d="M15 4l-8 8 8 8"/></symbol><symbol id="s-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.3M12 19.2v2.3M2.5 12h2.3M19.2 12h2.3M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M18.7 5.3l-1.6 1.6M6.9 17.1l-1.6 1.6"/></symbol><symbol id="s-moon" viewBox="0 0 24 24"><path d="M20 14.2A8.3 8.3 0 0 1 9.8 4a8.3 8.3 0 1 0 10.2 10.2z"/></symbol><symbol id="s-home" viewBox="0 0 24 24"><path d="M4 11.5L12 4.5l8 7M6.5 10v9h11v-9"/></symbol><symbol id="s-down" viewBox="0 0 24 24"><path d="M6 9.5l6 6 6-6"/></symbol><symbol id="s-right" viewBox="0 0 24 24"><path d="M9 4l8 8-8 8"/></symbol><symbol id="s-find" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6"/><path d="M15 15l5 5"/></symbol><symbol id="s-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></symbol><symbol id="s-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></symbol></svg>
+<template id="abtTheo">
+<p>This plan goes through the whole Bible in 365 days, arranged under 30 doctrines. It starts with the holiness of God. My friend Kasey Marsters made it and let me use it here.</p>
+<h2>How it works</h2>
+<p>Start any day of the year. Each day has a theme verse and a few readings. Check off the day when you’re done, and the next one will be waiting. If you miss a day, pick up where you left off.</p>
+<p>Tap the day at the top to see the whole plan.</p>
+<h2>Your progress</h2>
+<p>Your checkmarks stay on your device. You can <a href="#backup">back them up</a> from the menu.</p>
+</template>
 <template id="abtDevo">
 <p>These are Charles Spurgeon’s readings from the 1860s, made a little easier to read today. January is ready so far.</p>
 <h2>What I changed</h2>
@@ -262,5 +285,7 @@ dl{margin:14px 0 0}dt{font-weight:600}dd{margin:0 0 16px}dd a{display:inline-blo
 <script src="prayer/calendar.js"></script>
 <script src="prayer.js"></script>
 <script src="devotional.js"></script>
+<script src="theology.js"></script>
+<script src="backup.js"></script>
 <script>Semper.start()</script>
 </body></html>

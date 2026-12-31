@@ -179,6 +179,12 @@ const draw = async (i, c, v) => {
   const go = (b, t) => { b.hidden = !t; if (t) { b.textContent = title(...t); b.onclick = () => { trail = visiting() ? trail.slice(0, 1) : []; go2(...t); }; } };
   go($('prev'), c > 1 ? [i, c - 1] : i ? [i - 1, BOOKS[i - 1][2]] : null);
   go($('next'), c < BOOKS[i][2] ? [i, c + 1] : i < 65 ? [i + 1, 1] : null);
+  // In a plan's readings, the buttons lead through that day's list instead
+  const T = trail.length === 1 && trail[0].list, k = T ? T.findIndex(r => r.i === i && r.c === c) : -1;
+  if (k >= 0) {
+    const to = (b, r, t) => { b.hidden = !r; if (r) { b.textContent = t || r.name; b.onclick = t ? () => $('back').click() : () => { hitNext = r.to; go2(r.i, r.c, r.v); }; } };
+    to($('prev'), T[k - 1]); T[k + 1] ? to($('next'), T[k + 1]) : to($('next'), T[k], 'Finish ' + trail[0].name);
+  }
   let t = null;
   if (v > 1 || v && hitNext) { for (const s of $('text').querySelectorAll('[data-v]')) { if (+s.dataset.v > v) break; if (!t || s.dataset.v !== t.dataset.v) t = s; } }
   if (t) { if (hitNext) for (const s of $('text').querySelectorAll('[data-v]')) if (+s.dataset.v >= +t.dataset.v && +s.dataset.v <= Math.max(hitNext, +t.dataset.v)) s.classList.add('hit'); 
@@ -204,6 +210,8 @@ const topVerse = () => { let t = 1; for (const s of $('text').querySelectorAll('
 const jump = (i, c, v, to) => {
   trail.push(view === 'find' ? { find: 1, y: scrollY } : view === 'read' ? { i: now.i, c: now.c, v: topVerse() } : { h: location.hash, y: scrollY, name: part }); hitNext = v ? to || v : 0; go2(i, c, v);
 };
+// Opens one of a list of readings. The way back leads to the page that holds the list.
+const tour = (list, k, name) => { trail = [{ h: location.hash, y: scrollY, name, list }]; const r = list[k]; hitNext = r.to; go2(r.i, r.c, r.v); };
 $('back').onclick = () => { const l = trail.pop(); if (l.find) { findY = l.y; location.hash = '#search'; } else if (l.h) { ys[l.h] = l.y; location.hash = l.h; } else go2(l.i, l.c, l.v); };
 
 /* ---------- choosing a book and chapter ---------- */
@@ -332,14 +340,14 @@ $('q').onkeydown = e => { if (e.key === 'Enter') { clearTimeout(wait); const r =
 let view = '', part = '', last = null;
 const ys = {}, extra = []; // where each screen was scrolled to; screens added by the other two parts
 if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
-const VIEWS = { home: 'vHome', read: 'vRead', find: 'vFind', about: 'vAbout', page: 'vPage', pray: 'vPray', devo: 'vDevo' };
+const VIEWS = { home: 'vHome', read: 'vRead', find: 'vFind', about: 'vAbout', page: 'vPage', pray: 'vPray', devo: 'vDevo', theo: 'vTheo' };
 // Shows one screen. `name` is what the top bar and the "Back to" button call it.
 const show = (v, name = '') => {
   view = v; part = name; note(''); drop(null);
   for (const k in VIEWS) $(VIEWS[k]).hidden = k !== v;
-  const dated = v === 'pray' || v === 'devo';
+  const eves = v === 'pray' || v === 'devo', dated = eves || v === 'theo'; // screens with a day in the top bar, and those with morning and evening
   $('bHome').hidden = v === 'home'; $('today').hidden = v === 'read' || dated; $('where').hidden = v !== 'read' && !dated;
-  $('where').style.flex = dated ? 'none' : ''; $('hv').hidden = !dated; $('bFind').hidden = !['home', 'read', 'about'].includes(v); $('jump').hidden = v !== 'pray'; $('back').hidden = true;
+  $('where').style.flex = dated ? 'none' : ''; $('hv').hidden = !eves; $('bFind').hidden = !['home', 'read', 'about'].includes(v); $('jump').hidden = v !== 'pray'; $('back').hidden = true;
   for (const e of document.querySelectorAll('[data-for]')) e.hidden = e.dataset.for !== name;
   $('today').textContent = name;
   if (v !== 'read' && v !== 'find') trail = [];
@@ -371,13 +379,14 @@ const route = () => {
   if (!h && !view) { const o = get('open', 'home'); if (o === 'bible') return resume(); if (OPEN.includes(o)) { location.replace('#' + o); return; } }
   home();
 };
-const OPEN = ['prayer', 'devotional'];
+const OPEN = ['prayer', 'devotional', 'theology'];
 const resume = () => { trail = []; go2(bySlug.get(place.b), place.c, place.v > 1 ? place.v : 0); };
 addEventListener('hashchange', route);
 $('bHome').onclick = () => { trail = []; location.hash = '#home'; };
 $('goBible').onclick = resume;
 $('bFind').onclick = () => { findY = 0; if (view === 'read') trail = []; location.hash = '#search'; };
 for (const b of document.querySelectorAll('[data-to-page]')) b.onclick = () => { drop(null); location.hash = '#' + b.dataset.toPage; };
+$('goBackup').onclick = () => { drop(null); location.hash = '#backup'; };
 $('goAbout').onclick = () => { drop(null); location.hash = '#about'; };
 // The sample sits above the slider, so a finger never covers it. Room is kept for the largest size, so the slider stays still.
 const room = () => { if ($('dMenu').hidden) return; const box = $('samp'), p = box.firstElementChild; box.style.height = ''; p.style.fontSize = $('size').max + 'px'; const h = box.offsetHeight; p.style.fontSize = ''; box.style.height = h + 'px'; };
@@ -461,7 +470,7 @@ document.addEventListener('visibilitychange', () => { if (!document.hidden && vi
 
 // What the other two parts use, and the starting gun once they have loaded.
 window.Semper = {
-  $, el, get, set, BOOKS, OT, title, book, findBook, parseRef, linkRefs, setText, note, drop, show, bar, back, jump, ys, extra,
+  $, el, get, set, BOOKS, OT, title, book, findBook, parseRef, linkRefs, setText, words, note, drop, show, bar, back, jump, tour, ys, extra, plans: [],
   moved() { last = location.hash; },
   start() {
     route();

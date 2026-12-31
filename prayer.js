@@ -1,7 +1,7 @@
 // Common Prayer: Morning and Evening Prayer for each day, the reading plan, and the whole 1874 book.
 // The text lives in prayer/*.json. The church year is worked out in prayer/calendar.js.
 {
-const { $, get, set, BOOKS, title, book, findBook, setText, show, bar, back, jump, drop, ys, extra } = Semper;
+const { $, get, set, BOOKS, title, book, findBook, setText, show, bar, back, jump, drop, ys, extra, plans } = Semper;
 const NAME = 'Common Prayer';
 const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const data = (() => { const m = {}; return n => m[n] ||= fetch(`prayer/${n}.json`).then(r => { if (!r.ok) throw Error(r.status); return r.json(); }).catch(e => { delete m[n]; throw e; }); })();
@@ -14,6 +14,7 @@ const save = () => { put('prayer', P); stale = true; };
 let done = read('done', {}); // date -> {v: checked or not, at: when}; the newest change to a date wins
 const isDone = d => !!done[d]?.v;
 let stale = true;
+plans.push({ key: 'done', name: 'Three-year plan', get: () => done, put: d => { done = d; put('done', done); stale = true; }, ids: async () => (await data('plan')).map(r => r.d) });
 
 /* ---------- turning the book's text into HTML ---------- */
 const inline = s => esc(s).replace(/\{(\w+)\}/g, '<span class="sc">$1</span>').replace(/\*([^*]+)\*/g, '<em>$1</em>');
@@ -171,7 +172,7 @@ function renderSettings(m) {
     ${box('help', 'Show short explanations')}${box('rub', 'Show the book’s instructions (in red)')}${box('lit', 'Always open the Litany')}
     <label class="set"><span>Weekday Bible readings at</span><select id="sAt"><option value="m">Morning</option><option value="e">Evening</option></select></label>
     <a class="set" href="#week"><span>Prayers for each weekday</span><u>Choose</u></a>
-    <a class="set" href="#backup"><span>Back up or restore reading progress</span><u>Open</u></a></div>`;
+    <a class="set" href="#backup"><span>Back up reading plans</span><u>Open</u></a></div>`;
   $('sAt').value = P.at; $('sAt').onchange = e => { P.at = e.target.value; save(); };
   m.querySelectorAll('[data-set]').forEach(i => { i.onchange = () => { P[i.dataset.set] = i.checked; save(); apply(); }; });
 }
@@ -197,66 +198,6 @@ async function renderPlan(m) {
       }).join('') + '</section>';
     }).join('');
   counts();
-}
-
-/* ---------- backup and restore: a small file the reader keeps ---------- */
-const BK = 'semper-progress.txt';
-const iphone = /iPhone|iPad|iPod/.test(navigator.userAgent) || (/Macintosh/.test(navigator.userAgent) && navigator.maxTouchPoints > 1);
-const ticked = () => Object.keys(done).filter(isDone).length;
-const nDays = n => `${n} ${n === 1 ? 'day' : 'days'}`;
-function lastBackup() {
-  const b = read('backup', null);
-  if (!b?.at) return 'No backup has been made on this device yet.';
-  return `Last backup from this device: ${new Date(b.at).toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' })}, with ${nDays(b.n)} checked.`;
-}
-async function renderBackup(m) {
-  plan = await data('plan');
-  const n = ticked();
-  m.innerHTML = shell('#readings', 'Reading plan') + `<h1>Back up your progress</h1>
-    <p>Your checkmarks save by themselves on this device. A backup is a small file that protects them if you lose or replace it, and lets you move them to another device.</p>
-    <div class="box"><p>${nDays(n)} checked on this device.</p><p id="bkLast">${lastBackup()}</p></div>
-    <h2>Back up</h2>
-    <ol class="how">${iphone ? '<li>Tap <strong>Back up now</strong>.</li><li>Choose <strong>Save to Files</strong>, then pick a folder in iCloud Drive.</li><li>Tap <strong>Save</strong>. If it asks about an older backup, choose <strong>Replace</strong>.</li>'
-      : '<li>Choose <strong>Back up now</strong>. The file goes to your Downloads folder.</li><li>Move it somewhere safe, such as a cloud drive.</li><li>Keep the newest file. You can delete older ones.</li>'}</ol>
-    <p><button class="pill on" id="bkGo" ${n ? '' : 'disabled'}>Back up now</button></p><p class="small" id="bkMsg" role="status">${n ? '' : 'There’s nothing to back up until you check off a day.'}</p>
-    <h2>Restore</h2>
-    <ol class="how"><li>Open this page on the device you want to use.</li><li>Tap <strong>Choose backup file</strong> and pick <strong>${BK}</strong>.</li></ol>
-    <p>Restoring adds the backup to what’s already here. If a day was changed in both places, the newer change is kept.</p>
-    <p>A backup from the separate prayer book app works here too.</p>
-    <p><button class="pill" id="rsGo">Choose backup file</button><input type="file" id="rsFile" accept=".txt,text/plain" hidden></p><p class="small" id="rsMsg" role="status"></p>
-    <p class="small" style="margin-top:24px">The file holds only your checkmarks and their dates. Settings such as text size aren’t included.</p>`;
-  $('bkGo').onclick = backUp;
-  $('rsGo').onclick = () => $('rsFile').click();
-  $('rsFile').onchange = e => { const f = e.target.files[0]; e.target.value = ''; if (f) restore(f, m); };
-}
-async function backUp() {
-  const n = ticked(), file = new File([JSON.stringify({ app: 'semper', version: 1, saved: new Date().toISOString(), done }, null, 1)], BK, { type: 'text/plain' });
-  const ok = t => { put('backup', { at: Date.now(), n }); $('bkLast').textContent = lastBackup(); $('bkMsg').textContent = t; };
-  if (iphone && navigator.canShare?.({ files: [file] })) {
-    try { await navigator.share({ files: [file] }); ok('Done. If you chose Save to Files, your backup is in the folder you picked.'); }
-    catch (e) { $('bkMsg').textContent = e.name === 'AbortError' ? 'No backup was made.' : 'The backup didn’t work. Please try again.'; }
-    return;
-  }
-  const a = document.createElement('a'), u = URL.createObjectURL(file);
-  a.href = u; a.download = BK; document.body.append(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(u), 60000);
-  ok('Done. Look for the file in your Downloads folder.');
-}
-async function restore(file, m) {
-  const say = t => { $('rsMsg').textContent = t; };
-  let b; try { b = file.size < 2e6 && JSON.parse(await file.text()); } catch {}
-  if (!['semper', 'prayer-book'].includes(b?.app) || !b.done || typeof b.done !== 'object') return say('That isn’t a Semper or prayer book backup. Nothing was changed.');
-  const days = new Set(plan.map(r => r.d)), now = Date.now(), before = ticked(); let found = 0;
-  for (const d of Object.keys(b.done)) {
-    const x = b.done[d];
-    if (!days.has(d) || typeof x?.v !== 'boolean' || !Number.isFinite(x.at)) continue;
-    found++; const at = Math.min(x.at, now);
-    if (!done[d] || at > done[d].at) done[d] = { v: x.v, at };
-  }
-  if (!found) return say('That backup has no checkmarks in it. Nothing was changed.');
-  put('done', done); stale = true;
-  const n = ticked();
-  await renderBackup(m);
-  $('rsMsg').textContent = n === before ? `Restored. This device already had everything, with ${nDays(n)} checked.` : `Restored. This device now has ${nDays(n)} checked.`;
 }
 
 /* ---------- the whole book, its search, and the church year ---------- */
@@ -328,8 +269,8 @@ const pick = box => {
 const go = (n, e = eve) => { day = n; eve = e; py = 0; renderOffice(); scrollTo(0, 0); };
 
 /* ---------- moving around ---------- */
-const PAGES = { readings: renderPlan, week: renderWeek, backup: renderBackup, calendar: renderCalendar, prayerbook: renderBook, 'prayer-settings': renderSettings, 'about-prayer': renderAbout };
-const TITLES = { readings: 'Reading plan', week: 'Prayers for the week', backup: 'Back up', calendar: 'Church year', 'prayer-settings': 'Prayer settings', 'about-prayer': 'About Common Prayer' };
+const PAGES = { readings: renderPlan, week: renderWeek, calendar: renderCalendar, prayerbook: renderBook, 'prayer-settings': renderSettings, 'about-prayer': renderAbout };
+const TITLES = { readings: 'Reading plan', week: 'Prayers for the week', calendar: 'Church year', 'prayer-settings': 'Prayer settings', 'about-prayer': 'About Common Prayer' };
 let opened = false, pages = 0;
 const page = async h => {
   const m = $('vPage'), part = h.startsWith('prayerbook-') ? h.slice(11) : '';
@@ -340,7 +281,7 @@ const page = async h => {
   if (mine !== pages || kept || location.hash !== '#' + h) return;
   const now = h === 'readings' && !opened && m.querySelector('.week.now');
   if (h === 'readings') opened = true;
-  if (now) now.scrollIntoView(); else if (part || h === 'backup' || h === 'week') scrollTo(0, 0); else back();
+  if (now) now.scrollIntoView(); else if (part || h === 'week') scrollTo(0, 0); else back();
 };
 extra.push({
   view: 'pray', pick, flip: e => { if (e !== eve) go(day, e); },
