@@ -364,8 +364,19 @@ $('vRead').addEventListener('touchend', e => {
 let st; addEventListener('scroll', () => { if (view !== 'read' || openDrop) return; clearTimeout(st); st = setTimeout(() => { if (view === 'read' && now && BOOKS[now.i][1] === place.b && now.c === place.c) { place.v = scrollY < 60 ? 1 : topVerse(); set('place', JSON.stringify(place)); } }, 300); }, { passive: true });
 
 /* ---------- settings ---------- */
-const size = v => { v = Math.min(30, Math.max(17, +v || 21)); $('size').value = v; document.documentElement.style.setProperty('--fs', v + 'px'); set('size', v); };
+const size = v => { v = Math.min(30, Math.max(17, +v || 21)); $('size').value = v; $('size').style.setProperty('--p', (v - 17) / 13 * 100 + '%'); document.documentElement.style.setProperty('--fs', v + 'px'); set('size', v); };
 size(get('size', 21)); $('size').oninput = e => size(e.target.value);
+// The whole strip around the slider answers to a finger. Near the button it picks the button up; farther off, the button comes to the finger.
+{
+  const strip = $('size').parentElement, KNOB = 36; let grab = null;
+  const at = x => { const b = strip.getBoundingClientRect(); return 17 + Math.min(1, Math.max(0, (x - b.left - KNOB / 2) / (b.width - KNOB))) * 13; };
+  const spot = v => { const b = strip.getBoundingClientRect(); return b.left + KNOB / 2 + (v - 17) / 13 * (b.width - KNOB); };
+  const move = e => { const v = Math.round(at(e.clientX - grab)); if (v !== +$('size').value) size(v); };
+  strip.onpointerdown = e => { if (e.button) return; const off = e.clientX - spot(+$('size').value); grab = Math.abs(off) < 44 ? off : 0; strip.setPointerCapture(e.pointerId); strip.classList.add('on'); move(e); };
+  strip.onclick = e => e.preventDefault(); // a touch shouldn't leave the keyboard outline behind
+  strip.onpointermove = e => { if (grab !== null) move(e); };
+  strip.onpointerup = strip.onpointercancel = () => { grab = null; strip.classList.remove('on'); };
+}
 const look = v => { if (v === 'auto') delete document.documentElement.dataset.look; else document.documentElement.dataset.look = v; $('look').value = v; set('look', v); };
 look(['light', 'dark'].includes(get('look', '')) ? get('look') : 'auto'); $('look').onchange = e => look(e.target.value);
 $('open').value = ['bible', ...OPEN].includes(get('open', 'home')) ? get('open') : 'home'; $('open').onchange = e => set('open', e.target.value);

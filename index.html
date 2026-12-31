@@ -192,7 +192,12 @@ dl{margin:14px 0 0}dt{font-weight:600}dd{margin:0 0 16px}dd a{display:inline-blo
 .drop{position:fixed;inset:calc(57px + var(--top)) 0 auto;z-index:4;background:var(--bg);border-bottom:1px solid var(--line);box-shadow:0 10px 24px #0003;max-height:calc(100% - 57px - var(--top));overflow:auto;overscroll-behavior:contain}
 .drop>div{max-width:680px;margin:auto;padding:8px 22px 4px}
 #scrim{position:fixed;inset:calc(57px + var(--top)) 0 0;z-index:3}#scrim{-webkit-backdrop-filter:blur(2px);backdrop-filter:blur(2px)}#scrim.dim{background:#0006}
-.sz{display:flex;align-items:center;gap:14px}.sz input{flex:1;height:44px;margin:0;accent-color:var(--red)}.sz span{font-size:17px}.sz span:last-child{font-size:27px}
+.sz{display:flex;align-items:center;gap:14px}.sz span{font-size:17px}.sz span:last-child{font-size:27px}
+.sz{-webkit-tap-highlight-color:transparent}.rng{flex:1;display:block;padding:10px 0;margin:-2px 0;touch-action:none;cursor:pointer;-webkit-user-select:none;user-select:none}
+#size{-webkit-appearance:none;appearance:none;display:block;width:100%;height:36px;margin:0;background:none;pointer-events:none;--fill:linear-gradient(90deg,var(--red) var(--p,30%),var(--line) var(--p,30%))}
+#size::-webkit-slider-runnable-track{height:8px;border-radius:4px;background:var(--fill)}#size::-moz-range-track{height:8px;border-radius:4px;background:var(--fill)}
+#size::-webkit-slider-thumb{-webkit-appearance:none;width:36px;height:36px;margin-top:-14px;border:0;border-radius:50%;background:var(--red);box-shadow:0 1px 5px #0005;transition:box-shadow .15s}#size::-moz-range-thumb{width:36px;height:36px;border:0;border-radius:50%;background:var(--red);box-shadow:0 1px 5px #0005}
+.rng.on #size::-webkit-slider-thumb{box-shadow:0 0 0 9px color-mix(in srgb,var(--red) 18%,transparent)}#size:focus-visible{outline-offset:4px;border-radius:20px}
 #samp{display:grid;place-items:center;padding:6px 0 4px;text-align:center;line-height:1.35}#samp p{margin:0;font-size:var(--fs,21px);text-wrap:balance}
 .sz{padding-bottom:6px}.set{display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;min-height:52px;border-top:1px solid var(--line);text-align:left}
 .set select{min-height:44px;border:0;background:var(--bg);color:var(--red);text-align:right;padding:0 4px;cursor:pointer}
@@ -216,7 +221,7 @@ dl{margin:14px 0 0}dt{font-weight:600}dd{margin:0 0 16px}dd a{display:inline-blo
 <div id="scrim" hidden></div>
 <div class="drop" id="dMenu" role="group" aria-label="Menu" hidden><div>
   <div id="samp"><p>“…He who began a good work in you will carry it on to completion until the day of Christ Jesus.”</p></div>
-  <label class="sz"><span>A</span><input type="range" id="size" min="17" max="30" aria-label="Text size"><span>A</span></label>
+  <label class="sz"><span>A</span><span class="rng"><input type="range" id="size" min="17" max="30" aria-label="Text size"></span><span>A</span></label>
   <label class="set">Open Semper to<select id="open"><option value="home">Home screen</option><option value="bible">Bible</option><option value="prayer">Common Prayer</option><option value="devotional">Morning &amp; Evening</option></select></label>
   <label class="set">Appearance<select id="look"><option value="auto">Automatic</option><option value="light">Light</option><option value="dark">Dark</option></select></label>
   <a class="set" data-for="Common Prayer" href="#prayer-settings" hidden>Prayer settings</a>
