@@ -390,7 +390,7 @@ $('goBackup').onclick = () => { drop(null); location.hash = '#backup'; };
 $('goAbout').onclick = () => { drop(null); location.hash = '#about'; };
 // The sample sits above the slider, so a finger never covers it. Room is kept for the largest size, so the slider stays still.
 const room = () => { if ($('dMenu').hidden) return; const box = $('samp'), p = box.firstElementChild; box.style.height = ''; p.style.fontSize = $('size').max + 'px'; const h = box.offsetHeight; p.style.fontSize = ''; box.style.height = h + 'px'; };
-$('bMenu').onclick = () => { note(''); drop('dMenu'); room(); };
+$('bMenu').onclick = () => { note(''); $('onHome').open = false; drop('dMenu'); room(); };
 addEventListener('resize', room); document.fonts?.ready.then(room);
 $('where').onclick = () => { note(''); if (openDrop !== 'dPick') { if (view === 'read') chapters(now.i); else { extra.find(x => x.view === view).pick($('dPick').firstElementChild); $('dPick').scrollTop = 0; } } drop('dPick'); if (openDrop === 'dPick' && view === 'read') aim(); };
 [...$('hv').children].forEach((b, e) => { b.onclick = () => { drop(null); extra.find(x => x.view === view).flip(!!e); }; });
@@ -466,6 +466,16 @@ size(get('size', 21)); $('size').oninput = e => size(e.target.value);
 const look = v => { if (v === 'auto') delete document.documentElement.dataset.look; else document.documentElement.dataset.look = v; $('look').value = v; set('look', v); };
 look(['light', 'dark'].includes(get('look', '')) ? get('look') : 'auto'); $('look').onchange = e => look(e.target.value);
 $('open').value = ['bible', ...OPEN].includes(get('open', 'home')) ? get('open') : 'home'; $('open').onchange = e => set('open', e.target.value);
+// Rows that the reader has taken off the home screen. The parts still work, and keep their progress. Bible always shows.
+let hid = get('hide', '').split(' ').filter(Boolean);
+for (const c of document.querySelectorAll('[data-row]')) {
+  const k = c.dataset.row, row = document.querySelector(`#vHome a.row[href="#${k}"]`);
+  c.checked = !hid.includes(k); row.hidden = !c.checked;
+  c.onchange = () => {
+    hid = hid.filter(x => x !== k); if (!c.checked) hid.push(k); set('hide', hid.join(' ')); row.hidden = !c.checked;
+    if (!c.checked && get('open', 'home') === k) { set('open', 'home'); $('open').value = 'home'; }
+  };
+}
 document.addEventListener('visibilitychange', () => { if (!document.hidden && view === 'home') home(); });
 
 // What the other two parts use, and the starting gun once they have loaded.

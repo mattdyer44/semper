@@ -55,7 +55,7 @@ main{max-width:680px;margin:0 auto;padding:0 22px 90px}
 #brand p{margin:9px 0 0;font-size:clamp(18px,5.6vw,23px);line-height:1.2;white-space:nowrap}
 .top{max-width:680px;margin:auto;padding:24px 22px 0}.top h1{font-size:40px;line-height:1.1;color:var(--red)}.top p{margin:4px 0 0;font-size:20px;font-style:italic;color:var(--soft)}
 .row:first-child{border-top:1px solid var(--line)}.row{display:flex;align-items:center;justify-content:space-between;gap:16px;width:100%;min-height:140px;border-bottom:1px solid var(--line);text-align:left;text-decoration:none;color:inherit}
-.row:last-child{border:0}.row b{display:block;font-size:31px;font-weight:500;line-height:1.1;color:var(--red)}
+.row:last-child,#vHome .row:not(:has(~.row:not([hidden]))){border-bottom:0}.row b{display:block;font-size:31px;font-weight:500;line-height:1.1;color:var(--red)}
 .row span span{display:block;text-wrap:balance;margin-top:5px;line-height:1.25;color:var(--soft)}.row .i{width:20px;height:20px;color:var(--soft);flex:none}.row>span{flex:1;min-width:0}.row .k{width:30px;height:30px;stroke-width:1.3}.row.lo b{font-size:24px}@media(max-width:359px){.row{gap:12px}.row b{font-size:26px}}
 /* Home fills the screen and no more. Rows share the spare height, and the page scrolls only if they don't fit. */
 #vHome:not([hidden]){display:flex;flex-direction:column;min-height:calc(100svh - 57px - var(--top))}
@@ -234,6 +234,9 @@ dl{margin:14px 0 0}dt{font-weight:600}dd{margin:0 0 16px}dd a{display:inline-blo
 #samp{display:grid;place-items:center;padding:6px 0 4px;text-align:center;line-height:1.35}#samp p{margin:0;font-size:var(--fs,21px);text-wrap:balance}
 .sz{padding-bottom:6px}.set{display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;min-height:52px;border-top:1px solid var(--line);text-align:left}
 .set select{min-height:44px;border:0;background:var(--bg);color:var(--red);text-align:right;padding:0 4px;cursor:pointer}
+.set-on summary{cursor:pointer;list-style:none}.set-on summary::-webkit-details-marker{display:none}.set-on summary .i{width:20px;height:20px;color:var(--soft);margin-right:4px;transition:transform .2s}.set-on[open] summary .i{transform:rotate(180deg)}
+.set-on>div{padding:0 0 10px 16px}.set-on label{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:46px;cursor:pointer}
+.set-on input{-webkit-appearance:none;appearance:none;position:relative;width:48px;height:28px;border-radius:14px;background:color-mix(in srgb,var(--soft) 55%,var(--bg));cursor:pointer;transition:background-color .15s}.set-on input::after{content:"";position:absolute;left:3px;top:3px;width:22px;height:22px;border-radius:50%;background:var(--bg);transition:transform .15s}.set-on input:checked{background:var(--red)}.set-on input:checked::after{transform:translateX(20px)}
 .ph{display:flex;align-items:center;justify-content:space-between;min-height:48px}.ph h2{font-size:27px;color:var(--red)}
 .ph button{min-height:44px;text-decoration:underline;text-underline-offset:4px}
 .cg{display:grid;grid-template-columns:repeat(auto-fill,minmax(44px,1fr));gap:4px;padding:4px 0 16px}
@@ -256,6 +259,12 @@ dl{margin:14px 0 0}dt{font-weight:600}dd{margin:0 0 16px}dd a{display:inline-blo
   <div id="samp"><p>“…He who began a good work in you will carry it on to completion until the day of Christ Jesus.”</p></div>
   <label class="sz"><span>A</span><span class="rng"><input type="range" id="size" min="17" max="30" aria-label="Text size"></span><span>A</span></label>
   <label class="set">Open Semper to<select id="open"><option value="home">Home screen</option><option value="bible">Bible</option><option value="prayer">Common Prayer</option><option value="devotional">Morning &amp; Evening</option><option value="theology">Analogy of Faith</option></select></label>
+  <details class="set-on" id="onHome"><summary class="set">Show on home screen<svg class="i"><use href="#s-down"/></svg></summary><div>
+    <label>Common Prayer<input type="checkbox" role="switch" data-row="prayer"></label>
+    <label>Morning &amp; Evening<input type="checkbox" role="switch" data-row="devotional"></label>
+    <label>Analogy of Faith<input type="checkbox" role="switch" data-row="theology"></label>
+    <label>References<input type="checkbox" role="switch" data-row="references"></label>
+  </div></details>
   <label class="set">Appearance<select id="look"><option value="auto">Automatic</option><option value="light">Light</option><option value="dark">Dark</option></select></label>
   <a class="set" data-for="Common Prayer" href="#prayer-settings" hidden>Prayer settings</a>
   <div class="two" data-for="Morning &amp; Evening" hidden><button data-to-page="notes">Notes</button><button data-to-page="glossary">Glossary</button></div>
