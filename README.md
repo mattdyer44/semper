@@ -22,6 +22,7 @@ There are no ads, accounts or tracking code. A reader's place, checkmarks and se
 | `prayer.js`, `prayer/` | Common Prayer: services, psalms, collects, lessons, reading plan, church year |
 | `devotional.js`, `devotional/` | Morning & Evening: one file per month, plus the glossary |
 | `theology.js`, `theology/plan.json` | The Analogy of Faith reading plan |
+| `feedback.js` | The feedback page, which sends its answers to a Google Form |
 | `references.js`, `references/entries.json` | Theological terms and doctrine pages |
 | `confessions.js`, `references/1689.json`, `references/westminster.json`, `references/pairs.json` | The 1689 and Westminster confessions, compared. After a change to any of the three files, run `node tools/pairs.js` |
 | `backup.js` | Backing up and restoring the checkmarks for both reading plans |
@@ -39,4 +40,4 @@ There are no ads, accounts or tracking code. A reader's place, checkmarks and se
 
 The Berean Standard Bible, the 1874 prayer book and Spurgeon's *Morning and Evening* are in the public domain. The Analogy of Faith plan was made by Kasey Marsters and is used with permission. The 1689 Baptist Confession is in the public domain, with spelling modernized. The typeface is EB Garamond, under the SIL Open Font License (`font-license.txt`). The Semper name and the red headings are set in Goudy Bookletter 1911 by Barry Schwartz (`goudy-license.txt`).
 
-Made with the help of AI. Corrections: matt@beingredeemed.me
+Made with the help of AI. Corrections: https://semper.beingredeemed.me/#feedback

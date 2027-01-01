@@ -248,7 +248,7 @@ function renderAbout(m) {
     <p>I added this. It isn’t in the 1874 book. It goes through three years, Monday to Friday, with an Old Testament chapter, a New Testament chapter and a psalm each day. Saturday is for catching up.</p>
     <h2>Sources</h2>
     <p>The 1874 book and the Berean Standard Bible are both in the public domain.</p>
-    <p>I made this with the help of AI. If you find a mistake, please tell me which page it’s on: <a href="mailto:matt@beingredeemed.me?subject=Prayer%20book%20correction">matt@beingredeemed.me</a>.</p>`;
+    <p>I made this with the help of AI. If you find a mistake, please <a href="#feedback">tell me</a> which page it’s on.</p>`;
 }
 
 /* ---------- choosing a day ---------- */

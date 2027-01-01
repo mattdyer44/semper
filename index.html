@@ -194,6 +194,8 @@ dl{margin:14px 0 0}dt{font-weight:600}dd{margin:0 0 16px}dd a{display:inline-blo
 <main id="vPage" hidden></main>
 
 <style>
+.fbf fieldset{border:0;margin:0;padding:0}.fbf legend,.fbf>label{display:block;margin:22px 0 8px;padding:0;font-size:20px;font-weight:500}.fbf .rate{display:flex;gap:8px}.fbf .rate label{flex:1;position:relative;cursor:pointer}.fbf .rate input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}.fbf .rate span{display:flex;align-items:center;justify-content:center;min-height:48px;border:1px solid var(--soft);border-radius:24px}.fbf .rate :checked+span{background:var(--red);border-color:var(--red);color:var(--bg)}.fbf .rate :focus-visible+span{outline:2px solid var(--red);outline-offset:2px}
+.fbf textarea,.fbf [type=email]{display:block;box-sizing:border-box;width:100%;min-height:50px;padding:11px 16px;border:1px solid var(--soft);border-radius:16px;background:var(--bg);color:inherit;font:inherit;font-size:20px;line-height:1.4;resize:vertical}.fbf .small{margin:6px 0 0}.fbf .bad{margin:6px 0 0;color:var(--red);font-size:18px}.fbf .bad:empty,#fbMsg:empty{display:none}.fbf #fbGo{margin-top:22px}
 #q{width:100%;min-height:50px;font-size:20px;border:1px solid var(--soft);border-radius:25px;background:var(--bg);padding:0 20px}
 #q::placeholder{color:var(--soft);opacity:1}
 .fld{position:relative;margin:12px 0 8px}#vFind .fld{margin:22px 0 6px}.fld input{margin:0;padding-right:54px}.fld input::-webkit-search-cancel-button{display:none}
@@ -217,9 +219,9 @@ dl{margin:14px 0 0}dt{font-weight:600}dd{margin:0 0 16px}dd a{display:inline-blo
 <p><b><a href="#about-theology">Analogy of Faith</a>:</b> a 365-day systematic theology reading plan.</p>
 <p><b><a href="#references">References</a>:</b> theological terms, and a page on each doctrine in Analogy of Faith.</p>
 <h2>Your privacy</h2>
-<p>There are no ads, accounts or tracking code. Your place, checkmarks and settings stay on your device, and I can’t see them. GitHub hosts the app and records visitors’ internet addresses for security.</p>
+<p>There are no ads, accounts or tracking code. Your place, checkmarks and settings stay on your device, and I can’t see them. If you send feedback, it comes to me through Google Forms. GitHub hosts the app and records visitors’ internet addresses for security.</p>
 <h2>Feedback</h2>
-<p>I made Semper with the help of AI. If you find a mistake or have a suggestion, please tell me: <a href="mailto:matt@beingredeemed.me?subject=Semper%20feedback">matt@beingredeemed.me</a>.</p>
+<p>I made Semper with the help of AI. If you find a mistake or have a suggestion, please <a href="#feedback">tell me</a>.</p>
 <p>Matt Dyer</p>
 <div id="from"><img src="being-redeemed.png" alt="Being Redeemed logo: a stained glass tree, bare on one side and green on the other, with a gold cross between" width="96" height="96"><span>From Being Redeemed</span></div></main>
 
@@ -287,7 +289,7 @@ input[role=switch]{-webkit-appearance:none;appearance:none;position:relative;wid
   <a class="set" data-for="Common Prayer" href="#prayer-settings" hidden>Prayer settings</a>
   <div class="two" data-for="Morning &amp; Evening" hidden><button data-to-page="notes">Notes</button><button data-to-page="glossary">Glossary</button></div>
   <button class="set" id="goAbout">About Semper</button>
-  <div class="set fb"><button id="goBackup">Back up reading plans</button><a id="goFeed" href="mailto:matt@beingredeemed.me?subject=Semper%20feedback">Feedback</a></div>
+  <div class="set fb"><button id="goBackup">Back up reading plans</button><a id="goFeed" href="#feedback">Feedback</a></div>
 </div></div>
 <div class="drop" id="dPick" role="group" aria-label="Choose a book and chapter" hidden><div></div></div>
 <aside id="note" hidden><div><p role="status"></p><button class="ib" id="noteX" aria-label="Close note"><svg class="i"><use href="#s-x"/></svg></button></div></aside>
@@ -317,7 +319,7 @@ input[role=switch]{-webkit-appearance:none;appearance:none;position:relative;wid
 <p>The rest is Spurgeon’s, apart from a few typing errors I fixed. Tap a number for a footnote, or an underlined word for its meaning. The full <a href="#notes">Notes</a> and <a href="#glossary">Glossary</a> are in the menu.</p>
 <h2>Sources</h2>
 <p>Spurgeon’s text is from the Christian Classics Ethereal Library, and the BSB is from bereanbible.com. Both are in the public domain.</p>
-<p>I used AI to help adapt the text and write the footnotes and glossary. If you find a mistake, please tell me: <a href="mailto:matt@beingredeemed.me?subject=Morning%20and%20Evening%20correction">matt@beingredeemed.me</a>.</p>
+<p>I used AI to help adapt the text and write the footnotes and glossary. If you find a mistake, please <a href="#feedback">tell me</a>.</p>
 </template>
 <script src="app.js"></script>
 <script src="prayer/calendar.js"></script>
@@ -327,5 +329,6 @@ input[role=switch]{-webkit-appearance:none;appearance:none;position:relative;wid
 <script src="backup.js"></script>
 <script src="references.js"></script>
 <script src="confessions.js"></script>
+<script src="feedback.js"></script>
 <script>Semper.start()</script>
 </body></html>
