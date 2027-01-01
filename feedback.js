@@ -4,12 +4,14 @@ const { $, show, extra } = Semper;
 const FORM = 'https://docs.google.com/forms/d/e/1FAIpQLSfqNUWgLcA7mkoDbHxVer2IMENAXYzyiTzbSd6VzC1Fsb73tQ/';
 // The form's own numbers for its questions. If a question is deleted and made again, its number changes and has to be changed here.
 const RATE = 'entry.28791544', TEXT = 'entry.1183212761', MAIL = 'entry.2083292823';
+// What the form calls each rating, and what Semper shows. The first has to match the form exactly, or Google turns the answer away.
+const RATES = [['Good', 'I like it!'], ['Neutral', 'Meh'], ['Bad', 'Not for me']];
 let from = '#home', draft = { rate: '', text: '', mail: '' }; // kept while the app is open, in case the reader steps away
 function render() {
   const m = $('vPage'); show('page', 'Feedback'); document.title = 'Feedback | Semper'; m.className = 'pr';
   m.innerHTML = `<div class="bk"><button class="pill" id="fbBack">‹ Back</button></div><h1>Feedback</h1>
     <form id="fb" class="fbf" novalidate>
-      <fieldset><legend>How would you rate Semper?</legend><div class="rate">${['Good', 'Neutral', 'Bad'].map(x => `<label><input type="radio" name="rate" value="${x}"><span>${x}</span></label>`).join('')}</div><p class="bad" id="fbRateBad" role="alert"></p></fieldset>
+      <fieldset><legend>How would you rate Semper?</legend><div class="rate">${RATES.map(([x, t]) => `<label><input type="radio" name="rate" value="${x}"><span>${t}</span></label>`).join('')}</div><p class="bad" id="fbRateBad" role="alert"></p></fieldset>
       <label for="fbText">Any problems, corrections or improvements?</label>
       <textarea id="fbText" rows="5" aria-describedby="fbHint"></textarea>
       <p class="small" id="fbHint">For a mistake in the text, tell me which page or day it’s on.</p>
