@@ -413,6 +413,7 @@ $('goBible').onclick = resume;
 $('bFind').onclick = () => { findY = 0; if (view === 'read') trail = []; location.hash = '#search'; };
 for (const b of document.querySelectorAll('[data-to-page]')) b.onclick = () => { drop(null); location.hash = '#' + b.dataset.toPage; };
 $('goBackup').onclick = () => { drop(null); location.hash = '#backup'; };
+$('goFeed').onclick = () => drop(null);
 $('goAbout').onclick = () => { drop(null); location.hash = '#about'; };
 // The sample sits above the slider, so a finger never covers it. Room is kept for the largest size, so the slider stays still.
 const room = () => { if ($('dMenu').hidden) return; const box = $('samp'), p = box.firstElementChild; box.style.height = ''; p.style.fontSize = $('size').max + 'px'; const h = box.offsetHeight; p.style.fontSize = ''; box.style.height = h + 'px'; };
