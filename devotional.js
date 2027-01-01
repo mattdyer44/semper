@@ -111,7 +111,7 @@ const page = async h => {
 
 /* ---------- moving around ---------- */
 extra.push({
-  view: 'devo', pick, flip: e => { if (+e !== at.e) go({ ...at, e: +e }); },
+  view: 'devo', spot: () => id(at), pick, flip: e => { if (+e !== at.e) go({ ...at, e: +e }); },
   home: () => {
     const t = today(), s = $('dCont'); s.textContent = 'Today’s reading';
     month(t.m).then(R => { s.textContent = 'Spurgeon on ' + R.find(r => r.d === t.d && r.e === t.e).ref; }).catch(() => {});

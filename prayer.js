@@ -167,7 +167,7 @@ function renderWeek(m) {
 
 /* ---------- prayer settings ---------- */
 function renderSettings(m) {
-  const box = (k, t) => `<label class="set"><span>${t}</span><input type="checkbox" data-set="${k}" ${P[k] ? 'checked' : ''}></label>`;
+  const box = (k, t) => `<label class="set"><span>${t}</span><input type="checkbox" role="switch" data-set="${k}" ${P[k] ? 'checked' : ''}></label>`;
   m.innerHTML = shell('#prayer', 'Prayer') + `<h1>Prayer settings</h1><div class="sets">
     ${box('help', 'Show short explanations')}${box('rub', 'Show the book’s instructions (in red)')}${box('lit', 'Always open the Litany')}
     <label class="set"><span>Weekday Bible readings at</span><select id="sAt"><option value="m">Morning</option><option value="e">Evening</option></select></label>
@@ -284,7 +284,7 @@ const page = async h => {
   if (now) now.scrollIntoView(); else if (part || h === 'week') scrollTo(0, 0); else back();
 };
 extra.push({
-  view: 'pray', pick, flip: e => { if (e !== eve) go(day, e); },
+  view: 'pray', spot: () => day + (eve ? 'e' : 'm'), pick, flip: e => { if (e !== eve) go(day, e); },
   home: () => { $('pCont').textContent = hourEve() ? 'Evening Prayer' : 'Morning Prayer'; },
   route: h => {
     if (h === 'prayer') {
@@ -316,11 +316,15 @@ document.addEventListener('click', e => {
   if (t.dataset.cy) { cy += +t.dataset.cy; renderCalendar($('vPage')); return; }
   if (t.dataset.day) { day = +t.dataset.day; stale = true; delete ys['#prayer']; }
 });
+// The button steps aside while the reader moves down the page, and comes back on the way up.
+let sy = 0; addEventListener('scroll', () => { const y = scrollY; if (Math.abs(y - sy) < 8 && y > 60) return; $('jump').classList.toggle('away', y > sy && y > 60); sy = y; }, { passive: true });
 $('jump').onclick = () => {
-  $('stepList').innerHTML = [...document.querySelectorAll('.step')].map(s => `<button class="set" data-to="${s.id}">${esc(s.dataset.t)}</button>`).join('');
+  const L = [...document.querySelectorAll('.step')], n = {}, ORD = ['First', 'Second', 'Third'];
+  const name = s => { const t = s.dataset.t; if (L.filter(x => x.dataset.t === t).length < 2) return t; n[t] = (n[t] || 0) + 1; return (ORD[n[t] - 1] || n[t]) + ' ' + t[0].toLowerCase() + t.slice(1); };
+  $('stepList').innerHTML = L.map(s => `<button class="set" data-to="${s.id}">${esc(name(s))}</button>`).join('');
   $('dSteps').showModal(); $('dSteps').scrollTop = 0;
 };
-$('stepList').onclick = e => { const a = e.target.closest('[data-to]'); if (!a) return; $('dSteps').close(); const s = $(a.dataset.to); if (s.firstElementChild.tagName === 'DETAILS') s.firstElementChild.open = true; s.scrollIntoView(); };
+$('stepList').onclick = e => { const a = e.target.closest('[data-to]'); if (!a) return; $('dSteps').close(); const s = $(a.dataset.to); if (s.firstElementChild.tagName === 'DETAILS') s.firstElementChild.open = true; s.scrollIntoView(); sy = scrollY; };
 $('dSteps').onclick = e => { if (e.target === $('dSteps')) $('dSteps').close(); };
 $('stepsX').onclick = () => $('dSteps').close();
 document.addEventListener('visibilitychange', () => { if (!document.hidden && !$('vPray').hidden && catchUp()) { drop(null); go(day, eve); } });

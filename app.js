@@ -122,7 +122,7 @@ const linkRefs = (box, text, cls) => {
 };
 
 /* ---------- small pieces ---------- */
-const note = t => { const p = $('note').querySelector('p'); p.replaceChildren(); if (t) linkRefs(p, t, 'x'); $('note').hidden = !t; };
+const note = t => { const p = $('note').querySelector('p'); if (t) { p.replaceChildren(); linkRefs(p, t, 'x'); } $('note').hidden = !t; }; // the words stay while the panel fades
 let openDrop = null;
 const drop = id => {
   if (id === openDrop) id = null; openDrop = id;
@@ -343,7 +343,7 @@ if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
 const VIEWS = { home: 'vHome', read: 'vRead', find: 'vFind', about: 'vAbout', page: 'vPage', pray: 'vPray', devo: 'vDevo', theo: 'vTheo' };
 // Shows one screen. `name` is what the top bar and the "Back to" button call it.
 const show = (v, name = '') => {
-  view = v; part = name; note(''); drop(null);
+  view = v; part = name; note(''); drop(null); for (const d of document.querySelectorAll('dialog[open]')) d.close();
   for (const k in VIEWS) $(VIEWS[k]).hidden = k !== v;
   const eves = v === 'pray' || v === 'devo', dated = eves || v === 'theo'; // screens with a day in the top bar, and those with morning and evening
   $('bHome').hidden = v === 'home'; $('today').hidden = v === 'read' || dated; $('where').hidden = v !== 'read' && !dated;
@@ -358,7 +358,20 @@ const bar = (month, day, eve) => {
   w.textContent = month + ' ' + day; if (box.scrollWidth > box.clientWidth) w.textContent = month.slice(0, 3) + ' ' + day;
   $('hv').children[0].setAttribute('aria-pressed', !eve); $('hv').children[1].setAttribute('aria-pressed', eve);
 };
-const back = () => scrollTo(0, ys[location.hash] || 0);
+// Where the reader stopped in a service or a devotional, in case the phone closes the app. It's kept for that day only, and
+// remembers the paragraph rather than the distance, so that it still fits if the text size changes.
+const parts = () => [...$(VIEWS[view]).querySelectorAll('p,h2,h3,li')];
+const spotId = () => { const x = extra.find(x => x.view === view); return x?.spot && view + ' ' + new Date().toDateString() + ' ' + x.spot(); };
+const saveSpot = () => {
+  const id = spotId(); if (!id || openDrop) return;
+  const end = document.documentElement.scrollHeight - innerHeight - scrollY < 200, L = parts(), n = scrollY < 60 || end ? -1 : L.findIndex(e => e.offsetHeight && e.getBoundingClientRect().bottom > 70);
+  set('spot-' + view, n < 0 ? '' : JSON.stringify([id, n, Math.round(L[n].getBoundingClientRect().top)]));
+};
+const back = () => {
+  const y = ys[location.hash]; if (y !== undefined) return scrollTo(0, y);
+  scrollTo(0, 0); const id = spotId(); if (!id) return;
+  try { const [k, n, t] = JSON.parse(get('spot-' + view, '') || '[]'), e = k === id && parts()[n]; if (e && e.offsetHeight) scrollTo(0, scrollY + e.getBoundingClientRect().top - t); } catch {}
+};
 const home = () => {
   const d = new Date(); show('home', d.toLocaleDateString('en-US', { weekday: 'long', month: 'long', day: 'numeric' })); document.title = 'Semper: Bible, Prayer & Devotional';
   $('cont').textContent = (get('place', '') ? 'Continue in ' : 'Start in ') + title(bySlug.get(place.b), place.c);
@@ -373,7 +386,7 @@ const route = () => {
     const [c, v] = s ? h.slice(s[0].length + 1).split('-').map(Number) : [];
     if (s && c >= 1 && c <= BOOKS[s[1]][2]) { show('read'); return draw(s[1], c, v || 0); }
   }
-  if (h === 'search') { show('find', 'Search'); document.title = 'Search | Semper'; if (!$('q').value && findY) $('q').value = get('q', ''); scrollTo(0, findY); if (!findY) $('q').focus(); findY = 0; return; }
+  if (h === 'search') { show('find', 'Search the Bible'); document.title = 'Search the Bible | Semper'; if (!$('q').value && findY) $('q').value = get('q', ''); scrollTo(0, findY); if (!findY) $('q').focus(); findY = 0; return; }
   if (h === 'about') { show('about', 'About'); document.title = 'About | Semper'; scrollTo(0, 0); return; }
   for (const x of extra) if (x.route(h)) return;
   if (!h && !view) { const o = get('open', 'home'); if (o === 'bible') return resume(); if (OPEN.includes(o)) { location.replace('#' + o); return; } }
@@ -447,6 +460,7 @@ $('vRead').addEventListener('touchend', e => {
   const b = $(x < 0 ? 'next' : 'prev'); if (!b.hidden) b.click();
 }, { passive: true });
 // Remember the verse at the top of the page.
+let sp; addEventListener('scroll', () => { clearTimeout(sp); sp = setTimeout(saveSpot, 300); }, { passive: true });
 let st; addEventListener('scroll', () => { if (view !== 'read' || openDrop) return; clearTimeout(st); st = setTimeout(() => { if (view === 'read' && now && BOOKS[now.i][1] === place.b && now.c === place.c) { place.v = scrollY < 60 ? 1 : topVerse(); set('place', JSON.stringify(place)); } }, 300); }, { passive: true });
 
 /* ---------- settings ---------- */
@@ -477,6 +491,12 @@ for (const c of document.querySelectorAll('[data-row]')) {
   };
 }
 document.addEventListener('visibilitychange', () => { if (!document.hidden && view === 'home') home(); });
+// Safari clears what a site has saved if it goes unused for a while, but leaves apps on the home screen alone. Said once, in Safari on a phone or tablet.
+{
+  const u = navigator.userAgent, apple = /iP(hone|ad|od)/.test(u) || /Macintosh/.test(u) && navigator.maxTouchPoints > 1;
+  $('tip').hidden = !apple || !/Version\/.*Safari\//.test(u) || /CriOS|FxiOS|EdgiOS|OPiOS|OPT\/|DuckDuckGo|GSA/.test(u) || !!navigator.standalone || matchMedia('(display-mode: standalone)').matches || !!get('tip', '');
+  $('tipX').onclick = () => { $('tip').hidden = true; set('tip', '1'); };
+}
 
 // What the other two parts use, and the starting gun once they have loaded.
 window.Semper = {
