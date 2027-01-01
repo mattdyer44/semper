@@ -85,8 +85,11 @@ const title = (i, c, v) => BOOKS[i][0] + (BOOKS[i][2] > 1 ? ' ' + c + (v ? ':' +
 
 /* ---------- text ---------- */
 const cache = new Map();
+// The words of Christ, as the BSB's publisher marks them: where they start and stop in each verse, or 0 for a whole verse.
+// If this doesn't load, the chapter still does, in one color.
+let christ; const marks = () => christ ||= fetch('bible/christ.json').then(r => { if (!r.ok) throw Error(r.status); return r.json(); }).catch(() => { christ = null; return {}; });
 const book = slug => {
-  if (!cache.has(slug)) cache.set(slug, fetch('bible/' + slug + '.json').then(r => { if (!r.ok) throw Error(r.status); return r.json(); }).catch(e => { cache.delete(slug); throw e; }));
+  if (!cache.has(slug)) cache.set(slug, Promise.all([fetch('bible/' + slug + '.json').then(r => { if (!r.ok) throw Error(r.status); return r.json(); }), marks()]).then(([b, m]) => { b.forEach((c, i) => { c.jc = m[slug]?.[i + 1]; }); return b; }).catch(e => { cache.delete(slug); throw e; }));
   return cache.get(slug);
 };
 
@@ -141,7 +144,17 @@ const words = (box, t, old) => {
 /* ---------- reading ---------- */
 // Puts a chapter into a box. With a range, it gives those verses alone, without headings or notes, for use in a service.
 const setText = (box, blocks, i, from, to) => {
-  let n = 0, cur = 0, gap = false;
+  let n = 0, cur = 0, gap = false, of = 0, pos = 0;
+  const say = (span, x) => { // adds a piece of a verse, with any words of Christ in their own color
+    if (of !== cur) { of = cur; pos = 0; }
+    const a = pos, z = pos += x.length, m = blocks.jc?.[cur]; if (m === undefined) return words(span, x, i < OT);
+    let at = a; const r = m || [0, 1e6];
+    for (let j = 0; j < r.length; j += 2) {
+      const s = Math.max(a, r[j]), e = Math.min(z, r[j + 1]); if (s >= e) continue;
+      if (s > at) span.append(x.slice(at - a, s - a)); span.append(el('span', 'jc', x.slice(s - a, e - a))); at = e;
+    }
+    if (at < z) span.append(x.slice(at - a));
+  };
   for (const [k, ...parts] of blocks) {
     if (from && ['s1', 's2', 'r', 'ms', 'mr', 'qa'].includes(k)) continue;
     const at = cur || (k === 'd' ? 1 : 0); // a psalm's title line comes before its first verse
@@ -155,7 +168,7 @@ const setText = (box, blocks, i, from, to) => {
       if (typeof x === 'number') { cur = x; if (last) p.append(' '); last = el('span'); last.dataset.v = x; last.append(el('sup', '', x)); p.append(last); }
       else {
         if (!last) { last = el('span'); if (cur) last.dataset.v = cur; p.append(last); }
-        if (typeof x === 'string') words(last, x, i < OT);
+        if (typeof x === 'string') say(last, x);
         else { const l = String.fromCharCode(97 + n++ % 26), b = el('button', 'n', l); b.setAttribute('aria-label', 'Note ' + l); b.onclick = e => { e.stopPropagation(); note(x.n); }; last.append(b); }
       }
     }

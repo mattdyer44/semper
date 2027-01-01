@@ -25,6 +25,7 @@ There are no ads, accounts or tracking code. A reader's place, checkmarks and se
 | `references.js`, `references/entries.json` | Theological terms and doctrine pages |
 | `backup.js` | Backing up and restoring the checkmarks for both reading plans |
 | `bible/` | One file per book of the Bible |
+| `bible/christ.json` | Where the words of Christ start and stop in each verse (0 means the whole verse), from the publisher's own files at bereanbible.com. The color is `--christ` in `index.html` |
 | `sw.js` | Keeps a copy on the phone for offline use. Made by `tools/stamp.py` |
 
 ## Making a change
