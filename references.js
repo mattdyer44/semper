@@ -44,7 +44,7 @@ const list = (m, E) => {
   const go = (h, t, n) => { const a = link(h, '', 'rd'); const s = el('span', '', t); if (n) s.append(el('small', '', n)); a.append(s); a.insertAdjacentHTML('beforeend', '<svg class="i"><use href="#s-right"/></svg>'); return a; };
   q.oninput = () => {
     const w = q.value.trim().toLowerCase(); no.textContent = '';
-    if (!w) return box.replaceChildren(go('references-terms', 'Terms', 'Short definitions'), go('references-doctrines', 'Doctrines', 'The 30 doctrines of Analogy of Faith'), go('ref-confessions', 'Source documents', 'The confessions and prayer book behind Semper'));
+    if (!w) return box.replaceChildren(go('references-terms', 'Terms', 'Short definitions'), go('references-doctrines', 'Doctrines', 'The 30 doctrines of Analogy of Faith'), go('confessions', 'Confessions', 'The 1689 and Westminster, compared'), go('ref-confessions', 'Source documents', 'The confessions and prayer book behind Semper'));
     const pick = L => [...L.filter(e => e.t.toLowerCase().includes(w)), ...L.filter(e => !e.t.toLowerCase().includes(w) && text(e).includes(w))], a = pick(E.terms), b = pick(E.doctrines);
     box.replaceChildren(...a.length ? [el('h2', '', 'Terms'), ...a.map(row)] : [], ...b.length ? [el('h2', '', 'Doctrines'), ...b.map(row)] : []);
     if (!a.length && !b.length) no.textContent = 'Nothing here on “' + q.value.trim() + '” yet.';
@@ -66,7 +66,7 @@ const entry = async (m, e, E) => {
       const c = E.C[n - 1], d = el('details', 'nd'); d.append(el('summary', '', `Chapter ${n}: ${c.t}`));
       c.p.forEach((t, k) => { const p = el('p'); if (c.p.length > 1) p.append(el('sup', '', k + 1)); p.append(t); d.append(p); }); m.append(d);
     }
-    m.append(el('p', 'small', '1689 Baptist Confession. Spelling is modernized.'));
+    m.append(el('p', 'small', '1689 Baptist Confession. Spelling is modernized.'), several(e.c.map(n => link('confessions-' + (n > 30 ? n + 2 : n), e.c.length > 1 ? `Compare chapter ${n} with Westminster` : 'Compare with Westminster'))));
   }
   more(true); // a note on the confession comes after its text
   if (e.o) { h('Where others differ'); m.append(...e.o.map(para)); }
@@ -81,7 +81,7 @@ const page = async h => {
     const E = await load();
     if (h === 'references') list(box, E);
     else if (LISTS[h.slice(11)]) { const k = h.slice(11); head(box, LISTS[k], 'references', NAME); box.append(...E[k].map(k === 'terms' ? fold : row)); document.title = LISTS[k] + ' | Semper'; }
-    else if (h === 'ref-confessions') { from ? head(box, 'Source documents', from, 'Day ' + from.split('-')[1]) : head(box, 'Source documents', 'references', NAME); document.title = 'Source documents | Semper'; box.append(el('p', 'small', 'The confessions and prayer book behind Semper'), ...E.confessions.map(t => t.startsWith('# ') ? el('h2', '', t.slice(2)) : t.startsWith('* ') ? source(t.slice(2)) : el('p', '', t)), several([link('prayerbook-articles', 'Read the Articles'), link('prayerbook-declaration', 'Read the Declaration'), link('ref-baptismal-regeneration', 'Baptismal regeneration')])); }
+    else if (h === 'ref-confessions') { from ? head(box, 'Source documents', from, 'Day ' + from.split('-')[1]) : head(box, 'Source documents', 'references', NAME); document.title = 'Source documents | Semper'; box.append(el('p', 'small', 'The confessions and prayer book behind Semper'), ...E.confessions.map(t => t.startsWith('# ') ? el('h2', '', t.slice(2)) : t.startsWith('* ') ? source(t.slice(2)) : el('p', '', t)), several([link('confessions', 'Compare the 1689 and Westminster'), link('prayerbook-articles', 'Read the Articles'), link('prayerbook-declaration', 'Read the Declaration'), link('ref-baptismal-regeneration', 'Baptismal regeneration')])); }
     else { const e = [...E.terms, ...E.doctrines].find(x => 'ref-' + x.id === h); if (!e) { location.replace('#references'); return; } await entry(box, e, E); document.title = e.t + ' | Semper'; }
   } catch (x) { console.error(x); box.replaceChildren(); head(box, NAME, 'home', 'Home'); box.append(el('p', '', 'This page didn’t load. Check your connection and try again.')); }
   if (mine !== asked || location.hash !== '#' + h) return;

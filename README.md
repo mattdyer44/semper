@@ -23,6 +23,7 @@ There are no ads, accounts or tracking code. A reader's place, checkmarks and se
 | `devotional.js`, `devotional/` | Morning & Evening: one file per month, plus the glossary |
 | `theology.js`, `theology/plan.json` | The Analogy of Faith reading plan |
 | `references.js`, `references/entries.json` | Theological terms and doctrine pages |
+| `confessions.js`, `references/1689.json`, `references/westminster.json`, `references/pairs.json` | The 1689 and Westminster confessions, compared. After a change to any of the three files, run `node tools/pairs.js` |
 | `backup.js` | Backing up and restoring the checkmarks for both reading plans |
 | `bible/` | One file per book of the Bible |
 | `bible/christ.json` | Where the words of Christ start and stop in each verse (0 means the whole verse), from the publisher's own files at bereanbible.com. The color is `--christ` in `index.html` |

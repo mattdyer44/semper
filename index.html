@@ -227,6 +227,13 @@ dl{margin:14px 0 0}dt{font-weight:600}dd{margin:0 0 16px}dd a{display:inline-blo
 .drop{position:fixed;inset:calc(57px + var(--top)) 0 auto;z-index:4;background:var(--bg);border-bottom:1px solid var(--line);box-shadow:0 10px 24px #0003;max-height:calc(100% - 57px - var(--top));overflow:auto;overscroll-behavior:contain}
 .drop>div{max-width:680px;margin:auto;padding:8px 22px 4px}
 #scrim{position:fixed;inset:calc(57px + var(--top)) 0 0;z-index:3}#scrim{-webkit-backdrop-filter:blur(2px);backdrop-filter:blur(2px)}#scrim.dim{background:#0006}
+.conf section{padding:14px 0 6px;border-top:1px solid var(--line)}.conf .c-one section,.conf .c-two section{padding:0;border:0}#vPage.conf section h2{display:flex;flex-wrap:wrap;justify-content:space-between;gap:0 14px;margin:0 0 6px;font:500 17px/1.35 "EB Garamond",Georgia,serif;color:var(--soft);font-family:"EB Garamond",Georgia,serif!important}.conf section h2 small{font-size:17px;font-weight:400}
+.k1{color:var(--red)}.k2{color:var(--christ);font-style:italic}#vPage .key{display:flex;flex-wrap:wrap;gap:2px 18px;margin:0 0 12px;font-size:17px}
+.conf .tabs{position:sticky;top:calc(57px + var(--top));z-index:1;display:flex;gap:4px;margin:0 -22px 12px;padding:8px 22px;background:var(--bg)}.conf .tabs button{flex:1;min-height:44px;border:1px solid var(--line);border-radius:22px;font-size:18px;color:var(--soft)}.conf .tabs [aria-pressed=true]{background:var(--red);border-color:var(--red);color:var(--bg)}
+.conf .c-both .l,.conf .c-both .r{display:none}.conf .c-both .far .l,.conf .c-both .far .r,.conf .c-both section>.col:only-of-type{display:block}.conf .far .r{margin-top:10px}.conf .col small{display:block;color:var(--soft);font-size:17px}
+.mix{display:flex;gap:2px;height:4px;margin-top:7px;max-width:240px}.mix i{flex:0 1 0;min-width:3px;border-radius:2px;background:var(--line)}.mix .k0{background:color-mix(in srgb,var(--soft) 45%,var(--bg))}.mix .k1{background:var(--red)}.mix .k2{background:var(--christ)}.conf .rd>span{flex:1}
+/* Side by side where there's room: a tablet, a laptop, or a phone turned on its side */
+@media(min-width:660px){#vPage.conf{max-width:1040px}.conf .c-both section{display:grid;grid-template-columns:1fr 1fr;gap:0 34px}.conf .c-both section h2{grid-column:1/-1}.conf .c-both .mer{display:none}.conf .c-both .l,.conf .c-both .r{display:block}.conf .c-both .l{grid-column:1}.conf .c-both .r{grid-column:2}#vPage.conf .far .r{margin-top:0}.conf .c-one,.conf .c-two{max-width:680px}}
 /* Everything that folds open has the same arrow. Where the page doesn't draw one, it's added here. */
 summary:not(:has(.i))::after{content:"";flex:none;width:20px;height:20px;background:var(--soft);transition:transform .15s;--dn:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9.5l6 6 6-6'/%3E%3C/svg%3E");-webkit-mask:var(--dn) center/contain no-repeat;mask:var(--dn) center/contain no-repeat}
 details[open]>summary:not(:has(.i))::after{transform:rotate(180deg)}
@@ -243,7 +250,7 @@ dialog,dialog::backdrop{opacity:0;transition:opacity .15s,display .15s allow-dis
 #size::-webkit-slider-thumb{-webkit-appearance:none;width:36px;height:36px;margin-top:-14px;border:0;border-radius:50%;background:var(--red);box-shadow:0 1px 5px #0005;transition:box-shadow .15s}#size::-moz-range-thumb{width:36px;height:36px;border:0;border-radius:50%;background:var(--red);box-shadow:0 1px 5px #0005}
 .rng.on #size::-webkit-slider-thumb{box-shadow:0 0 0 9px color-mix(in srgb,var(--red) 18%,transparent)}#size:focus-visible{outline-offset:4px;border-radius:20px}
 #samp{display:grid;place-items:center;padding:6px 0 4px;text-align:center;line-height:1.35}#samp p{margin:0;font-size:var(--fs,21px);text-wrap:balance}
-.sz{padding-bottom:6px}.two>*{min-height:52px;display:flex;align-items:center}.two button{flex:1;text-align:left}.two a{color:var(--red);text-decoration:none;padding:0 4px 0 14px}.set{display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;min-height:52px;border-top:1px solid var(--line);text-align:left}
+.sz{padding-bottom:6px}.fb>*{min-height:52px;display:flex;align-items:center}.fb button{flex:1;text-align:left}.fb a{color:var(--red);text-decoration:none;padding:0 4px 0 14px}.set{display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;min-height:52px;border-top:1px solid var(--line);text-align:left}
 .set select{min-height:44px;border:0;background:var(--bg);color:var(--red);text-align:right;padding:0 4px;cursor:pointer}
 .set-on summary{cursor:pointer;list-style:none}.set-on summary::-webkit-details-marker{display:none}.set-on summary .i{width:20px;height:20px;color:var(--soft);margin-right:4px;transition:transform .15s}.set-on[open] summary .i{transform:rotate(180deg)}
 .set-on>div{padding:0 0 10px 16px}.set-on label{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:46px;cursor:pointer}
@@ -280,7 +287,7 @@ input[role=switch]{-webkit-appearance:none;appearance:none;position:relative;wid
   <a class="set" data-for="Common Prayer" href="#prayer-settings" hidden>Prayer settings</a>
   <div class="two" data-for="Morning &amp; Evening" hidden><button data-to-page="notes">Notes</button><button data-to-page="glossary">Glossary</button></div>
   <button class="set" id="goAbout">About Semper</button>
-  <div class="set two"><button id="goBackup">Back up reading plans</button><a id="goFeed" href="mailto:matt@beingredeemed.me?subject=Semper%20feedback">Feedback</a></div>
+  <div class="set fb"><button id="goBackup">Back up reading plans</button><a id="goFeed" href="mailto:matt@beingredeemed.me?subject=Semper%20feedback">Feedback</a></div>
 </div></div>
 <div class="drop" id="dPick" role="group" aria-label="Choose a book and chapter" hidden><div></div></div>
 <aside id="note" hidden><div><p role="status"></p><button class="ib" id="noteX" aria-label="Close note"><svg class="i"><use href="#s-x"/></svg></button></div></aside>
@@ -319,5 +326,6 @@ input[role=switch]{-webkit-appearance:none;appearance:none;position:relative;wid
 <script src="theology.js"></script>
 <script src="backup.js"></script>
 <script src="references.js"></script>
+<script src="confessions.js"></script>
 <script>Semper.start()</script>
 </body></html>
