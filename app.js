@@ -426,6 +426,30 @@ const cleaned = range => {
   for (const x of d.querySelectorAll('p,.gap')) x.append('\n');
   return d.textContent.replace(/[ \t\u00a0]+/g, ' ').replace(/ ?\n ?/g, '\n').replace(/\n{3,}/g, '\n\n').trim();
 };
+// Quotation marks go around the passage. Marks already inside it swap between double and single, as in print. A passage that is
+// all one person's words isn't marked twice, and a quotation cut off by the selection is closed (or opened).
+const quoted = t => {
+  const a = [...t], open = [], flip = { '“': '‘', '”': '’', '‘': '“', '’': '”' }, marks = new Map(), top = () => open[open.length - 1]; let early = -1, lone = 0;
+  const close = (i, j) => { marks.set(i, j); marks.set(j, i); };
+  // A closing single mark looks just like an apostrophe: take the first one after punctuation, or else the first at the end of a word
+  const ends = i => { let alt = -1; for (let j = i + 1; j < a.length && !/[“”‘]/.test(a[j]); j++) if (a[j] === '’' && !/\p{L}/u.test(a[j + 1] || '')) { if (/[.,!?;:—]/.test(a[j - 1])) return j; if (alt < 0) alt = j; } return alt; };
+  a.forEach((c, i) => {
+    if (c === '“') { if (a[top()] === '“' && (!i || a[i - 1] === '\n')) marks.set(i, i); else open.push(i); }
+    else if (c === '‘') { const j = ends(i); if (j > 0) close(i, j); else open.push(i); }
+    else if (c === '”') { if (a[top()] === '‘') open.pop(); if (open.length) close(open.pop(), i); else if (!lone++) early = i; }
+    else if (c === '’' && a[top()] === '‘' && a[i - 1] === '”' && !marks.has(i)) close(open.pop(), i);
+  });
+  const z = a.length - 1, tail = open.filter(i => i).reverse().map(i => a[i]);
+  if (a[0] === '“' && (marks.get(0) === z || open[0] === 0) && early < 0) { a[0] = ''; if (marks.get(0) === z) a[z] = ''; return '“' + a.join('') + tail.map(c => c === '“' ? '”' : '’').join('') + '”'; }
+  if (early === z && !open.length) { a[z] = ''; return '“' + a.join('') + '”'; }
+  // From the middle of a speech: the marks inside are single already, which is right
+  let out = -1; const outer = a.map((c, i) => i).filter(i => (marks.has(i) && marks.get(i) >= i || open.includes(i)) && (i > out) && (out = marks.get(i) > i ? marks.get(i) : open.includes(i) ? z : i, true));
+  const inside = early < 0 && outer.length && outer.every(i => a[i] === '‘'), all = marks.get(0) === z;
+  if (inside && !all) return '“' + a.join('') + tail.concat(open[0] === 0 ? ['‘'] : []).map(c => c === '“' ? '”' : '’').join('') + '”';
+  for (const i of [...marks.keys(), ...open, ...(early < 0 ? [] : [early])]) a[i] = flip[a[i]];
+  if (inside) return a.join('');
+  return '“' + (early < 0 ? '' : '‘') + a.join('') + open.reverse().map(i => a[i] === '‘' ? '’' : '”').join('') + '”';
+};
 document.addEventListener('copy', e => {
   const sel = getSelection(); if (!sel.rangeCount || sel.isCollapsed || !e.clipboardData) return;
   const range = sel.getRangeAt(0).cloneRange(), from = range.startContainer, near = (from.nodeType === 1 ? from : from.parentElement);
@@ -449,7 +473,7 @@ document.addEventListener('copy', e => {
     const a = touched[0], z = touched[touched.length - 1]; ref = title(i, c, a) + (z > a ? '–' + z : ''); text = cleaned(range);
   }
   if (!text) return;
-  e.clipboardData.setData('text/plain', text + '\n' + ref + ' (BSB)'); e.preventDefault();
+  e.clipboardData.setData('text/plain', quoted(text) + '\n' + ref + ' (BSB)'); e.preventDefault();
 });
 // Swipe between chapters, away from the screen edges so the phone's own back swipe still works.
 let tx, ty;
