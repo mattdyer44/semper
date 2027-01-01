@@ -38,4 +38,4 @@ There are no ads, accounts or tracking code. A reader's place, checkmarks and se
 
 The Berean Standard Bible, the 1874 prayer book and Spurgeon's *Morning and Evening* are in the public domain. The Analogy of Faith plan was made by Kasey Marsters and is used with permission. The 1689 Baptist Confession is in the public domain, with spelling modernized. The typeface is EB Garamond, under the SIL Open Font License (`font-license.txt`). The Semper name and the red headings are set in Goudy Bookletter 1911 by Barry Schwartz (`goudy-license.txt`).
 
-Made with the help of AI. Corrections: matt@beingredeemed.com
+Made with the help of AI. Corrections: matt@beingredeemed.me
